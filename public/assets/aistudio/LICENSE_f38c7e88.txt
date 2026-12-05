@@ -1,0 +1,35 @@
+========================================================================
+ROYALTY-FREE COMMERCIAL & PERSONAL GAME ASSET LICENSE
+========================================================================
+Asset Pack : Set 5 — 512 Multi-Race Xianxia RPG Full-Body Characters Pack
+Licensor   : QUACH NHAT TAN
+Contact    : https://pacifickwok.itch.io or neverpacific@gmail.com
+Year       : 2026
+
+By downloading or purchasing this asset pack ("Assets"), you ("Licensee")
+are granted a non-exclusive, worldwide, perpetual, royalty-free license
+to use the Assets under the following terms:
+
+1. PERMITTED USES (YOU MAY):
+   - Use the Assets in unlimited personal, non-commercial, and commercial
+     projects (games, apps, tabletop RPGs, videos, websites, promos).
+   - Modify, resize, crop (e.g. bust/avatar portraits), recolor, animate,
+     or composite the Assets.
+   - Attribution is appreciated ("Characters by [Your Studio / Creator Name]")
+     but NOT strictly required.
+
+2. RESTRICTED USES (YOU MAY NOT):
+   - Resell, redistribute, sublicense, or repackage the raw Assets as
+     standalone files, clipart packs, or stock media—even if modified.
+   - Claim original authorship or exclusive ownership of the raw Assets.
+   - Use the Assets in NFT / blockchain collectible projects or to train
+     competing generative AI models.
+
+3. AI-ASSISTED CONTENT NOTICE:
+   These Assets were created with AI-assisted image generation tools
+   combined with human curation and post-processing and are provided
+   "AS IS" without warranty of exclusive copyright registration.
+
+4. TERMINATION:
+   This license terminates automatically upon breach of these terms.
+========================================================================

@@ -1,0 +1,6 @@
+{
+  "name": "Azure Sword Chronicles — Xianxia Asset Studio",
+  "description": "Chinese Gongbi ink-wash tilesets, environment landmarks, forest and crypt battle backdrops, 512-character Xianxia roster, interactive tilemap composer, and combat stage previewer for Azure Sword Chronicles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
