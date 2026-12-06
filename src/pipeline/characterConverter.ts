@@ -59,6 +59,8 @@ export interface PilotCharacterConfig {
     side: NormalizedCropBox;
     back: NormalizedCropBox;
   };
+  frontCrop?: NormalizedCropBox;
+  backCrop?: NormalizedCropBox;
   ageType: 'youth' | 'young_adult' | 'middle_aged' | 'elder' | 'hero';
   palette: CharacterPaletteSpec;
 }
@@ -70,7 +72,8 @@ export const PILOT_CHARACTER_CONFIGS: PilotCharacterConfig[] = [
     role: 'Protagonist · Azure Sword Heir',
     sourcePath: 'assets/02_protagonists/male_lin_qingxuan/portrait.jpg',
     actionSheetPath: 'assets/02_protagonists/male_lin_qingxuan/action_sheet.jpg',
-    backViewPath: 'src/assets/images/jian_qingxuan_back_1796523815869.jpg',
+    backViewPath: 'src/latest_assets/characters/jian_qingxuan.png',
+    backCrop: { x0: 0.005, y0: 0.605, x1: 0.195, y1: 0.795 },
     sideNativeFacing: 'right',
     ageType: 'hero',
     palette: {
@@ -93,12 +96,13 @@ export const PILOT_CHARACTER_CONFIGS: PilotCharacterConfig[] = [
     id: 'sword_disciple_youth',
     name: 'Sword Disciple (Youth)',
     role: 'Junior Outer-Sect Initiate (C001)',
-    sourcePath: 'assets/06_characters/01_human_cultivators/sword_disciple/C001_male_youth.png',
-    turnaroundSheetPath: 'src/assets/images/disciple_youth_views_1796523816647.jpg',
+    sourcePath: 'src/latest_assets/characters/sword_disciple_youth.png',
+    frontCrop: { x0: 0.005, y0: 0.005, x1: 0.195, y1: 0.195 },
+    turnaroundSheetPath: 'src/latest_assets/characters/sword_disciple_youth.png',
     sideNativeFacing: 'right',
     turnaroundCrops: {
-      side: { x0: 0.02, y0: 0.01, x1: 0.48, y1: 0.49 },
-      back: { x0: 0.52, y0: 0.01, x1: 0.98, y1: 0.49 },
+      side: { x0: 0.005, y0: 0.405, x1: 0.195, y1: 0.595 },
+      back: { x0: 0.005, y0: 0.605, x1: 0.195, y1: 0.795 },
     },
     ageType: 'youth',
     palette: {
@@ -121,12 +125,13 @@ export const PILOT_CHARACTER_CONFIGS: PilotCharacterConfig[] = [
     id: 'sword_disciple_young_adult',
     name: 'Sword Disciple (Young Adult)',
     role: 'Inner-Sect Scholar Swordsman (C002)',
-    sourcePath: 'assets/06_characters/01_human_cultivators/sword_disciple/C002_male_young_adult.png',
-    turnaroundSheetPath: 'src/assets/images/disciple_young_adult_views_1796523818497.jpg',
+    sourcePath: 'src/latest_assets/characters/sword_disciple_young_adult.png',
+    frontCrop: { x0: 0.005, y0: 0.005, x1: 0.195, y1: 0.195 },
+    turnaroundSheetPath: 'src/latest_assets/characters/sword_disciple_young_adult.png',
     sideNativeFacing: 'right',
     turnaroundCrops: {
-      side: { x0: 0.02, y0: 0.01, x1: 0.48, y1: 0.49 },
-      back: { x0: 0.52, y0: 0.01, x1: 0.98, y1: 0.49 },
+      side: { x0: 0.005, y0: 0.405, x1: 0.195, y1: 0.595 },
+      back: { x0: 0.005, y0: 0.605, x1: 0.195, y1: 0.795 },
     },
     ageType: 'young_adult',
     palette: {
@@ -149,12 +154,13 @@ export const PILOT_CHARACTER_CONFIGS: PilotCharacterConfig[] = [
     id: 'sword_disciple_middle_aged',
     name: 'Sword Disciple (Middle Aged)',
     role: 'Senior Martial Instructor (C003)',
-    sourcePath: 'assets/06_characters/01_human_cultivators/sword_disciple/C003_male_middle_aged.png',
-    turnaroundSheetPath: 'src/assets/images/disciple_middle_aged_views_1796523818587.jpg',
+    sourcePath: 'src/latest_assets/characters/sword_disciple_middle_aged.png',
+    frontCrop: { x0: 0.005, y0: 0.005, x1: 0.195, y1: 0.195 },
+    turnaroundSheetPath: 'src/latest_assets/characters/sword_disciple_middle_aged.png',
     sideNativeFacing: 'right',
     turnaroundCrops: {
-      side: { x0: 0.02, y0: 0.01, x1: 0.48, y1: 0.49 },
-      back: { x0: 0.52, y0: 0.01, x1: 0.98, y1: 0.49 },
+      side: { x0: 0.005, y0: 0.405, x1: 0.195, y1: 0.595 },
+      back: { x0: 0.005, y0: 0.605, x1: 0.195, y1: 0.795 },
     },
     ageType: 'middle_aged',
     palette: {
@@ -177,12 +183,13 @@ export const PILOT_CHARACTER_CONFIGS: PilotCharacterConfig[] = [
     id: 'sword_disciple_elder',
     name: 'Sword Disciple (Elder)',
     role: 'Pavilion Elder (C004)',
-    sourcePath: 'assets/06_characters/01_human_cultivators/sword_disciple/C004_male_elder.png',
-    turnaroundSheetPath: 'src/assets/images/disciple_elder_views_1796523818515.jpg',
-    sideNativeFacing: 'left',
+    sourcePath: 'src/latest_assets/characters/sword_disciple_elder.png',
+    frontCrop: { x0: 0.005, y0: 0.005, x1: 0.195, y1: 0.195 },
+    turnaroundSheetPath: 'src/latest_assets/characters/sword_disciple_elder.png',
+    sideNativeFacing: 'right',
     turnaroundCrops: {
-      side: { x0: 0.02, y0: 0.01, x1: 0.48, y1: 0.49 },
-      back: { x0: 0.52, y0: 0.01, x1: 0.98, y1: 0.49 },
+      side: { x0: 0.005, y0: 0.405, x1: 0.195, y1: 0.595 },
+      back: { x0: 0.005, y0: 0.605, x1: 0.195, y1: 0.795 },
     },
     ageType: 'elder',
     palette: {
@@ -419,7 +426,120 @@ function animateFrontBackHumanWalkFrame(
       if (a > 0) setPixel(out, x, y, r, g, b, a);
     }
   }
+  fillSmallEnclosedHolesInBuffer(out, 24);
   return out;
+}
+
+function fillSmallEnclosedHolesInBuffer(buf: PixelBuffer, maxHoleArea: number): void {
+  const w = buf.width;
+  const h = buf.height;
+  const ext = new Uint8Array(w * h);
+  const q = new Int32Array(w * h);
+  let qHead = 0;
+  let qTail = 0;
+
+  const pushExt = (x: number, y: number) => {
+    const p = y * w + x;
+    if (!ext[p] && buf.data[p * 4 + 3] === 0) {
+      ext[p] = 1;
+      q[qTail++] = p;
+    }
+  };
+  for (let x = 0; x < w; x++) {
+    pushExt(x, 0);
+    pushExt(x, h - 1);
+  }
+  for (let y = 0; y < h; y++) {
+    pushExt(0, y);
+    pushExt(w - 1, y);
+  }
+  while (qHead < qTail) {
+    const p = q[qHead++];
+    const x = p % w;
+    const y = (p - x) / w;
+    if (x > 0) pushExt(x - 1, y);
+    if (x + 1 < w) pushExt(x + 1, y);
+    if (y > 0) pushExt(x, y - 1);
+    if (y + 1 < h) pushExt(x, y + 1);
+  }
+
+  const vis = new Uint8Array(w * h);
+  for (let sy = 1; sy < h - 1; sy++) {
+    for (let sx = 1; sx < w - 1; sx++) {
+      const sp = sy * w + sx;
+      if (buf.data[sp * 4 + 3] !== 0 || ext[sp] || vis[sp]) continue;
+      const comp: number[] = [sp];
+      vis[sp] = 1;
+      let ch = 0;
+      while (ch < comp.length) {
+        const cp = comp[ch++];
+        const cx = cp % w;
+        const cy = (cp - cx) / w;
+        for (const [dx, dy] of [
+          [-1, 0],
+          [1, 0],
+          [0, -1],
+          [0, 1],
+        ] as const) {
+          const nx = cx + dx;
+          const ny = cy + dy;
+          if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+          const np = ny * w + nx;
+          if (!vis[np] && !ext[np] && buf.data[np * 4 + 3] === 0) {
+            vis[np] = 1;
+            comp.push(np);
+          }
+        }
+      }
+      if (comp.length <= maxHoleArea) {
+        let remaining = comp.slice();
+        for (let pass = 0; pass < 10 && remaining.length > 0; pass++) {
+          const nextRem: number[] = [];
+          const updates: Array<{ x: number; y: number; r: number; g: number; b: number }> = [];
+          for (const cp of remaining) {
+            const cx = cp % w;
+            const cy = (cp - cx) / w;
+            let sr = 0;
+            let sg = 0;
+            let sb = 0;
+            let cnt = 0;
+            for (const [dx, dy] of [
+              [-1, 0],
+              [1, 0],
+              [0, -1],
+              [0, 1],
+            ] as const) {
+              const nx = cx + dx;
+              const ny = cy + dy;
+              if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+              const ni = (ny * w + nx) * 4;
+              if (buf.data[ni + 3] > 0) {
+                sr += buf.data[ni];
+                sg += buf.data[ni + 1];
+                sb += buf.data[ni + 2];
+                cnt++;
+              }
+            }
+            if (cnt > 0) {
+              updates.push({
+                x: cx,
+                y: cy,
+                r: Math.round(sr / cnt),
+                g: Math.round(sg / cnt),
+                b: Math.round(sb / cnt),
+              });
+            } else {
+              nextRem.push(cp);
+            }
+          }
+          for (const u of updates) {
+            setPixel(buf, u.x, u.y, u.r, u.g, u.b, 255);
+          }
+          remaining = nextRem;
+        }
+      }
+    }
+  }
 }
 
 /**
@@ -599,15 +719,17 @@ function animateSideHumanWalkFrame(
   const frontHipX = hipX + fw * 0.012;
   const legLen = Math.max(12, ankleRefY - hipY);
 
-  // Build intact Coat + Scabbard + Sword overlay mask
-  // Anything in coatSwordOverlay stays 100% solid & uncut inside torsoBuf so coats/swords never split!
+  // Build intact Coat + Scabbard + Sword overlay mask (protecting ALL coat folds, silver embroidery,
+  // hanging hands/sleeves, and weapons so legs NEVER tear holes out of coats or swords!)
   const coatSwordOverlay = new Uint8Array(fw * fh);
   const bootZoneTop = Math.round(minY + totalH * 0.78);
-  const middleCoatMaxY = Math.round(minY + totalH * 0.832);
+  const middleCoatMaxY = Math.round(minY + totalH * 0.875);
   const coatLimitY =
     ageType === 'young_adult'
-      ? Math.max(ankleRefY + 2, Math.round(minY + totalH * 0.915))
-      : Math.round(minY + totalH * 0.855);
+      ? Math.max(ankleRefY + 2, Math.round(minY + totalH * 0.925))
+      : ageType === 'middle_aged'
+        ? middleCoatMaxY
+        : Math.round(minY + totalH * 0.865);
 
   if (ageType === 'hero' || ageType === 'young_adult' || ageType === 'middle_aged') {
     const rawOverlay = new Uint8Array(fw * fh);
@@ -621,55 +743,90 @@ function animateSideHumanWalkFrame(
         const luma = r * 0.299 + g * 0.587 + b * 0.114;
 
         if (ageType === 'hero') {
-          const isCyanSword = g - r >= 12 && b - r >= 10 && luma >= 110;
-          const isBlueCoat = y < bootZoneTop + 4 && b - r >= 17 && luma >= 48 && luma <= 188;
+          const isCyanSword = g - r >= 10 && b - r >= 8 && luma >= 96;
+          const isBlueCoat = y < bootZoneTop + 8 && b - r >= 28 && luma >= 32 && luma <= 156;
           if (isCyanSword || isBlueCoat) rawOverlay[y * fw + x] = 1;
         } else if (ageType === 'young_adult') {
-          const isGreenCoat = g - r >= 6 && g >= b - 2 && luma >= 82;
-          const isGoldTassel = r - b >= 22 && g - b >= 14;
+          const isGreenCoat = g - r >= 6 && g >= b - 1 && luma >= 48 && luma <= 218;
+          const isGoldTassel = r - b >= 20 && g - b >= 12;
           if (isGreenCoat || isGoldTassel) rawOverlay[y * fw + x] = 1;
         } else {
-          const isWarmBrownCoat = y < middleCoatMaxY && r - b >= 7 && luma >= 58 && luma <= 182;
-          const isRearScabbard = x < backHipX - fw * 0.06 && y < middleCoatMaxY;
+          const isWarmBrownCoat = y < middleCoatMaxY && r - b >= 6 && luma >= 40 && luma <= 195;
+          const isRearScabbard = x < backHipX - fw * 0.045 && y < middleCoatMaxY;
           if (isWarmBrownCoat || isRearScabbard) rawOverlay[y * fw + x] = 1;
         }
       }
     }
 
-    // Dilate overlay by 2px ONLY onto adjacent dark Gongbi ink borders above boots
+    // Flood-fill from coat seeds through adjacent coat embroidery, trims & dark folds (stopping at bright white trousers & leather boots!)
     coatSwordOverlay.set(rawOverlay);
+    const fq = new Int32Array(fw * fh);
+    let fqHead = 0;
+    let fqTail = 0;
+    for (let y = hipY; y <= coatLimitY; y++) {
+      for (let x = 0; x < fw; x++) {
+        const idx = y * fw + x;
+        if (coatSwordOverlay[idx]) fq[fqTail++] = idx;
+      }
+    }
     const inkProtectLimit =
       ageType === 'young_adult'
         ? coatLimitY
         : ageType === 'middle_aged'
           ? middleCoatMaxY
-          : bootZoneTop + 2;
-    for (let pass = 0; pass < 2; pass++) {
-      const snap = new Uint8Array(coatSwordOverlay);
-      for (let y = hipY; y <= inkProtectLimit; y++) {
-        for (let x = 1; x < fw - 1; x++) {
-          const idx = y * fw + x;
-          if (snap[idx]) continue;
-          const i = idx * 4;
-          if (sideRawRight.data[i + 3] === 0) continue;
-          const luma =
-            sideRawRight.data[i] * 0.299 +
-            sideRawRight.data[i + 1] * 0.587 +
-            sideRawRight.data[i + 2] * 0.114;
-          if (luma > 132) continue;
-          if (
-            snap[(y - 1) * fw + x] ||
-            snap[(y + 1) * fw + x] ||
-            snap[y * fw + (x - 1)] ||
-            snap[y * fw + (x + 1)]
-          ) {
-            coatSwordOverlay[idx] = 1;
+          : bootZoneTop + 8;
+    while (fqHead < fqTail) {
+      const p = fq[fqHead++];
+      const px = p % fw;
+      const py = (p - px) / fw;
+      for (const [dx, dy] of [
+        [-1, 0],
+        [1, 0],
+        [0, -1],
+        [0, 1],
+      ] as const) {
+        const nx = px + dx;
+        const ny = py + dy;
+        if (nx < 0 || nx >= fw || ny < hipY || ny > inkProtectLimit) continue;
+        const np = ny * fw + nx;
+        if (coatSwordOverlay[np]) continue;
+        const ni = np * 4;
+        if (sideRawRight.data[ni + 3] === 0) continue;
+        const r = sideRawRight.data[ni];
+        const g = sideRawRight.data[ni + 1];
+        const b = sideRawRight.data[ni + 2];
+        const luma = r * 0.299 + g * 0.587 + b * 0.114;
+
+        // Never flood onto white/light-grey trousers or lower leather boots
+        if (ageType === 'hero') {
+          const isTrouserWhite = luma >= 162 && b - r < 28;
+          const isBootDark = ny >= bootZoneTop - 2 && luma < 72 && b - r < 16;
+          if (isTrouserWhite || isBootDark) continue;
+          if (b - r >= 18 || luma < 110) {
+            coatSwordOverlay[np] = 1;
+            fq[fqTail++] = np;
+          }
+        } else if (ageType === 'young_adult') {
+          const inRearCoatFlare = nx < backFootMinX + 4 && ny < coatLimitY - 2;
+          const isTrouserWhite = !inRearCoatFlare && luma >= 204 && g - r < 8;
+          const isBootDark = ny >= bootZoneTop - 2 && luma < 76;
+          if (isTrouserWhite || isBootDark) continue;
+          if (inRearCoatFlare || g - r >= 6 || luma < 126) {
+            coatSwordOverlay[np] = 1;
+            fq[fqTail++] = np;
+          }
+        } else {
+          const isBlueTrouser = b > r + 4 && luma > 92;
+          const isBootDark = ny >= bootZoneTop - 2 && luma < 72;
+          if (isBlueTrouser || isBootDark) continue;
+          if (r >= b - 2 || luma < 120) {
+            coatSwordOverlay[np] = 1;
+            fq[fqTail++] = np;
           }
         }
       }
     }
   } else if (ageType === 'youth') {
-    // Protect Youth's entire diagonal brown scabbard behind hip (warm brown color + adjacent 2px dark ink)
     const rawScab = new Uint8Array(fw * fh);
     const scabMaxY = Math.round(minY + totalH * 0.72);
     for (let y = hipY; y <= scabMaxY; y++) {
@@ -680,7 +837,7 @@ function animateSideHumanWalkFrame(
         const g = sideRawRight.data[i + 1];
         const b = sideRawRight.data[i + 2];
         const luma = r * 0.299 + g * 0.587 + b * 0.114;
-        if (r - b >= 12 && luma < 175) {
+        if (r - b >= 10 && luma < 185) {
           rawScab[y * fw + x] = 1;
         }
       }
@@ -712,9 +869,10 @@ function animateSideHumanWalkFrame(
     }
   }
 
-  // Extract strictly contiguous leg tube masks from ankle upward, bridging cleanly behind coat/sword overlays
+  // Extract strictly vertically-connected leg tube masks from ankle upward (never jumping air gaps onto coats or hands!)
   const backMask = new Uint8Array(fw * fh);
   const frontMask = new Uint8Array(fw * fh);
+  const backRowRight = new Int16Array(fh).fill(-1);
 
   const traceContiguousLegMask = (
     mask: Uint8Array,
@@ -727,66 +885,96 @@ function animateSideHumanWalkFrame(
     const sideMinX = isBack ? Math.max(0, footMinX - 3) : Math.max(splitX, footMinX - 3);
     const sideMaxX = isBack ? Math.min(splitX - 1, footMaxX + 3) : Math.min(fw - 1, footMaxX + 3);
 
+    let prevL = sideMaxX;
+    let prevR = sideMinX;
     for (let y = ankleRefY; y <= maxY; y++) {
       for (let x = sideMinX; x <= sideMaxX; x++) {
         if (sideRawRight.data[(y * fw + x) * 4 + 3] > 0) {
           mask[y * fw + x] = 1;
+          if (y === ankleRefY) {
+            if (x < prevL) prevL = x;
+            if (x > prevR) prevR = x;
+          }
+          if (isBack && x > backRowRight[y]) backRowRight[y] = x;
         }
       }
+    }
+    if (prevR < prevL) {
+      prevL = Math.max(0, Math.round(ankleX - fw * 0.04));
+      prevR = Math.min(fw - 1, Math.round(ankleX + fw * 0.04));
     }
 
     for (let y = ankleRefY - 1; y >= hipY; y--) {
       const t = Math.max(0, Math.min(1, (y - hipY) / legLen));
       const axisX = Math.round(hipCx + (ankleX - hipCx) * t);
-      const baseW = ageType === 'youth' ? 0.105 : 0.095;
-      const maxHalfW = Math.round(fw * (baseW - t * 0.022));
+      const baseW = ageType === 'hero' ? 0.125 : ageType === 'youth' ? 0.105 : 0.100;
+      const maxHalfW = Math.round(fw * (baseW - t * 0.025));
 
-      let seedX = -1;
-      for (let off = 0; off <= maxHalfW; off++) {
-        const xl = axisX - off;
-        const xr = axisX + off;
-        if (
-          xl >= 0 &&
-          (!isBack || xl < splitX) &&
-          sideRawRight.data[(y * fw + xl) * 4 + 3] > 0 &&
-          !coatSwordOverlay[y * fw + xl]
-        ) {
-          seedX = xl;
-          break;
+      const clampL = isBack
+        ? Math.max(0, axisX - maxHalfW)
+        : Math.max(
+            y >= bootZoneTop ? splitX : Math.max(splitX - Math.round(fw * 0.03), backRowRight[y] >= 0 ? backRowRight[y] + 2 : splitX),
+            axisX - maxHalfW
+          );
+      const clampR = isBack
+        ? Math.min(y >= bootZoneTop ? splitX - 1 : splitX + 2, axisX + maxHalfW)
+        : Math.min(fw - 1, axisX + maxHalfW);
+
+      // Find runs on row y that overlap [prevL - 4, prevR + 4] without crossing empty air!
+      const ovL = Math.max(clampL, prevL - 4);
+      const ovR = Math.min(clampR, prevR + 4);
+      let seedRuns: Array<[number, number]> = [];
+      let curStart = -1;
+      for (let x = clampL; x <= clampR; x++) {
+        const opaque = sideRawRight.data[(y * fw + x) * 4 + 3] > 0;
+        if (opaque && curStart === -1) curStart = x;
+        if ((!opaque || x === clampR) && curStart !== -1) {
+          const curEnd = opaque && x === clampR ? x : x - 1;
+          if (curEnd >= ovL && curStart <= ovR) {
+            seedRuns.push([curStart, curEnd]);
+          }
+          curStart = -1;
         }
-        if (
-          xr < fw &&
-          (isBack || xr >= splitX) &&
-          sideRawRight.data[(y * fw + xr) * 4 + 3] > 0 &&
-          !coatSwordOverlay[y * fw + xr]
-        ) {
-          seedX = xr;
-          break;
+      }
+
+      if (seedRuns.length === 0) {
+        // Fallback near axisX only if no overlap existed on this row
+        for (let off = 0; off <= Math.round(fw * 0.045); off++) {
+          for (const cx of [axisX - off, axisX + off]) {
+            if (cx >= clampL && cx <= clampR && sideRawRight.data[(y * fw + cx) * 4 + 3] > 0 && !coatSwordOverlay[y * fw + cx]) {
+              let rl = cx;
+              while (rl > clampL && sideRawRight.data[(y * fw + rl - 1) * 4 + 3] > 0) rl--;
+              let rr = cx;
+              while (rr < clampR && sideRawRight.data[(y * fw + rr + 1) * 4 + 3] > 0) rr++;
+              seedRuns = [[rl, rr]];
+              break;
+            }
+          }
+          if (seedRuns.length > 0) break;
         }
       }
-      if (seedX === -1) continue;
 
-      let runL = seedX;
-      while (
-        runL > 0 &&
-        runL > axisX - maxHalfW &&
-        (isBack || runL > splitX) &&
-        sideRawRight.data[(y * fw + (runL - 1)) * 4 + 3] > 0
-      ) {
-        runL--;
-      }
-      let runR = seedX;
-      while (
-        runR < fw - 1 &&
-        runR < axisX + maxHalfW &&
-        (!isBack || runR < splitX - 1) &&
-        sideRawRight.data[(y * fw + (runR + 1)) * 4 + 3] > 0
-      ) {
-        runR++;
-      }
+      if (seedRuns.length === 0) continue;
 
-      for (let x = runL; x <= runR; x++) {
-        mask[y * fw + x] = 1;
+      let rowMin = fw;
+      let rowMax = -1;
+      for (const [rl, rr] of seedRuns) {
+        let lTrim = rl;
+        while (lTrim <= rr && coatSwordOverlay[y * fw + lTrim]) lTrim++;
+        let rTrim = rr;
+        while (rTrim >= lTrim && coatSwordOverlay[y * fw + rTrim]) rTrim--;
+        if (lTrim <= rTrim) {
+          for (let x = lTrim; x <= rTrim; x++) {
+            mask[y * fw + x] = 1;
+          }
+          if (lTrim < rowMin) rowMin = lTrim;
+          if (rTrim > rowMax) rowMax = rTrim;
+        }
+      }
+      if (rowMax >= rowMin) {
+        prevL = rowMin;
+        prevR = rowMax;
+        if (isBack && rowMax > backRowRight[y]) backRowRight[y] = rowMax;
       }
     }
   };
@@ -815,8 +1003,8 @@ function animateSideHumanWalkFrame(
     }
   }
 
-  // Remove only 1-2px isolated dust specks left in torsoBuf inside the open leg zone below hipY
-  for (let y = hipY + 2; y < maxY; y++) {
+  // Remove only 1-2px isolated dust specks left in torsoBuf inside the open leg zone below hipY + 6
+  for (let y = hipY + 6; y < maxY; y++) {
     for (let x = 1; x < fw - 1; x++) {
       const idx = y * fw + x;
       if (coatSwordOverlay[idx]) continue;
@@ -839,84 +1027,134 @@ function animateSideHumanWalkFrame(
     }
   }
 
-  // Fill occluded trouser interior gaps using nearest real trouser pixel (never inventing blended pink/grey tones!)
-  const fillLegOcclusionsAndExtend = (legBuf: PixelBuffer, cxHip: number, ankleX: number) => {
-    for (let y = hipY; y <= ankleRefY; y++) {
-      let minXRow = fw;
-      let maxXRow = -1;
+  // Reconstruct 100% solid leg silhouettes underneath coat/sword overlays so rotation NEVER reveals cutouts!
+  const legFillMaxY = Math.min(maxY - 1, Math.max(ankleRefY, coatLimitY + 2));
+  const fillLegOcclusionsAndExtend = (
+    legBuf: PixelBuffer,
+    legMask: Uint8Array,
+    cxHip: number,
+    ankleX: number
+  ) => {
+    const envL = new Int16Array(fh).fill(-1);
+    const envR = new Int16Array(fh).fill(-1);
+    const rowWidth = new Int16Array(fh).fill(0);
+
+    for (let y = hipY; y <= legFillMaxY; y++) {
+      let minX = fw;
+      let maxX = -1;
       for (let x = 0; x < fw; x++) {
+        const idx = y * fw + x;
+        if (legBuf.data[idx * 4 + 3] > 0 || legMask[idx]) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+        }
+      }
+      if (maxX >= minX) {
+        envL[y] = minX;
+        envR[y] = maxX;
+        rowWidth[y] = maxX - minX + 1;
+      }
+    }
+
+    const thighSampleWidths: number[] = [];
+    const thighY0 = Math.round(hipY + legLen * 0.25);
+    const thighY1 = Math.round(hipY + legLen * 0.65);
+    for (let y = thighY0; y <= thighY1; y++) {
+      if (rowWidth[y] > 0) thighSampleWidths.push(rowWidth[y]);
+    }
+    thighSampleWidths.sort((a, b) => a - b);
+    const refThighW =
+      thighSampleWidths.length > 0
+        ? thighSampleWidths[Math.floor(thighSampleWidths.length * 0.6)]
+        : Math.round(fw * 0.11);
+
+    for (let y = hipY; y <= legFillMaxY; y++) {
+      const t = (y - hipY) / legLen;
+      const axisX = cxHip + (ankleX - cxHip) * t;
+      const minExpectedHalf = t < 0.72 ? Math.max(4, Math.round(refThighW * 0.44)) : Math.max(3, Math.round(fw * 0.032));
+      if (envL[y] === -1) {
+        envL[y] = Math.max(0, Math.round(axisX - minExpectedHalf));
+        envR[y] = Math.min(fw - 1, Math.round(axisX + minExpectedHalf));
+      } else if (t < 0.72) {
+        const targetL = Math.max(0, Math.round(axisX - minExpectedHalf));
+        const targetR = Math.min(fw - 1, Math.round(axisX + minExpectedHalf));
+        if (envL[y] > targetL) envL[y] = targetL;
+        if (envR[y] < targetR) envR[y] = targetR;
+      }
+    }
+
+    for (let y = hipY; y <= legFillMaxY; y++) {
+      const l = envL[y];
+      const r = envR[y];
+      if (l < 0 || r < l) continue;
+      let hasAny = false;
+      for (let x = l; x <= r; x++) {
         if (legBuf.data[(y * fw + x) * 4 + 3] > 0) {
-          if (x < minXRow) minXRow = x;
-          if (x > maxXRow) maxXRow = x;
+          hasAny = true;
+          break;
         }
       }
-      if (maxXRow > minXRow + 1) {
-        let lastR = 0, lastG = 0, lastB = 0, hasLeft = false;
-        for (let x = minXRow; x <= maxXRow; x++) {
-          const [r, g, b, a] = getPixel(legBuf, x, y);
-          if (a > 0) {
-            lastR = r; lastG = g; lastB = b; hasLeft = true;
-          } else if (hasLeft) {
-            let gx = x;
-            while (gx <= maxXRow && legBuf.data[(y * fw + gx) * 4 + 3] === 0) gx++;
-            if (gx <= maxXRow && gx - x <= Math.max(8, Math.round(fw * 0.08))) {
-              const [rr, rg, rb] = getPixel(legBuf, gx, y);
-              const mid = (x + gx) * 0.5;
-              for (let fx = x; fx < gx; fx++) {
-                if (fx < mid) {
-                  setPixel(legBuf, fx, y, lastR, lastG, lastB, 255);
-                } else {
-                  setPixel(legBuf, fx, y, rr, rg, rb, 255);
-                }
-              }
-            }
-            x = gx - 1;
-          }
+      if (!hasAny) continue;
+
+      for (let x = l; x <= r; x++) {
+        if (legBuf.data[(y * fw + x) * 4 + 3] > 0) continue;
+        let lx = x - 1;
+        while (lx >= 0 && legBuf.data[(y * fw + lx) * 4 + 3] === 0) lx--;
+        let rx = x + 1;
+        while (rx < fw && legBuf.data[(y * fw + rx) * 4 + 3] === 0) rx++;
+        const pickX =
+          lx >= 0 && rx < fw
+            ? x - lx <= rx - x
+              ? lx
+              : rx
+            : lx >= 0
+              ? lx
+              : rx;
+        if (pickX >= 0 && pickX < fw && legBuf.data[(y * fw + pickX) * 4 + 3] > 0) {
+          const [pr, pg, pb] = getPixel(legBuf, pickX, y);
+          setPixel(legBuf, x, y, pr, pg, pb, 255);
         }
       }
     }
 
-    let topLegY = ankleRefY;
-    for (let y = hipY; y <= ankleRefY; y++) {
-      let cnt = 0;
-      for (let x = 0; x < fw; x++) {
-        if (legBuf.data[(y * fw + x) * 4 + 3] > 0) cnt++;
-      }
-      if (cnt >= Math.max(4, Math.round(fw * 0.025))) {
-        topLegY = y;
-        break;
-      }
-    }
-    if (topLegY > hipY) {
-      const refY = Math.min(ankleRefY, topLegY + 2);
-      const refRowX: Array<{ x: number; r: number; g: number; b: number }> = [];
-      let sumX = 0;
-      for (let x = 0; x < fw; x++) {
-        const [r, g, b, a] = getPixel(legBuf, x, refY);
-        if (a > 0) {
-          refRowX.push({ x, r, g, b });
-          sumX += x;
+    for (let y = legFillMaxY; y >= hipY; y--) {
+      const l = envL[y];
+      const r = envR[y];
+      if (l < 0 || r < l) continue;
+      let hasAny = false;
+      for (let x = l; x <= r; x++) {
+        if (legBuf.data[(y * fw + x) * 4 + 3] > 0) {
+          hasAny = true;
+          break;
         }
       }
-      if (refRowX.length > 0) {
-        const refCx = sumX / refRowX.length;
-        const refT = Math.max(0.01, (refY - hipY) / legLen);
-        for (let y = hipY; y < topLegY; y++) {
-          const t = (y - hipY) / Math.max(1, topLegY - hipY);
-          const axisX = cxHip + (ankleX - cxHip) * (t * refT);
-          const shift = Math.round(axisX - refCx);
-          for (const px of refRowX) {
-            const nx = px.x + shift;
-            if (nx >= 0 && nx < fw && getPixel(legBuf, nx, y)[3] === 0) {
-              setPixel(legBuf, nx, y, px.r, px.g, px.b, 255);
-            }
-          }
+      if (hasAny) continue;
+      let srcY = -1;
+      for (let dy = 1; dy <= fh; dy++) {
+        if (y + dy <= legFillMaxY && legBuf.data[((y + dy) * fw + Math.round((l + r) * 0.5)) * 4 + 3] > 0) {
+          srcY = y + dy;
+          break;
+        }
+        if (y - dy >= hipY && legBuf.data[((y - dy) * fw + Math.round((l + r) * 0.5)) * 4 + 3] > 0) {
+          srcY = y - dy;
+          break;
+        }
+      }
+      if (srcY >= 0) {
+        const refL = envL[srcY] >= 0 ? envL[srcY] : l;
+        const refR = envR[srcY] >= 0 ? envR[srcY] : r;
+        const refMid = (refL + refR) * 0.5;
+        const curMid = (l + r) * 0.5;
+        for (let x = l; x <= r; x++) {
+          const sx = Math.max(refL, Math.min(refR, Math.round(x - curMid + refMid)));
+          const [pr, pg, pb, pa] = getPixel(legBuf, sx, srcY);
+          if (pa > 0) setPixel(legBuf, x, y, pr, pg, pb, 255);
         }
       }
     }
 
-    const extRows = Math.max(4, Math.round(fh * 0.025));
-    for (let x = Math.max(0, Math.round(cxHip - fw * 0.09)); x <= Math.min(fw - 1, Math.round(cxHip + fw * 0.09)); x++) {
+    const extRows = Math.max(6, Math.round(fh * 0.032));
+    for (let x = Math.max(0, Math.round(cxHip - fw * 0.12)); x <= Math.min(fw - 1, Math.round(cxHip + fw * 0.12)); x++) {
       const [r, g, b, a] = getPixel(legBuf, x, hipY);
       if (a === 0) continue;
       for (let dy = 1; dy <= extRows; dy++) {
@@ -927,8 +1165,8 @@ function animateSideHumanWalkFrame(
       }
     }
   };
-  fillLegOcclusionsAndExtend(backLegSrc, backHipX, backAnkleX);
-  fillLegOcclusionsAndExtend(frontLegSrc, frontHipX, frontAnkleX);
+  fillLegOcclusionsAndExtend(backLegSrc, backMask, backHipX, backAnkleX);
+  fillLegOcclusionsAndExtend(frontLegSrc, frontMask, frontHipX, frontAnkleX);
 
   const thetaNativeBack = Math.atan2(backAnkleX - backHipX, legLen);
   const thetaNativeFront = Math.atan2(frontAnkleX - frontHipX, legLen);
@@ -962,7 +1200,7 @@ function animateSideHumanWalkFrame(
     const det = Math.max(1e-4, aMat * aMat + bMat * bMat);
 
     // Sample entire limb (hip all the way down to bottom of sole) using ONE continuous conformal transform!
-    for (let y = Math.max(0, Math.floor(dstHipY - 4)); y < fh; y++) {
+    for (let y = Math.max(0, Math.floor(dstHipY - 6)); y < fh; y++) {
       for (let x = 0; x < fw; x++) {
         const dx = x - dstHipX;
         const dy = y - dstHipY;
@@ -987,12 +1225,10 @@ function animateSideHumanWalkFrame(
         }
       }
     }
+    fillSmallEnclosedHolesInBuffer(legOut, 120);
     return legOut;
   };
 
-  // Smooth, bounded 8-phase gait schedule:
-  // Each half-cycle assigns the natural forward-leg sprite to the leading leg and the natural
-  // trailing-leg sprite to the back leg (<= 13 deg rotation -> ZERO broken ankles or backward-bent feet!)
   interface LimbFramePlan {
     nearSrc: 'front' | 'back';
     farSrc: 'front' | 'back';
@@ -1006,22 +1242,15 @@ function animateSideHumanWalkFrame(
 
   const maxLead = Math.min(0.27, Math.max(0.18, Math.abs(thetaNativeFront)));
   const maxTrail = Math.min(0.27, Math.max(0.18, Math.abs(thetaNativeBack)));
+  const col0Spread = ageType === 'youth' ? 0.52 : 0.35;
   const plans: LimbFramePlan[] = [
-    // Col 0: Calm upright ready stance (both soles comfortably level under body)
-    { nearSrc: 'front', farSrc: 'back', nearAngle: maxLead * 0.35, farAngle: -maxTrail * 0.35, nearLift: 0, farLift: 0, nearShade: 1.0, farShade: 0.94 },
-    // Col 1: Near swings forward (lifted slightly), Far pushes behind
+    { nearSrc: 'front', farSrc: 'back', nearAngle: maxLead * col0Spread, farAngle: -maxTrail * col0Spread, nearLift: 0, farLift: 0, nearShade: 1.0, farShade: 0.94 },
     { nearSrc: 'front', farSrc: 'back', nearAngle: maxLead * 0.72, farAngle: -maxTrail * 0.56, nearLift: 0.62, farLift: 0, nearShade: 1.0, farShade: 0.92 },
-    // Col 2: Stride Contact A (exact reference stride!)
     { nearSrc: 'front', farSrc: 'back', nearAngle: thetaNativeFront, farAngle: thetaNativeBack, nearLift: 0, farLift: 0, nearShade: 1.0, farShade: 0.96 },
-    // Col 3: Near bears weight under hip, Far lifts behind to swing through
     { nearSrc: 'front', farSrc: 'back', nearAngle: maxLead * 0.42, farAngle: -maxTrail * 0.42, nearLift: 0, farLift: 0.68, nearShade: 1.0, farShade: 0.90 },
-    // Col 4: Passing Mid-Stride (Near planted straight down, Far lifted passing beside knee)
     { nearSrc: 'front', farSrc: 'back', nearAngle: maxLead * 0.14, farAngle: -maxTrail * 0.12, nearLift: 0, farLift: 0.96, nearShade: 1.0, farShade: 0.88 },
-    // Col 5: Far swings forward behind in depth, Near pushes back in front
     { nearSrc: 'back', farSrc: 'front', nearAngle: -maxTrail * 0.56, farAngle: maxLead * 0.72, nearLift: 0, farLift: 0.62, nearShade: 1.0, farShade: 0.86 },
-    // Col 6: Stride Contact B (Mirror stride: Far leads cleanly behind, Near trails cleanly in front!)
     { nearSrc: 'back', farSrc: 'front', nearAngle: thetaNativeBack, farAngle: thetaNativeFront, nearLift: 0, farLift: 0, nearShade: 1.0, farShade: 0.86 },
-    // Col 7: Far bears weight under hip, Near lifts behind returning to neutral
     { nearSrc: 'back', farSrc: 'front', nearAngle: -maxTrail * 0.42, farAngle: maxLead * 0.42, nearLift: 0.68, farLift: 0, nearShade: 1.0, farShade: 0.88 },
   ];
 
@@ -1074,12 +1303,109 @@ function animateSideHumanWalkFrame(
       if (a > 0) setPixel(renderedTorso, x, y, r, g, b, a);
     }
   }
+  fillSmallEnclosedHolesInBuffer(renderedTorso, 16);
 
   // Far leg always under Near leg, and intact torso/coat/sword cleanly on top!
   const out = createBuffer(fw, fh);
   blitBuffer(out, renderedFarLeg, 0, 0);
   blitBuffer(out, renderedNearLeg, 0, 0);
   blitBuffer(out, renderedTorso, 0, 0);
+
+  // Close any remaining enclosed hollow between rotated trouser & overlapping coat/sword/wrist above boots
+  // (plus tiny <= 24px pinholes anywhere in the lower body, without filling large open gaps between separate boots)
+  {
+    const ext = new Uint8Array(fw * fh);
+    const q = new Int32Array(fw * fh);
+    let qh = 0;
+    let qt = 0;
+    const pe = (x: number, y: number) => {
+      const p = y * fw + x;
+      if (!ext[p] && out.data[p * 4 + 3] === 0) {
+        ext[p] = 1;
+        q[qt++] = p;
+      }
+    };
+    for (let x = 0; x < fw; x++) {
+      pe(x, 0);
+      pe(x, fh - 1);
+    }
+    for (let y = 0; y < fh; y++) {
+      pe(0, y);
+      pe(fw - 1, y);
+    }
+    while (qh < qt) {
+      const p = q[qh++];
+      const x = p % fw;
+      const y = (p - x) / fw;
+      if (x > 0) pe(x - 1, y);
+      if (x + 1 < fw) pe(x + 1, y);
+      if (y > 0) pe(x, y - 1);
+      if (y + 1 < fh) pe(x, y + 1);
+    }
+    const vis = new Uint8Array(fw * fh);
+    const fillZoneMinY = Math.max(1, hipY - 8);
+    const fillZoneMaxY = Math.min(fh - 2, Math.max(ankleRefY, coatLimitY + 2));
+    for (let sy = fillZoneMinY; sy <= maxY - 1; sy++) {
+      for (let sx = 1; sx < fw - 1; sx++) {
+        const sp = sy * fw + sx;
+        if (out.data[sp * 4 + 3] !== 0 || ext[sp] || vis[sp]) continue;
+        const comp: number[] = [sp];
+        vis[sp] = 1;
+        let ch = 0;
+        let compMaxY = sy;
+        while (ch < comp.length) {
+          const cp = comp[ch++];
+          const cx = cp % fw;
+          const cy = (cp - cx) / fw;
+          if (cy > compMaxY) compMaxY = cy;
+          for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) {
+            const nx = cx + dx;
+            const ny = cy + dy;
+            if (nx < 0 || nx >= fw || ny < 0 || ny >= fh) continue;
+            const np = ny * fw + nx;
+            if (!vis[np] && !ext[np] && out.data[np * 4 + 3] === 0) {
+              vis[np] = 1;
+              comp.push(np);
+            }
+          }
+        }
+        const inUpperGarmentZone = compMaxY <= fillZoneMaxY;
+        const shouldFill = inUpperGarmentZone ? comp.length <= 750 : comp.length <= 24;
+        if (!shouldFill) continue;
+        // Fill cleanly from neighboring leg/garment pixels (prefer brighter trouser color when touching coat/sword)
+        let remaining = comp.slice();
+        for (let pass = 0; pass < 24 && remaining.length > 0; pass++) {
+          const nextRem: number[] = [];
+          const updates: Array<{ x: number; y: number; r: number; g: number; b: number }> = [];
+          for (const cp of remaining) {
+            const cx = cp % fw;
+            const cy = (cp - cx) / fw;
+            let bestR = 0, bestG = 0, bestB = 0, bestScore = -1, cnt = 0;
+            for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) {
+              const nx = cx + dx;
+              const ny = cy + dy;
+              if (nx < 0 || nx >= fw || ny < 0 || ny >= fh) continue;
+              const ni = (ny * fw + nx) * 4;
+              if (out.data[ni + 3] > 0) {
+                const nr = out.data[ni], ng = out.data[ni + 1], nb = out.data[ni + 2];
+                const nl = nr * 0.3 + ng * 0.59 + nb * 0.11;
+                // Prefer lighter trouser/lining pixel when available next to coat/sword edge
+                const score = inUpperGarmentZone ? nl : 1;
+                if (cnt === 0 || score > bestScore) {
+                  bestR = nr; bestG = ng; bestB = nb; bestScore = score;
+                }
+                cnt++;
+              }
+            }
+            if (cnt > 0) updates.push({ x: cx, y: cy, r: bestR, g: bestG, b: bestB });
+            else nextRem.push(cp);
+          }
+          for (const u of updates) setPixel(out, u.x, u.y, u.r, u.g, u.b, 255);
+          remaining = nextRem;
+        }
+      }
+    }
+  }
   return out;
 }
 
@@ -1837,6 +2163,7 @@ export async function convertPilotCharacter(
   ] = await Promise.all([
     extractPaletteFromOriginalUrl(url, Math.min(24, maxPalette - 2)),
     loadOriginalForeground(url, {
+      crop: cfg.frontCrop,
       maxDim: sampleMaxDim,
       stripWhiteBg: true,
       keepLargestComponent: true,
@@ -1847,14 +2174,15 @@ export async function convertPilotCharacter(
           maxDim: sampleMaxDim,
           stripWhiteBg: true,
           keepLargestComponent: true,
-        })
+        }).catch(() => null)
       : Promise.resolve(null),
     backUrl
       ? loadOriginalForeground(backUrl, {
+          crop: cfg.backCrop,
           maxDim: sampleMaxDim,
           stripWhiteBg: true,
           keepLargestComponent: true,
-        })
+        }).catch(() => null)
       : Promise.resolve(null),
     turnUrl && cfg.turnaroundCrops
       ? loadOriginalForeground(turnUrl, {
@@ -1862,7 +2190,7 @@ export async function convertPilotCharacter(
           maxDim: sampleMaxDim,
           stripWhiteBg: true,
           keepLargestComponent: true,
-        })
+        }).catch(() => null)
       : Promise.resolve(null),
     turnUrl && cfg.turnaroundCrops
       ? loadOriginalForeground(turnUrl, {
@@ -1870,7 +2198,7 @@ export async function convertPilotCharacter(
           maxDim: sampleMaxDim,
           stripWhiteBg: true,
           keepLargestComponent: true,
-        })
+        }).catch(() => null)
       : Promise.resolve(null),
   ]);
 

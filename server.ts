@@ -13,9 +13,11 @@ const ASSETS_DIR = path.resolve(__dirname, 'assets');
 const PUBLIC_ASSETS_DIR = path.resolve(__dirname, 'public/assets');
 const SRC_IMAGES_DIR = path.resolve(__dirname, 'src/assets/images');
 
+const SRC_LATEST_CHARS_DIR = path.resolve(__dirname, 'src/latest_assets/characters');
+
 export interface InventoryItem {
   path: string;
-  sourceRoot: 'assets' | 'public_assets' | 'src_images';
+  sourceRoot: 'assets' | 'public_assets' | 'src_images' | 'src_latest';
   category: string;
   ext: string;
   bytes: number;
@@ -27,10 +29,10 @@ export interface InventoryItem {
 const PILOT_PATHS = new Set([
   'assets/02_protagonists/male_lin_qingxuan/portrait.jpg',
   'assets/02_protagonists/male_lin_qingxuan/action_sheet.jpg',
-  'assets/06_characters/01_human_cultivators/sword_disciple/C001_male_youth.png',
-  'assets/06_characters/01_human_cultivators/sword_disciple/C002_male_young_adult.png',
-  'assets/06_characters/01_human_cultivators/sword_disciple/C003_male_middle_aged.png',
-  'assets/06_characters/01_human_cultivators/sword_disciple/C004_male_elder.png',
+  'src/latest_assets/characters/sword_disciple_youth.png',
+  'src/latest_assets/characters/sword_disciple_young_adult.png',
+  'src/latest_assets/characters/sword_disciple_middle_aged.png',
+  'src/latest_assets/characters/sword_disciple_elder.png',
   'assets/03_tilesets/dominions/03_sword_dominion.jpg',
   'assets/04_props_and_architecture/sect_settlement_landmarks.jpg',
 ]);
@@ -94,6 +96,7 @@ function classifyAsset(relPath: string): string {
   if (relPath.startsWith('assets/06_characters/')) return 'Character Cards (512 Roster)';
   if (relPath.startsWith('public/assets/')) return 'Legacy Prototype / Reference Images';
   if (relPath.startsWith('src/assets/images/')) return 'Web Source Reference Sheets';
+  if (relPath.startsWith('src/latest_assets/')) return 'Latest Character Sheets';
   return 'Other';
 }
 
@@ -135,6 +138,7 @@ function scanInventory() {
   walkImages(ASSETS_DIR, 'assets', 'assets', items);
   walkImages(PUBLIC_ASSETS_DIR, 'public/assets', 'public_assets', items);
   walkImages(SRC_IMAGES_DIR, 'src/assets/images', 'src_images', items);
+  walkImages(SRC_LATEST_CHARS_DIR, 'src/latest_assets/characters', 'src_latest', items);
 
   items.sort((a, b) => a.path.localeCompare(b.path));
 
@@ -158,7 +162,7 @@ function scanInventory() {
 
 function safeResolveOriginal(relPath: string): string | null {
   const normalized = path.posix.normalize(relPath).replace(/^\/+/, '');
-  const allowedPrefixes = ['assets/', 'public/assets/', 'src/assets/images/'];
+  const allowedPrefixes = ['assets/', 'public/assets/', 'src/assets/images/', 'src/latest_assets/'];
   if (!allowedPrefixes.some((p) => normalized.startsWith(p))) return null;
   const resolved = path.resolve(__dirname, normalized);
   if (!resolved.startsWith(__dirname + path.sep)) return null;
@@ -471,7 +475,7 @@ async function startServer() {
       const inv = scanInventory();
       const scope = originalsScope ?? 'all';
       for (const item of inv.items) {
-        if (item.sourceRoot !== 'assets') continue;
+        if (item.sourceRoot !== 'assets' && !(scope === 'pilot' && item.inPilotScope)) continue;
         if (item.path.startsWith('assets/godot_pack/') || item.path.startsWith('assets/characters_godot/') || item.path.startsWith('assets/props_godot/') || item.path.startsWith('assets/tilesets_godot/')) continue;
         if (scope === 'pilot' && !item.inPilotScope) continue;
         const resolved = safeResolveOriginal(item.path);

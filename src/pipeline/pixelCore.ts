@@ -848,7 +848,7 @@ export function pixelizeForegroundWithInkDetail(
         const avgR = sumR / samples.length;
         const avgG = sumG / samples.length;
         const avgB = sumB / samples.length;
-        if (brightest.luma - mid.luma > 34 && samples.length >= 4) {
+        if (brightest.luma - mid.luma > 34 && samples.length >= 4 && mid.luma >= 95) {
           const highlightCount = samples.filter(
             (s) => brightest.luma - s.luma < 24
           ).length;
@@ -872,20 +872,105 @@ export function pixelizeForegroundWithInkDetail(
 
   if (options?.fillInteriorGaps) {
     const filled = cloneBuffer(out);
-    for (let y = 1; y < targetH - 1; y++) {
-      for (let x = 1; x < targetW - 1; x++) {
-        const [, , , a] = getPixel(out, x, y);
-        if (a !== 0) continue;
-        const n = getPixel(out, x, y - 1);
-        const s = getPixel(out, x, y + 1);
-        const w = getPixel(out, x - 1, y);
-        const e = getPixel(out, x + 1, y);
-        if (n[3] === 255 && s[3] === 255 && w[3] === 255 && e[3] === 255) {
-          const avgR = Math.round((n[0] + s[0] + w[0] + e[0]) / 4);
-          const avgG = Math.round((n[1] + s[1] + w[1] + e[1]) / 4);
-          const avgB = Math.round((n[2] + s[2] + w[2] + e[2]) / 4);
-          const [cr, cg, cb] = clampNonBlack(avgR, avgG, avgB);
-          setPixel(filled, x, y, cr, cg, cb, 255);
+    // Exterior BFS identifies true background vs small enclosed interior pinholes
+    const ext = new Uint8Array(targetW * targetH);
+    const q = new Int32Array(targetW * targetH);
+    let qHead = 0;
+    let qTail = 0;
+    const pushExt = (x: number, y: number) => {
+      const p = y * targetW + x;
+      if (!ext[p] && filled.data[p * 4 + 3] === 0) {
+        ext[p] = 1;
+        q[qTail++] = p;
+      }
+    };
+    for (let x = 0; x < targetW; x++) {
+      pushExt(x, 0);
+      pushExt(x, targetH - 1);
+    }
+    for (let y = 0; y < targetH; y++) {
+      pushExt(0, y);
+      pushExt(targetW - 1, y);
+    }
+    while (qHead < qTail) {
+      const p = q[qHead++];
+      const x = p % targetW;
+      const y = (p - x) / targetW;
+      if (x > 0) pushExt(x - 1, y);
+      if (x + 1 < targetW) pushExt(x + 1, y);
+      if (y > 0) pushExt(x, y - 1);
+      if (y + 1 < targetH) pushExt(x, y + 1);
+    }
+
+    const vis = new Uint8Array(targetW * targetH);
+    for (let sy = 1; sy < targetH - 1; sy++) {
+      for (let sx = 1; sx < targetW - 1; sx++) {
+        const sp = sy * targetW + sx;
+        if (filled.data[sp * 4 + 3] !== 0 || ext[sp] || vis[sp]) continue;
+        const comp: number[] = [sp];
+        vis[sp] = 1;
+        let ch = 0;
+        while (ch < comp.length) {
+          const cp = comp[ch++];
+          const cx = cp % targetW;
+          const cy = (cp - cx) / targetW;
+          for (const [dx, dy] of [
+            [-1, 0],
+            [1, 0],
+            [0, -1],
+            [0, 1],
+          ] as const) {
+            const nx = cx + dx;
+            const ny = cy + dy;
+            if (nx < 0 || nx >= targetW || ny < 0 || ny >= targetH) continue;
+            const np = ny * targetW + nx;
+            if (!vis[np] && !ext[np] && filled.data[np * 4 + 3] === 0) {
+              vis[np] = 1;
+              comp.push(np);
+            }
+          }
+        }
+        if (comp.length <= 24) {
+          // Fill small interior pinholes iteratively from opaque neighbors
+          let remaining = comp.slice();
+          for (let pass = 0; pass < 6 && remaining.length > 0; pass++) {
+            const nextRem: number[] = [];
+            const updates: Array<{ p: number; r: number; g: number; b: number }> = [];
+            for (const cp of remaining) {
+              const cx = cp % targetW;
+              const cy = (cp - cx) / targetW;
+              let sr = 0, sg = 0, sb = 0, cnt = 0;
+              for (const [dx, dy] of [
+                [-1, 0],
+                [1, 0],
+                [0, -1],
+                [0, 1],
+              ] as const) {
+                const nx = cx + dx;
+                const ny = cy + dy;
+                if (nx < 0 || nx >= targetW || ny < 0 || ny >= targetH) continue;
+                const np = (ny * targetW + nx) * 4;
+                if (filled.data[np + 3] === 255) {
+                  sr += filled.data[np];
+                  sg += filled.data[np + 1];
+                  sb += filled.data[np + 2];
+                  cnt++;
+                }
+              }
+              if (cnt > 0) {
+                const [cr, cg, cb] = clampNonBlack(sr / cnt, sg / cnt, sb / cnt);
+                updates.push({ p: cp, r: cr, g: cg, b: cb });
+              } else {
+                nextRem.push(cp);
+              }
+            }
+            for (const u of updates) {
+              const x = u.p % targetW;
+              const y = (u.p - x) / targetW;
+              setPixel(filled, x, y, u.r, u.g, u.b, 255);
+            }
+            remaining = nextRem;
+          }
         }
       }
     }
