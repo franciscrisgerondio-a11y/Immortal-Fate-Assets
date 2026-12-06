@@ -81,6 +81,9 @@ function readImageDimensions(filePath: string): { width: number | null; height: 
 }
 
 function classifyAsset(relPath: string): string {
+  if (relPath.startsWith('assets/characters_godot/')) return 'Godot Characters (_godot)';
+  if (relPath.startsWith('assets/tilesets_godot/')) return 'Godot Tilesets (_godot)';
+  if (relPath.startsWith('assets/props_godot/')) return 'Godot Props (_godot)';
   if (relPath.startsWith('assets/01_key_art/')) return 'Key Art';
   if (relPath.startsWith('assets/02_protagonists/')) return 'Protagonist Cards & Action Sheets';
   if (relPath.startsWith('assets/03_tilesets/core_zones/')) return 'Core Zone Tilesets';
@@ -119,18 +122,30 @@ function walkImages(
           bytes: stat.size,
           width: dims.width,
           height: dims.height,
-          inPilotScope: PILOT_PATHS.has(rel),
+          inPilotScope: PILOT_PATHS.has(rel) || isInGodotFolder(rel),
         });
       }
     }
   }
 }
 
-function scanInventory() {
-  const items: InventoryItem[] = [];
-  walkImages(ASSETS_DIR, 'assets', 'assets', items);
-  walkImages(PUBLIC_ASSETS_DIR, 'public/assets', 'public_assets', items);
-  walkImages(SRC_IMAGES_DIR, 'src/assets/images', 'src_images', items);
+function isInGodotFolder(relPath: string): boolean {
+  const clean = relPath.replace(/\\/g, '/').replace(/^\/+/, '');
+  const lastSlash = clean.lastIndexOf('/');
+  if (lastSlash <= 0) return false;
+  const dirPart = clean.slice(0, lastSlash);
+  return dirPart.split('/').some((seg) => seg.includes('_godot'));
+}
+
+function scanInventory(godotFoldersOnly = false) {
+  const allItems: InventoryItem[] = [];
+  walkImages(ASSETS_DIR, 'assets', 'assets', allItems);
+  walkImages(PUBLIC_ASSETS_DIR, 'public/assets', 'public_assets', allItems);
+  walkImages(SRC_IMAGES_DIR, 'src/assets/images', 'src_images', allItems);
+
+  const items = godotFoldersOnly
+    ? allItems.filter((item) => isInGodotFolder(item.path))
+    : allItems;
 
   items.sort((a, b) => a.path.localeCompare(b.path));
 
@@ -245,11 +260,11 @@ function buildZip(entries: Array<{ path: string; data: Uint8Array }>): Buffer {
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '32mb' }));
+  app.use(express.json({ limit: '128mb' }));
 
-  // 1. Read-only asset inventory across the entire repo
+  // 1. Read-only asset inventory restricted strictly to *_godot folders
   app.get('/api/inventory', (_req, res) => {
-    const inv = scanInventory();
+    const inv = scanInventory(true);
     res.json(inv);
   });
 
@@ -347,6 +362,7 @@ async function startServer() {
       const scope = originalsScope ?? 'all';
       for (const item of inv.items) {
         if (item.sourceRoot !== 'assets') continue;
+        if (isInGodotFolder(item.path)) continue;
         if (scope === 'pilot' && !item.inPilotScope) continue;
         const resolved = safeResolveOriginal(item.path);
         if (!resolved) continue;

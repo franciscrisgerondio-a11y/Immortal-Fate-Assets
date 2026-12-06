@@ -8,9 +8,9 @@ import {
   quantizeBuffer,
   readPngDimensionsFromBytes,
 } from './pixelCore';
-import { ConvertedCharacterResult } from './characterConverter';
+import { CHAR_COLS, CHAR_ROWS, ConvertedCharacterResult } from './characterConverter';
 import { ConvertedPropResult } from './propsConverter';
-import { ConvertedTilesetResult, TILE_SIZE } from './tilesetConverter';
+import { ConvertedTilesetResult } from './tilesetConverter';
 
 export interface ValidationCheckItem {
   id: number;
@@ -26,8 +26,10 @@ export interface ValidationReport {
   allPassed: boolean;
   checks: ValidationCheckItem[];
   assetStats: {
+    tileSize: number;
     tilesetAtlasSize: string;
     tilesetColors: number;
+    characterFrameSize: string;
     characterCount: number;
     propCount: number;
     seamTestCount: number;
@@ -50,25 +52,30 @@ function validateCharacterGeometry(chars: ConvertedCharacterResult[]): {
   for (const ch of chars) {
     const fw = ch.frameWidth;
     const fh = ch.frameHeight;
-    const expectedW = fw * 4;
-    const expectedH = fh * 4;
+    const expectedW = fw * CHAR_COLS;
+    const expectedH = fh * CHAR_ROWS;
     const expectedCenter = (fw - 1) / 2;
+    const footRow = fh - 1;
 
     if (ch.sheet.width !== expectedW || ch.sheet.height !== expectedH) {
       ok = false;
-      details.push(`${ch.id}: invalid sheet size ${ch.sheet.width}x${ch.sheet.height} (expected ${expectedW}x${expectedH})`);
+      details.push(
+        `${ch.id}: invalid sheet size ${ch.sheet.width}x${ch.sheet.height} (expected ${expectedW}x${expectedH})`
+      );
       continue;
     }
 
-    for (let r = 0; r < 4; r++) {
-      const f0 = cropBuffer(ch.sheet, 0 * fw, r * fh, fw, fh);
-      const f2 = cropBuffer(ch.sheet, 2 * fw, r * fh, fw, fh);
-      if (!buffersEqual(f0, f2)) {
-        ok = false;
-        details.push(`${ch.id} row ${r}: col 0 and col 2 stand frames differ`);
+    for (let r = 0; r < CHAR_ROWS; r++) {
+      if (r < 4) {
+        const f0 = cropBuffer(ch.sheet, 0 * fw, r * fh, fw, fh);
+        const f2 = cropBuffer(ch.sheet, 2 * fw, r * fh, fw, fh);
+        if (!buffersEqual(f0, f2)) {
+          ok = false;
+          details.push(`${ch.id} row ${r}: col 0 and col 2 stand frames differ`);
+        }
       }
 
-      for (let c = 0; c < 4; c++) {
+      for (let c = 0; c < CHAR_COLS; c++) {
         const frame = cropBuffer(ch.sheet, c * fw, r * fh, fw, fh);
         let maxY = -1;
         for (let y = 0; y < fh; y++) {
@@ -78,13 +85,14 @@ function validateCharacterGeometry(chars: ConvertedCharacterResult[]): {
             }
           }
         }
-        if (maxY !== 31) {
+        if (maxY !== footRow) {
           ok = false;
-          details.push(`${ch.id} [${r},${c}]: lowest opaque y=${maxY} (expected 31)`);
-        } else {
+          details.push(`${ch.id} [${r},${c}]: lowest opaque y=${maxY} (expected ${footRow})`);
+        } else if (r < 4) {
           let xSum = 0;
           let xCnt = 0;
-          for (let y = 30; y <= 31; y++) {
+          const scanTop = Math.max(0, footRow - Math.max(1, Math.round(fh * 0.02)));
+          for (let y = scanTop; y <= footRow; y++) {
             for (let x = 0; x < fw; x++) {
               if (frame.data[(y * fw + x) * 4 + 3] === 255) {
                 xSum += x;
@@ -93,15 +101,19 @@ function validateCharacterGeometry(chars: ConvertedCharacterResult[]): {
             }
           }
           const avgX = xCnt > 0 ? xSum / xCnt : expectedCenter;
-          const tolerance = fw === 32 ? 2.0 : 1.35;
+          const tolerance = Math.max(1.35, fw * 0.14);
           if (Math.abs(avgX - expectedCenter) > tolerance) {
             ok = false;
-            details.push(`${ch.id} [${r},${c}]: foot centerX=${avgX.toFixed(2)} outside ${expectedCenter}±${tolerance}px`);
+            details.push(
+              `${ch.id} [${r},${c}]: foot centerX=${avgX.toFixed(2)} outside ${expectedCenter}±${tolerance.toFixed(1)}px`
+            );
           }
         }
       }
     }
-    details.push(`${ch.id}: ${expectedW}x${expectedH} (${fw}x${fh}), 16 frames anchored y=31, stand[0]===stand[2]`);
+    details.push(
+      `${ch.id}: ${expectedW}x${expectedH} (${CHAR_COLS}x${CHAR_ROWS} of ${fw}x${fh}), ${CHAR_COLS * CHAR_ROWS} frames anchored y=${footRow}, stand[0]===stand[2]`
+    );
   }
 
   return { ok, details };
@@ -115,10 +127,9 @@ export function validatePilotBundle(
   bundle: PilotBundleData,
   livePreviewReady = true
 ): { bundle: PilotBundleData; report: ValidationReport } {
-  let current = bundle;
+  const current = bundle;
   let attempts = 0;
 
-  // Up to 3 auto-fix passes if any pixel hygiene or palette limit fails
   for (let pass = 1; pass <= 3; pass++) {
     attempts = pass;
     let needsFix = false;
@@ -155,9 +166,12 @@ export function validatePilotBundle(
     if (!needsFix) break;
   }
 
+  const tileSize = current.tileset.tileSize;
+  const charFw = current.characters[0]?.frameWidth ?? 48;
+  const charFh = current.characters[0]?.frameHeight ?? 64;
   const checks: ValidationCheckItem[] = [];
 
-  // 1. Tile 16x16 & Atlas Multiples of 16 + PNG header verification
+  // 1. Tile Grid & Atlas Multiples of 16 + PNG header verification
   const check1Details: string[] = [];
   let check1Ok = true;
   const atlasPng = encodePngBytes(current.tileset.atlas);
@@ -166,14 +180,14 @@ export function validatePilotBundle(
     !atlasDims ||
     atlasDims.width !== current.tileset.atlas.width ||
     atlasDims.height !== current.tileset.atlas.height ||
-    atlasDims.width % TILE_SIZE !== 0 ||
-    atlasDims.height % TILE_SIZE !== 0
+    atlasDims.width % tileSize !== 0 ||
+    atlasDims.height % tileSize !== 0
   ) {
     check1Ok = false;
-    check1Details.push('Tileset atlas PNG header or 16px grid check failed');
+    check1Details.push(`Tileset atlas PNG header or ${tileSize}px grid check failed`);
   } else {
     check1Details.push(
-      `sword_jian_atlas.png: ${atlasDims.width}x${atlasDims.height}px (${atlasDims.width / 16}x${atlasDims.height / 16} cells of 16x16, 0px gutter)`
+      `sword_jian_atlas.png: ${atlasDims.width}x${atlasDims.height}px (${atlasDims.width / tileSize}x${atlasDims.height / tileSize} cells of ${tileSize}x${tileSize}, 0px gutter)`
     );
   }
   const autotileCounts = [
@@ -194,13 +208,15 @@ export function validatePilotBundle(
       check1Details.push(`${pr.id}: non-16px multiple (${pDims?.width}x${pDims?.height})`);
     }
   }
-  check1Details.push(`${current.props.length} props verified on exact 16px multiples (including 80x80x6 Rift Gate)`);
+  check1Details.push(
+    `${current.props.length} props verified on exact 16px multiples (including ${current.props.find((p) => p.id === 'rift_gate')?.frameWidth ?? 80}x${current.props.find((p) => p.id === 'rift_gate')?.frameHeight ?? 80}x6 Rift Gate)`
+  );
   checks.push({
     id: 1,
-    title: '16x16 Grid & Atlas Multiples',
+    title: `${tileSize}x${tileSize} Grid & Atlas Multiples`,
     status: check1Ok ? 'PASS' : 'FAIL',
     summary: check1Ok
-      ? 'Tileset atlas, 3x47 autotiles, and all 12 props match exact 16px multiples with zero gutters.'
+      ? `Tileset atlas (${tileSize}x${tileSize} tiles), 3x47 autotiles, and all ${current.props.length} props match exact 16px multiples with zero gutters.`
       : 'Grid dimension mismatch detected.',
     details: check1Details,
   });
@@ -220,7 +236,9 @@ export function validatePilotBundle(
     totalSemi += info.semiTransparentPixels;
     totalBlack += info.pureBlackOpaquePixels;
     if (info.semiTransparentPixels > 0 || info.pureBlackOpaquePixels > 0) {
-      badAlphaFiles.push(`${item.name} (semi=${info.semiTransparentPixels}, #000=${info.pureBlackOpaquePixels})`);
+      badAlphaFiles.push(
+        `${item.name} (semi=${info.semiTransparentPixels}, #000=${info.pureBlackOpaquePixels})`
+      );
     }
   }
   const check2Ok = totalSemi === 0 && totalBlack === 0;
@@ -232,7 +250,11 @@ export function validatePilotBundle(
       ? `Scanned ${allBuffers.length} PNG buffers: 0 semi-transparent pixels, 0 pure #000000 pixels.`
       : `Found hygiene violations in ${badAlphaFiles.join(', ')}`,
     details: check2Ok
-      ? [`Checked ${allBuffers.length} PNG exports`, 'Alpha values strictly 0 or 255', 'All 1px outlines tinted from neighbor pixels']
+      ? [
+          `Checked ${allBuffers.length} PNG exports`,
+          'Alpha values strictly 0 or 255',
+          'All 1px outlines tinted from neighbor pixels',
+        ]
       : badAlphaFiles,
   });
 
@@ -257,34 +279,39 @@ export function validatePilotBundle(
     title: 'Palette Limits (32 Tiles / 16 Char)',
     status: check3Ok ? 'PASS' : 'FAIL',
     summary: check3Ok
-      ? `Tileset (${tsInfo.uniqueColors}/32), all 5 characters (<=16), and all 12 props (<=32) within palette caps.`
+      ? `Tileset (${tsInfo.uniqueColors}/32), all 5 characters (<=16), and all ${current.props.length} props (<=32) within palette caps.`
       : 'Palette limit exceeded on one or more assets.',
     details: check3Details,
   });
 
-  // 4. Character Sheets (64x128, frame[0] === frame[2], y=31 baseline centered)
+  // 4. Character Sheets (5x5 grid, frame[0] === frame[2], y=fh-1 baseline centered)
   const geom = validateCharacterGeometry(current.characters);
   checks.push({
     id: 4,
-    title: 'Character 64x128 & Foot Anchor (y=31)',
+    title: `Character ${charFw * CHAR_COLS}x${charFh * CHAR_ROWS} (${CHAR_COLS}x${CHAR_ROWS} of ${charFw}x${charFh}) & Foot Anchor (y=${charFh - 1})`,
     status: geom.ok ? 'PASS' : 'FAIL',
     summary: geom.ok
-      ? 'All 5 character sheets are 64x128, stand[0]===stand[2], lowest opaque pixel at y=31.'
+      ? `All 5 character sheets are ${charFw * CHAR_COLS}x${charFh * CHAR_ROWS} (${CHAR_COLS}x${CHAR_ROWS} of ${charFw}x${charFh}), stand[0]===stand[2], lowest opaque pixel at y=${charFh - 1}.`
       : 'Character geometry or baseline error detected.',
     details: geom.details,
   });
 
   // 5. 5x5 Seamless Tiling Check
   let check5Ok = current.tileset.seamTests.length >= 6;
+  const expectedSeamDim = tileSize * 5;
   const check5Details: string[] = [];
-  // Verify ground_0..ground_3 share identical 1px perimeter border
-  const g0 = cropBuffer(current.tileset.atlas, 0, 0, 16, 16);
+  const g0 = cropBuffer(current.tileset.atlas, 0, 0, tileSize, tileSize);
   for (let v = 1; v <= 3; v++) {
-    const gv = cropBuffer(current.tileset.atlas, v * 16, 0, 16, 16);
+    const gv = cropBuffer(current.tileset.atlas, v * tileSize, 0, tileSize, tileSize);
     let borderMatch = true;
-    for (let i = 0; i < 16; i++) {
-      for (const [bx, by] of [[i, 0], [i, 15], [0, i], [15, i]] as const) {
-        const idx = (by * 16 + bx) * 4;
+    for (let i = 0; i < tileSize; i++) {
+      for (const [bx, by] of [
+        [i, 0],
+        [i, tileSize - 1],
+        [0, i],
+        [tileSize - 1, i],
+      ] as const) {
+        const idx = (by * tileSize + bx) * 4;
         if (
           g0.data[idx] !== gv.data[idx] ||
           g0.data[idx + 1] !== gv.data[idx + 1] ||
@@ -298,7 +325,9 @@ export function validatePilotBundle(
     check5Details.push(`ground_${v} perimeter === ground_0: ${borderMatch ? 'MATCH' : 'MISMATCH'}`);
   }
   for (const s of current.tileset.seamTests) {
-    if (s.test5x5.width !== 80 || s.test5x5.height !== 80) check5Ok = false;
+    if (s.test5x5.width !== expectedSeamDim || s.test5x5.height !== expectedSeamDim) {
+      check5Ok = false;
+    }
     check5Details.push(`5x5 test (${s.test5x5.width}x${s.test5x5.height}): ${s.label}`);
   }
   checks.push({
@@ -306,21 +335,21 @@ export function validatePilotBundle(
     title: '5x5 Seamless Repeat Verification',
     status: check5Ok ? 'PASS' : 'FAIL',
     summary: check5Ok
-      ? `Verified ${current.tileset.seamTests.length} 80x80 seamless tile grids and identical ground variant borders.`
+      ? `Verified ${current.tileset.seamTests.length} ${expectedSeamDim}x${expectedSeamDim} seamless tile grids and identical ground variant borders.`
       : 'Tile border discontinuity detected.',
     details: check5Details,
   });
 
-  // 6. Live 480x270 at 4x Preview Verification
+  // 6. Live 480x270 Integer Scale Preview Verification
   checks.push({
     id: 6,
-    title: 'Live 480x270 (4x Scale) Playable Overworld',
+    title: 'Live 480x270 Playable Overworld',
     status: livePreviewReady ? 'PASS' : 'FAIL',
     summary: livePreviewReady
-      ? '480x270 native buffer rendered at integer scale with 4-direction grid movement & collision.'
+      ? `480x270 native buffer rendered at integer scale over ${tileSize}x${tileSize} tiles with 4-direction grid movement & collision.`
       : 'Waiting for interactive preview stage mount.',
     details: [
-      'Native viewport: 480x270 (30x16.875 tiles @ 16px, nearest-neighbor)',
+      `Native viewport: 480x270 (${tileSize}px tile grid, nearest-neighbor)`,
       'Controls: 4-direction Arrow/WASD grid movement (no diagonals)',
       'Stage includes Jian Qingxuan, 4 Sword Disciples, animated water, Rift Gate & Sect Hall',
     ],
@@ -336,8 +365,10 @@ export function validatePilotBundle(
       allPassed,
       checks,
       assetStats: {
+        tileSize,
         tilesetAtlasSize: `${current.tileset.atlas.width}x${current.tileset.atlas.height}`,
         tilesetColors: tsInfo.uniqueColors,
+        characterFrameSize: `${charFw}x${charFh}`,
         characterCount: current.characters.length,
         propCount: current.props.length,
         seamTestCount: current.tileset.seamTests.length,

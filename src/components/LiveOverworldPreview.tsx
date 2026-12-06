@@ -24,7 +24,6 @@ const MAP_W = 30;
 const MAP_H = 17;
 const VIEW_W = 480;
 const VIEW_H = 270;
-const TILE = 16;
 
 type TerrainLayer = 'ground' | 'path' | 'water' | 'deep_water' | 'cliff';
 
@@ -164,8 +163,9 @@ interface Props {
 }
 
 export function LiveOverworldPreview({ tileset, characters, props }: Props) {
+  const tilePx = tileset.tileSize;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [scaleMode, setScaleMode] = useState<'4x' | '2x' | 'fit'>('4x');
+  const [scaleMode, setScaleMode] = useState<'4x' | '2x' | 'fit'>('2x');
   const mapData = useMemo(() => buildPilotMap(), []);
 
   // Build lookup tables & collision grid
@@ -195,7 +195,7 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
       if (!def) continue;
       if (placed.propId === 'arched_bridge') {
         for (let dy = -1; dy <= 0; dy++) {
-          for (let dx = -2; dx <= 0; dx++) {
+          for (let dx = -2; dx <= 1; dx++) {
             const tx = placed.anchorTileX + dx;
             const ty = placed.anchorTileY + dy;
             blocked.delete(`${tx},${ty}`);
@@ -220,8 +220,8 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
   const playerRef = useRef({
     tileX: mapData.spawn.x,
     tileY: mapData.spawn.y,
-    pixelX: mapData.spawn.x * TILE,
-    pixelY: mapData.spawn.y * TILE,
+    pixelX: mapData.spawn.x * tilePx,
+    pixelY: mapData.spawn.y * tilePx,
     targetX: mapData.spawn.x,
     targetY: mapData.spawn.y,
     moving: false,
@@ -229,6 +229,16 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
     walkTimer: 0,
     stepToggle: 0,
   });
+
+  // Sync pixel coordinates if user toggles between 16px and 32px tile grids
+  useEffect(() => {
+    const p = playerRef.current;
+    p.moving = false;
+    p.targetX = p.tileX;
+    p.targetY = p.tileY;
+    p.pixelX = p.tileX * tilePx;
+    p.pixelY = p.tileY * tilePx;
+  }, [tilePx]);
 
   const heldDirRef = useRef<Direction | null>(null);
   const [hudPos, setHudPos] = useState({ x: mapData.spawn.x, y: mapData.spawn.y, dir: 'down' as Direction });
@@ -323,9 +333,9 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
         tryStep(heldDirRef.current);
       }
       if (p.moving) {
-        const speedPx = 64; // 4 tiles/sec Pokemon Gen 4/5 walking cadence
-        const targetPxX = p.targetX * TILE;
-        const targetPxY = p.targetY * TILE;
+        const speedPx = tilePx * 4; // 4 tiles/sec Pokemon Gen 4/5 walking cadence
+        const targetPxX = p.targetX * tilePx;
+        const targetPxY = p.targetY * tilePx;
         const dx = targetPxX - p.pixelX;
         const dy = targetPxY - p.pixelY;
         const dist = Math.abs(dx) + Math.abs(dy);
@@ -345,9 +355,29 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
 
       ctx.clearRect(0, 0, VIEW_W, VIEW_H);
 
+      const worldW = MAP_W * tilePx;
+      const worldH = MAP_H * tilePx;
+      const camX =
+        worldW <= VIEW_W
+          ? 0
+          : Math.max(
+              0,
+              Math.min(worldW - VIEW_W, Math.round(p.pixelX + tilePx / 2 - VIEW_W / 2))
+            );
+      const camY =
+        worldH <= VIEW_H
+          ? 0
+          : Math.max(
+              0,
+              Math.min(worldH - VIEW_H, Math.round(p.pixelY + tilePx / 2 - VIEW_H / 2))
+            );
+
+      ctx.save();
+      ctx.translate(-camX, -camY);
+
       const waterFrame = Math.floor(now / 250) % 4;
 
-      // 1. Draw 16x16 terrain & 47-tile autotiles
+      // 1. Draw tilePx terrain & 47-tile autotiles
       for (let y = 0; y < MAP_H; y++) {
         for (let x = 0; x < MAP_W; x++) {
           const cell = mapData.grid[y][x];
@@ -388,20 +418,15 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
 
           ctx.drawImage(
             atlasCanvas,
-            col * TILE,
-            row * TILE,
-            TILE,
-            TILE,
-            x * TILE,
-            y * TILE,
-            TILE,
-            TILE
+            col * tilePx,
+            row * tilePx,
+            tilePx,
+            tilePx,
+            x * tilePx,
+            y * tilePx,
+            tilePx,
+            tilePx
           );
-
-          // Cliff southern face beneath plateau edges
-          if (cell === 'cliff' && y + 1 < MAP_H && mapData.grid[y + 1][x] !== 'cliff') {
-            // Subtle cliff drop already baked in ground_to_cliff southern border
-          }
         }
       }
 
@@ -411,8 +436,8 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
         const bDef = propMap.get('arched_bridge');
         const bImg = propCanvases.get('arched_bridge');
         if (bDef && bImg) {
-          const drawX = bridgePlaced.anchorTileX * TILE + 8 - bDef.anchorX;
-          const drawY = (bridgePlaced.anchorTileY + 1) * TILE - bDef.anchorY;
+          const drawX = bridgePlaced.anchorTileX * tilePx + Math.floor(tilePx / 2) - bDef.anchorX;
+          const drawY = (bridgePlaced.anchorTileY + 1) * tilePx - bDef.anchorY;
           ctx.drawImage(bImg, 0, 0, bDef.frameWidth, bDef.frameHeight, drawX, drawY, bDef.frameWidth, bDef.frameHeight);
         }
       }
@@ -426,11 +451,11 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
         const img = propCanvases.get(placed.propId);
         if (!def || !img) continue;
         const frameIdx = def.frames > 1 ? Math.floor((now / 1000) * def.fps) % def.frames : 0;
-        const anchorPxY = (placed.anchorTileY + 1) * TILE;
-        const drawX = placed.anchorTileX * TILE + 8 - def.anchorX;
+        const anchorPxY = (placed.anchorTileY + 1) * tilePx;
+        const drawX = placed.anchorTileX * tilePx + Math.floor(tilePx / 2) - def.anchorX;
         const drawY = anchorPxY - def.anchorY;
         renderables.push({
-          sortY: anchorPxY - (placed.propId === 'stone_paifang' ? 8 : 0),
+          sortY: anchorPxY - (placed.propId === 'stone_paifang' ? Math.floor(tilePx / 2) : 0),
           draw: () => {
             ctx.drawImage(
               img,
@@ -455,14 +480,17 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
         if (!ch || !img) continue;
         const fw = ch.frameWidth;
         const fh = ch.frameHeight;
-        const anchorPxY = (npc.tileY + 1) * TILE;
-        const drawX = npc.tileX * TILE + Math.floor((TILE - fw) / 2);
-        const drawY = anchorPxY - fh;
+        const charScale = fh > tilePx * 2 ? (tilePx * 2) / fh : 1;
+        const drawW = Math.round(fw * charScale);
+        const drawH = Math.round(fh * charScale);
+        const anchorPxY = (npc.tileY + 1) * tilePx;
+        const drawX = npc.tileX * tilePx + Math.floor((tilePx - drawW) / 2);
+        const drawY = anchorPxY - drawH;
         const row = dirRow[npc.dir];
         renderables.push({
           sortY: anchorPxY,
           draw: () => {
-            ctx.drawImage(img, 0, row * fh, fw, fh, drawX, drawY, fw, fh);
+            ctx.drawImage(img, 0, row * fh, fw, fh, drawX, drawY, drawW, drawH);
           },
         });
       }
@@ -473,13 +501,16 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
       if (heroDef && heroImg) {
         const fw = heroDef.frameWidth;
         const fh = heroDef.frameHeight;
-        const anchorPxY = Math.round(p.pixelY) + TILE;
-        const drawX = Math.round(p.pixelX) + Math.floor((TILE - fw) / 2);
-        const drawY = anchorPxY - fh;
+        const charScale = fh > tilePx * 2 ? (tilePx * 2) / fh : 1;
+        const drawW = Math.round(fw * charScale);
+        const drawH = Math.round(fh * charScale);
+        const anchorPxY = Math.round(p.pixelY) + tilePx;
+        const drawX = Math.round(p.pixelX) + Math.floor((tilePx - drawW) / 2);
+        const drawY = anchorPxY - drawH;
         const row = dirRow[p.dir];
         let col = 0;
         if (p.moving) {
-          const frac = (Math.abs(p.targetX * TILE - p.pixelX) + Math.abs(p.targetY * TILE - p.pixelY)) / TILE;
+          const frac = (Math.abs(p.targetX * tilePx - p.pixelX) + Math.abs(p.targetY * tilePx - p.pixelY)) / tilePx;
           col = frac > 0.25 && frac < 0.85 ? p.stepToggle : 0;
         }
         renderables.push({
@@ -493,8 +524,8 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
               fh,
               drawX,
               drawY,
-              fw,
-              fh
+              drawW,
+              drawH
             );
           },
         });
@@ -503,19 +534,21 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
       renderables.sort((a, b) => a.sortY - b.sortY);
       for (const r of renderables) r.draw();
 
+      ctx.restore();
+
       rafId = requestAnimationFrame(renderFrame);
     };
 
     rafId = requestAnimationFrame(renderFrame);
     return () => cancelAnimationFrame(rafId);
-  }, [tileset, props, characters, mapData, propMap, charMap, blockedTiles, bridgeTiles]);
+  }, [tileset, props, characters, mapData, propMap, charMap, blockedTiles, bridgeTiles, tilePx]);
 
   const handleReset = () => {
     playerRef.current = {
       tileX: mapData.spawn.x,
       tileY: mapData.spawn.y,
-      pixelX: mapData.spawn.x * TILE,
-      pixelY: mapData.spawn.y * TILE,
+      pixelX: mapData.spawn.x * tilePx,
+      pixelY: mapData.spawn.y * tilePx,
       targetX: mapData.spawn.x,
       targetY: mapData.spawn.y,
       moving: false,
@@ -599,9 +632,11 @@ export function LiveOverworldPreview({ tileset, characters, props }: Props) {
       </div>
 
       <div className="px-4 py-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-300">
-        <div className="flex items-center gap-4 font-mono tabular-nums">
+        <div className="flex flex-wrap items-center gap-4 font-mono tabular-nums">
           <span>Viewport: 480×270</span>
-          <span>Tile: ({hudPos.x}, {hudPos.y})</span>
+          <span>Tile Grid: {tilePx}×{tilePx}px</span>
+          <span>Sprite: {characters[0]?.frameWidth ?? 256}×{characters[0]?.frameHeight ?? 256}px (5×5)</span>
+          <span>Pos: ({hudPos.x}, {hudPos.y})</span>
           <span>Facing: {hudPos.dir}</span>
         </div>
         <div className="flex items-center gap-1.5">

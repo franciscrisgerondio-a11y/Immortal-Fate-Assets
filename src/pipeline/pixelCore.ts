@@ -299,7 +299,10 @@ export function mixRgb(a: RGB, b: RGB, t: number): [number, number, number] {
 
 export function quantizeBuffer(buf: PixelBuffer, maxColors: number): PixelBuffer {
   const clean = enforceBinaryAlpha(buf);
-  const counts = new Map<number, { rgb: [number, number, number]; count: number }>();
+  const counts = new Map<
+    number,
+    { rgb: [number, number, number]; count: number; chroma: number }
+  >();
 
   for (let i = 0; i < clean.data.length; i += 4) {
     if (clean.data[i + 3] === 0) continue;
@@ -308,16 +311,58 @@ export function quantizeBuffer(buf: PixelBuffer, maxColors: number): PixelBuffer
     const b = clean.data[i + 2];
     const key = (r << 16) | (g << 8) | b;
     const existing = counts.get(key);
-    if (existing) existing.count++;
-    else counts.set(key, { rgb: [r, g, b], count: 1 });
+    if (existing) {
+      existing.count++;
+    } else {
+      const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+      counts.set(key, { rgb: [r, g, b], count: 1, chroma });
+    }
   }
 
   if (counts.size <= maxColors) {
     return clean;
   }
 
-  // Greedily merge closest color pairs weighted by frequency until <= maxColors
-  const entries = Array.from(counts.values());
+  // Pre-cluster into <= 96 perceptual buckets when source has many tones
+  let entries = Array.from(counts.values());
+  if (entries.length > 96) {
+    const coarse = new Map<
+      number,
+      { rSum: number; gSum: number; bSum: number; count: number; maxChroma: number }
+    >();
+    for (const e of entries) {
+      const qr = e.rgb[0] >> 3;
+      const qg = e.rgb[1] >> 3;
+      const qb = e.rgb[2] >> 3;
+      const key = (qr << 10) | (qg << 5) | qb;
+      const b = coarse.get(key);
+      if (b) {
+        b.rSum += e.rgb[0] * e.count;
+        b.gSum += e.rgb[1] * e.count;
+        b.bSum += e.rgb[2] * e.count;
+        b.count += e.count;
+        if (e.chroma > b.maxChroma) b.maxChroma = e.chroma;
+      } else {
+        coarse.set(key, {
+          rSum: e.rgb[0] * e.count,
+          gSum: e.rgb[1] * e.count,
+          bSum: e.rgb[2] * e.count,
+          count: e.count,
+          maxChroma: e.chroma,
+        });
+      }
+    }
+    entries = Array.from(coarse.values())
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 96)
+      .map((b) => ({
+        rgb: clampNonBlack(b.rSum / b.count, b.gSum / b.count, b.bSum / b.count),
+        count: b.count,
+        chroma: b.maxChroma,
+      }));
+  }
+
+  // Greedily merge closest color pairs weighted by frequency + chroma salience until <= maxColors
   while (entries.length > maxColors) {
     let bestI = 0;
     let bestJ = 1;
@@ -330,7 +375,9 @@ export function quantizeBuffer(buf: PixelBuffer, maxColors: number): PixelBuffer
         const db = entries[i].rgb[2] - entries[j].rgb[2];
         const distSq = dr * dr * 0.3 + dg * dg * 0.59 + db * db * 0.11;
         const minCount = Math.min(entries[i].count, entries[j].count);
-        const score = distSq * Math.log2(minCount + 2);
+        const accentBoost =
+          1 + Math.max(entries[i].chroma, entries[j].chroma) / 140;
+        const score = distSq * Math.log2(minCount + 2) * accentBoost;
         if (score < bestScore) {
           bestScore = score;
           bestI = i;
@@ -339,36 +386,46 @@ export function quantizeBuffer(buf: PixelBuffer, maxColors: number): PixelBuffer
       }
     }
 
-    // Keep the higher-count entry as canonical representative
     const keepIdx = entries[bestI].count >= entries[bestJ].count ? bestI : bestJ;
     const dropIdx = keepIdx === bestI ? bestJ : bestI;
     entries[keepIdx].count += entries[dropIdx].count;
+    entries[keepIdx].chroma = Math.max(
+      entries[keepIdx].chroma,
+      entries[dropIdx].chroma
+    );
     entries.splice(dropIdx, 1);
   }
 
   const palette = entries.map((e) => e.rgb);
   const out = cloneBuffer(clean);
+  const cache = new Map<number, [number, number, number]>();
+
   for (let i = 0; i < out.data.length; i += 4) {
     if (out.data[i + 3] === 0) continue;
     const r = out.data[i];
     const g = out.data[i + 1];
     const b = out.data[i + 2];
-    let best = palette[0];
-    let bestDist = Infinity;
-    for (const p of palette) {
-      const dr = r - p[0];
-      const dg = g - p[1];
-      const db = b - p[2];
-      const d = dr * dr * 0.3 + dg * dg * 0.59 + db * db * 0.11;
-      if (d < bestDist) {
-        bestDist = d;
-        best = p;
+    const key = (r << 16) | (g << 8) | b;
+    let mapped = cache.get(key);
+    if (!mapped) {
+      let best = palette[0];
+      let bestDist = Infinity;
+      for (const p of palette) {
+        const dr = r - p[0];
+        const dg = g - p[1];
+        const db = b - p[2];
+        const d = dr * dr * 0.3 + dg * dg * 0.59 + db * db * 0.11;
+        if (d < bestDist) {
+          bestDist = d;
+          best = p;
+        }
       }
+      mapped = clampNonBlack(best[0], best[1], best[2]);
+      cache.set(key, mapped);
     }
-    const [cr, cg, cb] = clampNonBlack(best[0], best[1], best[2]);
-    out.data[i] = cr;
-    out.data[i + 1] = cg;
-    out.data[i + 2] = cb;
+    out.data[i] = mapped[0];
+    out.data[i + 1] = mapped[1];
+    out.data[i + 2] = mapped[2];
     out.data[i + 3] = 255;
   }
   return out;
@@ -476,16 +533,29 @@ export async function extractPaletteFromOriginalUrl(
 export interface OriginalForegroundBitmap {
   width: number;
   height: number;
-  data: Uint8ClampedArray; // cropped tightly to non-white / opaque character bounds
+  data: Uint8ClampedArray; // cropped tightly to non-background / opaque bounds
+}
+
+export interface NormalizedCropBox {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
 }
 
 /**
- * Loads an original portrait/card (PNG with alpha or JPG on white backdrop),
- * strips the backdrop cleanly, and returns a tightly cropped RGBA pixel buffer
- * without modifying the original file on disk.
+ * Loads an original artwork (full image or normalized sub-region), removes the outer paper
+ * backdrop via border flood-fill (preserving interior whites like cloaks, snow & porcelain),
+ * and returns a tightly cropped RGBA buffer without altering the original file on disk.
  */
 export async function loadOriginalForeground(
-  url: string
+  url: string,
+  options?: {
+    crop?: NormalizedCropBox;
+    maxDim?: number;
+    stripWhiteBg?: boolean;
+    keepLargestComponent?: boolean;
+  }
 ): Promise<OriginalForegroundBitmap | null> {
   if (typeof document === 'undefined') return null;
   const img = await new Promise<HTMLImageElement>((resolve, reject) => {
@@ -496,43 +566,167 @@ export async function loadOriginalForeground(
     el.src = url;
   });
 
-  const w = Math.min(256, img.naturalWidth || 256);
-  const h = Math.min(256, img.naturalHeight || 256);
+  const natW = img.naturalWidth || 512;
+  const natH = img.naturalHeight || 512;
+  const crop = options?.crop ?? { x0: 0, y0: 0, x1: 1, y1: 1 };
+  const sx = Math.max(0, Math.floor(crop.x0 * natW));
+  const sy = Math.max(0, Math.floor(crop.y0 * natH));
+  const sw = Math.max(1, Math.min(natW - sx, Math.ceil((crop.x1 - crop.x0) * natW)));
+  const sh = Math.max(1, Math.min(natH - sy, Math.ceil((crop.y1 - crop.y0) * natH)));
+
+  const maxDim = options?.maxDim ?? 320;
+  const scale = Math.min(1, maxDim / Math.max(sw, sh));
+  const w = Math.max(1, Math.round(sw * scale));
+  const h = Math.max(1, Math.round(sh * scale));
+
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
   ctx.imageSmoothingEnabled = true;
-  ctx.drawImage(img, 0, 0, w, h);
-  const imgData = ctx.getImageData(0, 0, w, h);
-  const src = imgData.data;
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+  const src = ctx.getImageData(0, 0, w, h).data;
 
-  // Determine foreground pixels (alpha >= 128 and not near-white backdrop)
+  const stripWhiteBg = options?.stripWhiteBg ?? true;
+  const clean = new Uint8ClampedArray(src.length);
+  const isBg = new Uint8Array(w * h);
+
+  if (stripWhiteBg) {
+    const isNearWhite = (idx: number) => {
+      const a = src[idx + 3];
+      if (a < 128) return true;
+      const r = src[idx];
+      const g = src[idx + 1];
+      const b = src[idx + 2];
+      return (
+        r > 230 &&
+        g > 230 &&
+        b > 230 &&
+        Math.max(r, g, b) - Math.min(r, g, b) < 24
+      );
+    };
+
+    // Border BFS flood-fill removes outer white paper without poking holes in white robes/jade!
+    const queue = new Int32Array(w * h);
+    let head = 0;
+    let tail = 0;
+    const pushSeed = (x: number, y: number) => {
+      const p = y * w + x;
+      if (isBg[p]) return;
+      if (isNearWhite(p * 4)) {
+        isBg[p] = 1;
+        queue[tail++] = p;
+      }
+    };
+
+    for (let x = 0; x < w; x++) {
+      pushSeed(x, 0);
+      pushSeed(x, h - 1);
+    }
+    for (let y = 0; y < h; y++) {
+      pushSeed(0, y);
+      pushSeed(w - 1, y);
+    }
+
+    while (head < tail) {
+      const p = queue[head++];
+      const x = p % w;
+      const y = (p - x) / w;
+      if (x > 0) pushSeed(x - 1, y);
+      if (x + 1 < w) pushSeed(x + 1, y);
+      if (y > 0) pushSeed(x, y - 1);
+      if (y + 1 < h) pushSeed(x, y + 1);
+    }
+
+    // 1px JPEG halo cleanup: clear pale off-white fringe bordering empty background
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const p = y * w + x;
+        if (isBg[p]) continue;
+        const idx = p * 4;
+        const r = src[idx];
+        const g = src[idx + 1];
+        const b = src[idx + 2];
+        const luma = r * 0.3 + g * 0.59 + b * 0.11;
+        if (
+          luma > 205 &&
+          Math.max(r, g, b) - Math.min(r, g, b) < 20 &&
+          (isBg[p - 1] || isBg[p + 1] || isBg[p - w] || isBg[p + w])
+        ) {
+          isBg[p] = 1;
+        }
+      }
+    }
+  } else {
+    for (let p = 0; p < w * h; p++) {
+      if (src[p * 4 + 3] < 128) isBg[p] = 1;
+    }
+  }
+
+  // Optionally isolate only the largest foreground connected component
+  if (options?.keepLargestComponent) {
+    const visited = new Uint8Array(w * h);
+    let bestComp: number[] = [];
+    const bfsQueue = new Int32Array(w * h);
+
+    for (let start = 0; start < w * h; start++) {
+      if (isBg[start] || visited[start]) continue;
+      let qHead = 0;
+      let qTail = 0;
+      const comp: number[] = [];
+      visited[start] = 1;
+      bfsQueue[qTail++] = start;
+
+      while (qHead < qTail) {
+        const p = bfsQueue[qHead++];
+        comp.push(p);
+        const x = p % w;
+        const y = (p - x) / w;
+        for (const [dx, dy] of [
+          [-1, 0],
+          [1, 0],
+          [0, -1],
+          [0, 1],
+        ] as const) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+          const np = ny * w + nx;
+          if (!isBg[np] && !visited[np]) {
+            visited[np] = 1;
+            bfsQueue[qTail++] = np;
+          }
+        }
+      }
+      if (comp.length > bestComp.length) bestComp = comp;
+    }
+
+    const keepSet = new Uint8Array(w * h);
+    for (const p of bestComp) keepSet[p] = 1;
+    for (let p = 0; p < w * h; p++) {
+      if (!keepSet[p]) isBg[p] = 1;
+    }
+  }
+
   let minX = w;
   let minY = h;
   let maxX = -1;
   let maxY = -1;
-  const clean = new Uint8ClampedArray(src.length);
 
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      const idx = (y * w + x) * 4;
-      const r = src[idx];
-      const g = src[idx + 1];
-      const b = src[idx + 2];
-      const a = src[idx + 3];
-      const isWhiteBg = r > 240 && g > 240 && b > 240 && Math.max(r, g, b) - Math.min(r, g, b) < 16;
-      if (a >= 128 && !isWhiteBg) {
-        clean[idx] = r;
-        clean[idx + 1] = g;
-        clean[idx + 2] = b;
-        clean[idx + 3] = 255;
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
-      }
+      const p = y * w + x;
+      if (isBg[p]) continue;
+      const idx = p * 4;
+      clean[idx] = src[idx];
+      clean[idx + 1] = src[idx + 1];
+      clean[idx + 2] = src[idx + 2];
+      clean[idx + 3] = 255;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
     }
   }
 
@@ -552,6 +746,133 @@ export async function loadOriginalForeground(
   }
 
   return { width: cw, height: ch, data: cropped };
+}
+
+/**
+ * Converts a cropped Gongbi foreground bitmap into crisp, ink-detail-preserving pixel art
+ * at exact integer target dimensions (leaving outer 1px transparent padding when outlined).
+ */
+export function pixelizeForegroundWithInkDetail(
+  bmp: OriginalForegroundBitmap,
+  targetW: number,
+  targetH: number,
+  options?: {
+    padLeft?: number;
+    padRight?: number;
+    padTop?: number;
+    padBottom?: number;
+    coverageThreshold?: number;
+    inkContrastStrength?: number;
+    fillInteriorGaps?: boolean;
+  }
+): PixelBuffer {
+  const padL = options?.padLeft ?? 1;
+  const padR = options?.padRight ?? 1;
+  const padT = options?.padTop ?? 1;
+  const padB = options?.padBottom ?? 1;
+  const covThresh = options?.coverageThreshold ?? 0.36;
+  const inkBoost = options?.inkContrastStrength ?? 0.35;
+
+  const availW = Math.max(1, targetW - padL - padR);
+  const availH = Math.max(1, targetH - padT - padB);
+  const scale = Math.min(availW / bmp.width, availH / bmp.height);
+  const drawW = Math.max(1, Math.round(bmp.width * scale));
+  const drawH = Math.max(1, Math.round(bmp.height * scale));
+  const offsetX = padL + Math.floor((availW - drawW) / 2);
+  const offsetY = padT + (availH - drawH);
+
+  const out = createBuffer(targetW, targetH);
+
+  for (let dy = 0; dy < drawH; dy++) {
+    const sy0 = Math.floor((dy * bmp.height) / drawH);
+    const sy1 = Math.max(sy0 + 1, Math.floor(((dy + 1) * bmp.height) / drawH));
+    for (let dx = 0; dx < drawW; dx++) {
+      const sx0 = Math.floor((dx * bmp.width) / drawW);
+      const sx1 = Math.max(sx0 + 1, Math.floor(((dx + 1) * bmp.width) / drawW));
+
+      let total = 0;
+      let opaque = 0;
+      const samples: Array<{ r: number; g: number; b: number; luma: number }> = [];
+
+      for (let sy = sy0; sy < sy1; sy++) {
+        for (let sx = sx0; sx < sx1; sx++) {
+          total++;
+          const idx = (sy * bmp.width + sx) * 4;
+          if (bmp.data[idx + 3] < 128) continue;
+          opaque++;
+          const r = bmp.data[idx];
+          const g = bmp.data[idx + 1];
+          const b = bmp.data[idx + 2];
+          samples.push({
+            r,
+            g,
+            b,
+            luma: r * 0.299 + g * 0.587 + b * 0.114,
+          });
+        }
+      }
+
+      if (total === 0 || opaque / total < covThresh || samples.length === 0) continue;
+
+      samples.sort((a, b) => a.luma - b.luma);
+      const mid = samples[Math.floor(samples.length * 0.5)];
+      const darkest = samples[0];
+      const brightest = samples[samples.length - 1];
+
+      let inkCount = 0;
+      for (const s of samples) {
+        if (s.luma < 98 && mid.luma - s.luma > 26) inkCount++;
+      }
+
+      let pick = mid;
+      if (
+        inkCount >= Math.max(1, Math.ceil(samples.length * 0.15)) &&
+        mid.luma - darkest.luma > 32
+      ) {
+        const mixed = mixRgb(
+          [mid.r, mid.g, mid.b],
+          [darkest.r, darkest.g, darkest.b],
+          0.42 + inkBoost * 0.35
+        );
+        setPixel(out, offsetX + dx, offsetY + dy, mixed[0], mixed[1], mixed[2], 255);
+      } else {
+        if (brightest.luma - mid.luma > 34 && samples.length >= 4) {
+          const highlightCount = samples.filter(
+            (s) => brightest.luma - s.luma < 22
+          ).length;
+          if (highlightCount >= Math.ceil(samples.length * 0.28)) {
+            pick = brightest;
+          }
+        }
+        const [cr, cg, cb] = clampNonBlack(pick.r, pick.g, pick.b);
+        setPixel(out, offsetX + dx, offsetY + dy, cr, cg, cb, 255);
+      }
+    }
+  }
+
+  if (options?.fillInteriorGaps) {
+    const filled = cloneBuffer(out);
+    for (let y = 1; y < targetH - 1; y++) {
+      for (let x = 1; x < targetW - 1; x++) {
+        const [, , , a] = getPixel(out, x, y);
+        if (a !== 0) continue;
+        const n = getPixel(out, x, y - 1);
+        const s = getPixel(out, x, y + 1);
+        const w = getPixel(out, x - 1, y);
+        const e = getPixel(out, x + 1, y);
+        if (n[3] === 255 && s[3] === 255 && w[3] === 255 && e[3] === 255) {
+          const avgR = Math.round((n[0] + s[0] + w[0] + e[0]) / 4);
+          const avgG = Math.round((n[1] + s[1] + w[1] + e[1]) / 4);
+          const avgB = Math.round((n[2] + s[2] + w[2] + e[2]) / 4);
+          const [cr, cg, cb] = clampNonBlack(avgR, avgG, avgB);
+          setPixel(filled, x, y, cr, cg, cb, 255);
+        }
+      }
+    }
+    return filled;
+  }
+
+  return out;
 }
 
 /**
