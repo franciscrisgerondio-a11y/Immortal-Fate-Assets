@@ -278,7 +278,7 @@ function buildZip(entries: Array<{ path: string; data: Uint8Array }>): Buffer {
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '32mb' }));
+  app.use(express.json({ limit: '512mb' }));
 
   // 1. Read-only asset inventory across the entire repo
   app.get('/api/inventory', (_req, res) => {
@@ -471,33 +471,6 @@ async function startServer() {
         }
       }
 
-      // Untouched originals copied directly from disk into godot_pack/originals/
-      const inv = scanInventory();
-      const scope = originalsScope ?? 'all';
-      for (const item of inv.items) {
-        if (item.sourceRoot !== 'assets' && !(scope === 'pilot' && item.inPilotScope)) continue;
-        if (item.path.startsWith('assets/godot_pack/') || item.path.startsWith('assets/characters_godot/') || item.path.startsWith('assets/props_godot/') || item.path.startsWith('assets/tilesets_godot/')) continue;
-        if (scope === 'pilot' && !item.inPilotScope) continue;
-        const resolved = safeResolveOriginal(item.path);
-        if (!resolved) continue;
-        const relUnderAssets = item.path.replace(/^assets\//, '');
-        zipEntries.push({
-          path: `godot_pack/originals/${relUnderAssets}`,
-          data: fs.readFileSync(resolved),
-        });
-      }
-
-      // Also include untouched assets/manifest.json & assets/README.txt inside originals/
-      for (const extra of ['manifest.json', 'README.txt']) {
-        const extraPath = path.join(ASSETS_DIR, extra);
-        if (fs.existsSync(extraPath)) {
-          zipEntries.push({
-            path: `godot_pack/originals/${extra}`,
-            data: fs.readFileSync(extraPath),
-          });
-        }
-      }
-
       const zipBuf = buildZip(zipEntries);
       res.setHeader('Content-Type', 'application/zip');
       res.setHeader(
@@ -507,6 +480,95 @@ async function startServer() {
       res.send(zipBuf);
     } catch (err) {
       const message = err instanceof Error ? err.message : 'ZIP packaging failed';
+      res.status(500).json({ error: message });
+    }
+  });
+
+  // 4b. Lightweight originals manifest + binary batch fetcher (avoids 32MB Cloud Run request/response limits)
+  function collectOriginalsForScope(scope: 'all' | 'pilot') {
+    const inv = scanInventory();
+    const list: Array<{ zipPath: string; sourcePath: string; bytes: number }> = [];
+    for (const item of inv.items) {
+      if (item.sourceRoot !== 'assets' && !(scope === 'pilot' && item.inPilotScope)) continue;
+      if (
+        item.path.startsWith('assets/godot_pack/') ||
+        item.path.startsWith('assets/characters_godot/') ||
+        item.path.startsWith('assets/props_godot/') ||
+        item.path.startsWith('assets/tilesets_godot/')
+      ) {
+        continue;
+      }
+      if (scope === 'pilot' && !item.inPilotScope) continue;
+      const resolved = safeResolveOriginal(item.path);
+      if (!resolved) continue;
+      const relUnderAssets = item.path.replace(/^assets\//, '');
+      list.push({
+        zipPath: `godot_pack/originals/${relUnderAssets}`,
+        sourcePath: item.path,
+        bytes: item.bytes,
+      });
+    }
+    for (const extra of ['manifest.json', 'README.txt']) {
+      const extraPath = path.join(ASSETS_DIR, extra);
+      if (fs.existsSync(extraPath)) {
+        list.push({
+          zipPath: `godot_pack/originals/${extra}`,
+          sourcePath: `assets/${extra}`,
+          bytes: fs.statSync(extraPath).size,
+        });
+      }
+    }
+    return list;
+  }
+
+  app.get('/api/originals-manifest', (req, res) => {
+    try {
+      const scope = req.query.scope === 'pilot' ? 'pilot' : 'all';
+      const files = collectOriginalsForScope(scope);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ scope, files });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to list originals';
+      res.status(500).json({ error: message });
+    }
+  });
+
+  app.post('/api/originals-batch', (req, res) => {
+    try {
+      const { items } = req.body as {
+        items?: Array<{ zipPath: string; sourcePath: string }>;
+      };
+      if (!Array.isArray(items)) {
+        res.status(400).json({ error: 'items array is required' });
+        return;
+      }
+      const chunks: Buffer[] = [];
+      let count = 0;
+      const header = Buffer.alloc(4);
+      chunks.push(header);
+
+      for (const entry of items) {
+        if (!entry?.sourcePath || !entry?.zipPath) continue;
+        const cleanZip = path.posix.normalize(entry.zipPath).replace(/^\/+/, '');
+        if (cleanZip.includes('..')) continue;
+        const resolved = safeResolveOriginal(entry.sourcePath);
+        if (!resolved) continue;
+        const data = fs.readFileSync(resolved);
+        const nameBuf = Buffer.from(cleanZip, 'utf-8');
+        const recHdr = Buffer.alloc(8);
+        recHdr.writeUInt32LE(nameBuf.length, 0);
+        recHdr.writeUInt32LE(data.length, 4);
+        chunks.push(recHdr, nameBuf, data);
+        count++;
+      }
+
+      header.writeUInt32LE(count, 0);
+      const out = Buffer.concat(chunks);
+      res.setHeader('Content-Type', 'application/octet-stream');
+      res.setHeader('Cache-Control', 'no-store');
+      res.send(out);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to bundle originals batch';
       res.status(500).json({ error: message });
     }
   });

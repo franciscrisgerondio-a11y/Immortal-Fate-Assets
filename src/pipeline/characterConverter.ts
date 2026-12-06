@@ -50,8 +50,10 @@ export interface PilotCharacterConfig {
   id: string;
   name: string;
   role: string;
+  batch?: 'pilot' | 'remaining';
   sourcePath: string;
   actionSheetPath?: string;
+  actionCrop?: NormalizedCropBox;
   backViewPath?: string;
   turnaroundSheetPath?: string;
   sideNativeFacing?: 'left' | 'right';
@@ -61,6 +63,20 @@ export interface PilotCharacterConfig {
   };
   frontCrop?: NormalizedCropBox;
   backCrop?: NormalizedCropBox;
+  coatMaskMode?:
+    | 'hero_blue'
+    | 'jade_lotus_white'
+    | 'young_adult'
+    | 'middle_aged'
+    | 'youth'
+    | 'azure_cloud_white'
+    | 'azure_cloud_navy';
+  sideFlipSourceFirst?: boolean;
+  legColorMode?: 'sash' | 'trouser';
+  weaponOverShoulder?: boolean;
+  backSlungSword?: boolean;
+  elderHeldSword?: boolean;
+  preservePaletteColors?: boolean;
   ageType: 'youth' | 'young_adult' | 'middle_aged' | 'elder' | 'hero';
   palette: CharacterPaletteSpec;
 }
@@ -70,6 +86,7 @@ export const PILOT_CHARACTER_CONFIGS: PilotCharacterConfig[] = [
     id: 'jian_qingxuan',
     name: 'Jian Qingxuan',
     role: 'Protagonist · Azure Sword Heir',
+    batch: 'pilot',
     sourcePath: 'assets/02_protagonists/male_lin_qingxuan/portrait.jpg',
     actionSheetPath: 'assets/02_protagonists/male_lin_qingxuan/action_sheet.jpg',
     backViewPath: 'src/latest_assets/characters/jian_qingxuan.png',
@@ -210,6 +227,146 @@ export const PILOT_CHARACTER_CONFIGS: PilotCharacterConfig[] = [
   },
 ];
 
+export const REMAINING_CHARACTER_CONFIGS: PilotCharacterConfig[] = [
+  {
+    id: 'su_lanqing',
+    name: 'Su Lanqing',
+    role: 'Protagonist · Jade Lotus Swordswoman',
+    batch: 'remaining',
+    sourcePath: 'assets/02_protagonists/female_su_lanqing/portrait.jpg',
+    actionSheetPath: 'assets/02_protagonists/female_su_lanqing/action_sheet.jpg',
+    actionCrop: { x0: 0.01, y0: 0.01, x1: 0.435, y1: 0.495 },
+    sideNativeFacing: 'right',
+    coatMaskMode: 'jade_lotus_white',
+    preservePaletteColors: true,
+    ageType: 'hero',
+    palette: {
+      skin: [244, 218, 200],
+      skinShade: [208, 174, 154],
+      hair: [36, 40, 44],
+      hairLight: [78, 86, 92],
+      eye: [34, 38, 44],
+      robePrimary: [232, 236, 224],
+      robeShade: [184, 198, 188],
+      robeInner: [88, 106, 122],
+      trim: [88, 156, 152],
+      sash: [74, 124, 126],
+      weaponMetal: [202, 234, 236],
+      weaponAccent: [108, 206, 194],
+      boot: [54, 64, 78],
+    },
+  },
+  {
+    id: 'azure_cloud_youth',
+    name: 'Azure Cloud Disciple (Youth)',
+    role: 'Azure Cloud Junior Initiate (C017)',
+    batch: 'remaining',
+    sourcePath: 'assets/06_characters/01_human_cultivators/azure_cloud_sword/C017_male_youth.png',
+    coatMaskMode: 'youth',
+    legColorMode: 'trouser',
+    weaponOverShoulder: true,
+    preservePaletteColors: true,
+    ageType: 'youth',
+    palette: {
+      skin: [242, 210, 190],
+      skinShade: [204, 166, 144],
+      hair: [78, 62, 48],
+      hairLight: [116, 94, 74],
+      eye: [42, 38, 36],
+      robePrimary: [234, 232, 224],
+      robeShade: [186, 184, 174],
+      robeInner: [226, 224, 214],
+      trim: [142, 168, 138],
+      sash: [122, 148, 118],
+      weaponMetal: [174, 138, 98],
+      weaponAccent: [128, 94, 62],
+      boot: [72, 68, 64],
+    },
+  },
+  {
+    id: 'azure_cloud_young_adult',
+    name: 'Azure Cloud Disciple (Young Adult)',
+    role: 'Azure Cloud Inner-Sect Swordsman (C018)',
+    batch: 'remaining',
+    sourcePath: 'assets/06_characters/01_human_cultivators/azure_cloud_sword/C018_male_young_adult.png',
+    coatMaskMode: 'azure_cloud_white',
+    sideFlipSourceFirst: true,
+    preservePaletteColors: true,
+    ageType: 'young_adult',
+    palette: {
+      skin: [240, 212, 194],
+      skinShade: [202, 168, 148],
+      hair: [76, 62, 54],
+      hairLight: [118, 98, 86],
+      eye: [44, 38, 38],
+      robePrimary: [232, 238, 238],
+      robeShade: [182, 198, 202],
+      robeInner: [222, 226, 228],
+      trim: [124, 186, 184],
+      sash: [72, 114, 122],
+      weaponMetal: [198, 214, 222],
+      weaponAccent: [108, 164, 168],
+      boot: [54, 64, 78],
+    },
+  },
+  {
+    id: 'azure_cloud_middle_aged',
+    name: 'Azure Cloud Disciple (Middle Aged)',
+    role: 'Azure Cloud Senior Instructor (C019)',
+    batch: 'remaining',
+    sourcePath: 'assets/06_characters/01_human_cultivators/azure_cloud_sword/C019_male_middle_aged.png',
+    coatMaskMode: 'azure_cloud_navy',
+    backSlungSword: true,
+    preservePaletteColors: true,
+    ageType: 'middle_aged',
+    palette: {
+      skin: [228, 188, 160],
+      skinShade: [188, 144, 118],
+      hair: [52, 46, 44],
+      hairLight: [86, 78, 74],
+      eye: [38, 34, 36],
+      robePrimary: [74, 82, 108],
+      robeShade: [50, 56, 78],
+      robeInner: [168, 194, 186],
+      trim: [152, 182, 174],
+      sash: [62, 66, 74],
+      weaponMetal: [148, 154, 160],
+      weaponAccent: [116, 106, 86],
+      boot: [52, 54, 64],
+    },
+  },
+  {
+    id: 'azure_cloud_elder',
+    name: 'Azure Cloud Disciple (Elder)',
+    role: 'Azure Cloud Pavilion Elder (C020)',
+    batch: 'remaining',
+    sourcePath: 'assets/06_characters/01_human_cultivators/azure_cloud_sword/C020_male_elder.png',
+    elderHeldSword: true,
+    preservePaletteColors: true,
+    ageType: 'elder',
+    palette: {
+      skin: [236, 204, 182],
+      skinShade: [198, 160, 138],
+      hair: [232, 236, 236],
+      hairLight: [184, 192, 192],
+      eye: [54, 58, 64],
+      robePrimary: [218, 232, 226],
+      robeShade: [172, 192, 184],
+      robeInner: [156, 184, 174],
+      trim: [138, 152, 148],
+      sash: [176, 198, 190],
+      weaponMetal: [196, 206, 208],
+      weaponAccent: [142, 118, 76],
+      boot: [118, 126, 128],
+    },
+  },
+];
+
+export const ALL_CHARACTER_CONFIGS: PilotCharacterConfig[] = [
+  ...PILOT_CHARACTER_CONFIGS,
+  ...REMAINING_CHARACTER_CONFIGS,
+];
+
 export function getCharacterFrameDims(_mode: CharacterDetailMode = '256x256'): { fw: number; fh: number } {
   return { fw: 256, fh: 256 };
 }
@@ -218,7 +375,7 @@ function sampleCalibratedPalette(
   cfg: PilotCharacterConfig,
   bmp: OriginalForegroundBitmap | null
 ): CharacterPaletteSpec {
-  if (!bmp) return cfg.palette;
+  if (!bmp || cfg.preservePaletteColors) return cfg.palette;
   const p = { ...cfg.palette };
 
   const sampledHair = sampleOriginalRegionDominantRgb(bmp, 0.35, 0.05, 0.65, 0.18, p.hair);
@@ -554,7 +711,9 @@ function fillSmallEnclosedHolesInBuffer(buf: PixelBuffer, maxHoleArea: number): 
 function animateSideHumanWalkFrame(
   sideRawRight: PixelBuffer,
   col: number,
-  ageType: PilotCharacterConfig['ageType'] = 'hero'
+  ageType: PilotCharacterConfig['ageType'] = 'hero',
+  coatMaskMode?: PilotCharacterConfig['coatMaskMode'],
+  elderHeldSword = false
 ): PixelBuffer {
   const pose = HUMAN_WALK_POSES[col % HUMAN_WALK_POSES.length];
   const fw = sideRawRight.width;
@@ -598,24 +757,26 @@ function animateSideHumanWalkFrame(
     );
     // Find clean transparent gap column immediately to the left of Elder's wooden staff (scan right -> left)
     let staffGapX = fw;
-    const scanLo = Math.max(0, Math.round(splitX + fw * 0.05));
-    const scanHi = Math.min(fw - 1, Math.round(splitX + fw * 0.28));
-    let seenStaff = false;
-    let bestColCount = Infinity;
-    for (let x = scanHi; x >= scanLo; x--) {
-      let colCount = 0;
-      for (let y = Math.round(minY + totalH * 0.72); y <= maxY - 1; y++) {
-        if (sideRawRight.data[(y * fw + x) * 4 + 3] > 0) colCount++;
-      }
-      if (colCount > 0) {
-        seenStaff = true;
-      } else if (seenStaff) {
-        staffGapX = x;
-        break;
-      }
-      if (seenStaff && colCount < bestColCount) {
-        bestColCount = colCount;
-        staffGapX = x;
+    if (!elderHeldSword) {
+      const scanLo = Math.max(0, Math.round(splitX + fw * 0.05));
+      const scanHi = Math.min(fw - 1, Math.round(splitX + fw * 0.28));
+      let seenStaff = false;
+      let bestColCount = Infinity;
+      for (let x = scanHi; x >= scanLo; x--) {
+        let colCount = 0;
+        for (let y = Math.round(minY + totalH * 0.72); y <= maxY - 1; y++) {
+          if (sideRawRight.data[(y * fw + x) * 4 + 3] > 0) colCount++;
+        }
+        if (colCount > 0) {
+          seenStaff = true;
+        } else if (seenStaff) {
+          staffGapX = x;
+          break;
+        }
+        if (seenStaff && colCount < bestColCount) {
+          bestColCount = colCount;
+          staffGapX = x;
+        }
       }
     }
 
@@ -729,10 +890,15 @@ function animateSideHumanWalkFrame(
       ? Math.max(ankleRefY + 2, Math.round(minY + totalH * 0.925))
       : ageType === 'middle_aged'
         ? middleCoatMaxY
-        : Math.round(minY + totalH * 0.865);
+        : coatMaskMode === 'jade_lotus_white'
+          ? Math.round(minY + totalH * 0.875)
+          : Math.round(minY + totalH * 0.865);
 
   if (ageType === 'hero' || ageType === 'young_adult' || ageType === 'middle_aged') {
     const rawOverlay = new Uint8Array(fw * fh);
+    const isJadeLotus = coatMaskMode === 'jade_lotus_white';
+    const isAzureWhite = coatMaskMode === 'azure_cloud_white';
+    const isAzureNavy = coatMaskMode === 'azure_cloud_navy';
     for (let y = hipY; y <= coatLimitY; y++) {
       for (let x = 0; x < fw; x++) {
         const i = (y * fw + x) * 4;
@@ -742,7 +908,21 @@ function animateSideHumanWalkFrame(
         const b = sideRawRight.data[i + 2];
         const luma = r * 0.299 + g * 0.587 + b * 0.114;
 
-        if (ageType === 'hero') {
+        if (isAzureWhite) {
+          const isTealTrim = (g - r >= 8 || b - r >= 10) && luma >= 96;
+          const isWhiteRobe = y < Math.round(minY + totalH * 0.895) && luma >= 152;
+          const isSideSword = y >= hipY && x > splitX + fw * 0.11 && luma >= 120;
+          if (isTealTrim || isWhiteRobe || isSideSword) rawOverlay[y * fw + x] = 1;
+        } else if (isAzureNavy) {
+          const isNavyCoat = y < middleCoatMaxY && b >= r + 4 && luma < 145;
+          const isOuterSword = y < middleCoatMaxY && (x < backHipX - fw * 0.045 || x > splitX + fw * 0.11);
+          if (isNavyCoat || isOuterSword) rawOverlay[y * fw + x] = 1;
+        } else if (isJadeLotus) {
+          const isTealTrim = (g - r >= 12 || b - r >= 16) && luma >= 92;
+          const isCreamCoat = y < coatLimitY - 2 && luma >= 186 && Math.abs(r - b) < 30;
+          const isSwordBlade = y >= hipY && b - r >= 6 && luma >= 165;
+          if (isTealTrim || isCreamCoat || isSwordBlade) rawOverlay[y * fw + x] = 1;
+        } else if (ageType === 'hero') {
           const isCyanSword = g - r >= 10 && b - r >= 8 && luma >= 96;
           const isBlueCoat = y < bootZoneTop + 8 && b - r >= 28 && luma >= 32 && luma <= 156;
           if (isCyanSword || isBlueCoat) rawOverlay[y * fw + x] = 1;
@@ -758,7 +938,7 @@ function animateSideHumanWalkFrame(
       }
     }
 
-    // Flood-fill from coat seeds through adjacent coat embroidery, trims & dark folds (stopping at bright white trousers & leather boots!)
+    // Flood-fill from coat seeds through adjacent coat embroidery, trims & dark folds (stopping at trousers & leather boots!)
     coatSwordOverlay.set(rawOverlay);
     const fq = new Int32Array(fw * fh);
     let fqHead = 0;
@@ -770,7 +950,7 @@ function animateSideHumanWalkFrame(
       }
     }
     const inkProtectLimit =
-      ageType === 'young_adult'
+      ageType === 'young_adult' || isJadeLotus || isAzureWhite
         ? coatLimitY
         : ageType === 'middle_aged'
           ? middleCoatMaxY
@@ -797,8 +977,31 @@ function animateSideHumanWalkFrame(
         const b = sideRawRight.data[ni + 2];
         const luma = r * 0.299 + g * 0.587 + b * 0.114;
 
-        // Never flood onto white/light-grey trousers or lower leather boots
-        if (ageType === 'hero') {
+        // Never flood onto trousers or lower leather boots
+        if (isAzureWhite) {
+          const isBootDark = ny >= bootZoneTop - 4 && luma < 105;
+          if (isBootDark) continue;
+          if (luma >= 132 || g - r >= 8 || ny < bootZoneTop - 4) {
+            coatSwordOverlay[np] = 1;
+            fq[fqTail++] = np;
+          }
+        } else if (isAzureNavy) {
+          const isMintTrouser = luma >= 146 && g >= r;
+          const isBootDark = ny >= bootZoneTop - 2 && luma < 78;
+          if (isMintTrouser || isBootDark) continue;
+          if (b >= r + 2 || luma < 126) {
+            coatSwordOverlay[np] = 1;
+            fq[fqTail++] = np;
+          }
+        } else if (isJadeLotus) {
+          const isSlateTrouser = luma >= 72 && luma <= 156 && b - r >= 4 && b - r <= 34 && Math.abs(g - r) <= 20;
+          const isBootDark = ny >= bootZoneTop - 2 && luma < 74;
+          if (isSlateTrouser || isBootDark) continue;
+          if (luma >= 175 || g - r >= 12 || b - r >= 18 || luma < 78) {
+            coatSwordOverlay[np] = 1;
+            fq[fqTail++] = np;
+          }
+        } else if (ageType === 'hero') {
           const isTrouserWhite = luma >= 162 && b - r < 28;
           const isBootDark = ny >= bootZoneTop - 2 && luma < 72 && b - r < 16;
           if (isTrouserWhite || isBootDark) continue;
@@ -1600,72 +1803,128 @@ function drawUpHighDetail(
   const isElder = cfg.ageType === 'elder';
   const isMiddle = cfg.ageType === 'middle_aged';
 
-  // 1. Replace ONLY existing opaque foreground pixels in face/neck region with contoured back hair
+  // Measure actual detected face oval center per row so back hair follows the exact cranium/jaw contour cleanly
+  let faceXSum = 0;
+  let faceXCnt = 0;
+  for (let y = crownEndY; y <= chinY; y++) {
+    for (let x = Math.max(1, hx - Math.round(prof.headHalfW * 1.4)); x <= Math.min(fw - 2, hx + Math.round(prof.headHalfW * 1.4)); x++) {
+      const [pr, pg, pb, pa] = getPixel(flipped, x, y);
+      if (pa === 0) continue;
+      const dSkin = Math.min(
+        Math.abs(pr - p.skin[0]) + Math.abs(pg - p.skin[1]) + Math.abs(pb - p.skin[2]),
+        Math.abs(pr - p.skinShade[0]) + Math.abs(pg - p.skinShade[1]) + Math.abs(pb - p.skinShade[2])
+      );
+      if (dSkin < 110) {
+        faceXSum += x;
+        faceXCnt++;
+      }
+    }
+  }
+  const faceCx = faceXCnt > 0 ? Math.round(faceXSum / faceXCnt) : hx;
+
+  // 1. Replace ONLY actual face/skin/eye/mouth/beard pixels inside the head contour with contoured back hair
   const hairTopY = crownEndY;
-  const hairBotY = chinY + Math.round(totalH * (isHero || isYoungAdult ? 0.14 : 0.02));
+  const hairBotY = chinY + Math.max(2, Math.round(totalH * 0.015));
   for (let y = hairTopY; y <= Math.min(fh - 2, hairBotY); y++) {
     const ht = (y - hairTopY) / Math.max(1, hairBotY - hairTopY);
-    const skullW =
-      y <= chinY
-        ? prof.headHalfW * (0.85 + Math.sin(ht * Math.PI * 0.85) * 0.22)
-        : prof.headHalfW * (1.0 - Math.max(0, (y - chinY) / Math.max(1, hairBotY - chinY)) * 0.35);
-    const centerX = Math.round(hx + (cx - hx) * Math.min(1, ht * 0.45));
+    const inCranium = y <= chinY;
+    const craniumT = inCranium ? (y - hairTopY) / Math.max(1, chinY - hairTopY) : 1;
+    const skullW = prof.headHalfW * (inCranium ? 0.78 + Math.sin(craniumT * Math.PI) * 0.24 : 0.65);
 
     for (let dx = -Math.ceil(skullW); dx <= Math.ceil(skullW); dx++) {
-      const x = centerX + dx;
+      const x = faceCx + dx;
       if (x < 1 || x >= fw - 1) continue;
       const [pr, pg, pb, pa] = getPixel(flipped, x, y);
       if (pa === 0) continue;
-      const isSkinOrEye =
-        Math.abs(pr - p.skin[0]) + Math.abs(pg - p.skin[1]) + Math.abs(pb - p.skin[2]) < 110 ||
-        Math.abs(pr - p.skinShade[0]) + Math.abs(pg - p.skinShade[1]) + Math.abs(pb - p.skinShade[2]) < 100 ||
-        (pr < 80 && pg < 80 && pb < 80);
 
-      const shouldFillHair =
-        y <= chinY
-          ? isSkinOrEye || Math.abs(dx) <= skullW * 0.72
-          : isSkinOrEye;
+      const dSkin = Math.min(
+        Math.abs(pr - p.skin[0]) + Math.abs(pg - p.skin[1]) + Math.abs(pb - p.skin[2]),
+        Math.abs(pr - p.skinShade[0]) + Math.abs(pg - p.skinShade[1]) + Math.abs(pb - p.skinShade[2])
+      );
+      const luma = pr * 0.299 + pg * 0.587 + pb * 0.114;
+      const isWhiteHighlight = pr > 205 && pg > 205 && pb > 205;
+      const isEyeOrBrow =
+        inCranium &&
+        (!isWhiteHighlight || isElder) &&
+        ((isElder && luma < 178 && craniumT >= 0.14 && craniumT <= 0.65) ||
+          (!isElder && pr < 96 && pg < 96 && pb < 96)) &&
+        Math.abs(dx) <= skullW * 0.68 &&
+        craniumT >= 0.16;
+      const isBeard =
+        (isMiddle || isElder) &&
+        y > chinY - headH * 0.30 &&
+        Math.abs(dx) <= skullW * 0.48 &&
+        (inCranium || !(isWhiteHighlight && isMiddle));
+      const isFacePixel = dSkin < 125 || isEyeOrBrow || isBeard;
 
-      if (shouldFillHair) {
+      if (isFacePixel) {
         const u = dx / Math.max(1, skullW);
-        const strand = Math.sin(u * 13 + ht * 2.2);
-        const sheen = ht > 0.16 && ht < 0.44 && Math.abs(u) < 0.58;
-        const col =
-          strand > 0.62
-            ? tintRgb(p.hair, 0.72)
+        const strand = Math.sin(u * 10 + ht * 2.2);
+        const sheen = ht > 0.16 && ht < 0.44 && Math.abs(u) < 0.50;
+        const col = isElder
+          ? sheen
+            ? p.hair
+            : strand > 0.65
+              ? mixRgb(p.hair, p.hairLight, 0.5)
+              : p.hair
+          : strand > 0.62
+            ? tintRgb(p.hair, 0.80)
             : sheen
               ? p.hairLight
-              : Math.abs(u) > 0.80
-                ? tintRgb(p.hair, 0.80)
-                : p.hair;
+              : p.hair;
         setPixel(f, x, y, ...col, 255);
       }
     }
   }
 
-  // 2. Replace front chest V-lapel & exposed neck/inner robe with continuous high back collar + back robe fold
-  const chestTop = Math.max(chinY, shoulderY - Math.round(totalH * 0.02));
+  // Softly taper back hair ponytail/tress ONLY over central back neck for long-haired protagonists / young_adult
+  if (isHero || isYoungAdult) {
+    const tailBotY = Math.min(fh - 2, chinY + Math.round(totalH * 0.08));
+    for (let y = chinY; y <= tailBotY; y++) {
+      const tt = (y - chinY) / Math.max(1, tailBotY - chinY);
+      const halfTail = Math.round(prof.headHalfW * 0.48 * (1 - tt * 0.55));
+      for (let dx = -halfTail; dx <= halfTail; dx++) {
+        const x = faceCx + dx;
+        if (x < 1 || x >= fw - 1) continue;
+        if (getPixel(f, x, y)[3] === 0) continue;
+        const strand = Math.sin((dx / Math.max(1, halfTail)) * 6 + tt * 3);
+        setPixel(f, x, y, ...(strand > 0.4 ? p.hairLight : p.hair), 255);
+      }
+    }
+  }
+
+  // 2. Replace front chest V-lapel & exposed neck/inner robe/lower chin beard with continuous high back collar + back robe fold
+  const chestTop = Math.max(chinY - Math.round(headH * 0.06), shoulderY - Math.round(totalH * 0.035));
   const chestBot = Math.min(fh - 2, waistY - Math.max(2, Math.round(totalH * 0.04)));
   for (let y = chestTop; y <= chestBot; y++) {
     const ct = (y - chestTop) / Math.max(1, chestBot - chestTop);
-    const span = Math.round(prof.headHalfW * (1.25 - ct * 0.45));
+    const span = Math.round(prof.headHalfW * (1.05 - ct * 0.35));
     for (let dx = -span; dx <= span; dx++) {
-      const x = cx + dx;
+      const x = faceCx + dx;
       if (x < 1 || x >= fw - 1) continue;
       const [pr, pg, pb, pa] = getPixel(f, x, y);
       if (pa === 0) continue;
-      // Preserve back hair cascade for hero & young_adult over upper back
-      if ((isHero || isYoungAdult) && y <= hairBotY && Math.abs(dx) <= prof.headHalfW * 0.82) continue;
+      if ((isHero || isYoungAdult) && y <= chinY + Math.round(totalH * 0.08)) {
+        const tt = (y - chinY) / Math.max(1, Math.round(totalH * 0.08));
+        if (Math.abs(dx) <= prof.headHalfW * 0.48 * (1 - tt * 0.55)) continue;
+      }
 
       const isExposedSkin =
-        Math.abs(pr - p.skin[0]) + Math.abs(pg - p.skin[1]) + Math.abs(pb - p.skin[2]) < 110 ||
-        Math.abs(pr - p.skinShade[0]) + Math.abs(pg - p.skinShade[1]) + Math.abs(pb - p.skinShade[2]) < 100;
+        Math.abs(pr - p.skin[0]) + Math.abs(pg - p.skin[1]) + Math.abs(pb - p.skin[2]) < 115 ||
+        Math.abs(pr - p.skinShade[0]) + Math.abs(pg - p.skinShade[1]) + Math.abs(pb - p.skinShade[2]) < 105;
       const isInnerLapel =
         !isElder &&
-        Math.abs(dx) <= prof.headHalfW * 0.9 &&
-        Math.abs(pr - p.robeInner[0]) + Math.abs(pg - p.robeInner[1]) + Math.abs(pb - p.robeInner[2]) < 75;
+        Math.abs(dx) <= prof.headHalfW * 0.72 &&
+        Math.abs(pr - p.robeInner[0]) + Math.abs(pg - p.robeInner[1]) + Math.abs(pb - p.robeInner[2]) < 65;
+      const isLingeringChinBeard =
+        (isMiddle || isElder) &&
+        y > chinY &&
+        y <= chestTop + Math.round(totalH * 0.14) &&
+        Math.abs(dx) <= prof.headHalfW * 0.42 &&
+        (Math.abs(pr - p.hair[0]) + Math.abs(pg - p.hair[1]) + Math.abs(pb - p.hair[2]) < 75 ||
+          Math.abs(pr - p.hairLight[0]) + Math.abs(pg - p.hairLight[1]) + Math.abs(pb - p.hairLight[2]) < 75);
 
-      if (isExposedSkin || isInnerLapel || Math.abs(dx) <= prof.headHalfW * 0.72) {
+      if (isExposedSkin || isInnerLapel || isLingeringChinBeard) {
         if (ct <= 0.14) {
           setPixel(f, x, y, ...(ct <= 0.06 ? p.trim : p.robeShade), 255);
         } else {
@@ -1675,7 +1934,7 @@ function drawUpHighDetail(
             f,
             x,
             y,
-            ...(isCenterSeam ? tintRgb(p.robeShade, 0.72) : foldShade ? p.robeShade : p.robePrimary),
+            ...(isCenterSeam ? tintRgb(p.robeShade, 0.76) : foldShade ? p.robeShade : p.robePrimary),
             255
           );
         }
@@ -1717,6 +1976,117 @@ function drawUpHighDetail(
 }
 
 /**
+ * Synthesizes a cohesive, 100%-uniform 256x256 3/4 right-facing base sprite directly from `standDownRaw`
+ * for characters that do not ship a separate turnaround sheet — preserving full Gongbi brushwork, robes,
+ * outlines, hair texture, and weapon detail while rotating torso & face cleanly into a 3/4 side stance.
+ */
+function synthesizeSideFromPortrait(
+  cfg: PilotCharacterConfig,
+  p: CharacterPaletteSpec,
+  standDownRaw: PixelBuffer
+): PixelBuffer {
+  const fw = standDownRaw.width;
+  const fh = standDownRaw.height;
+  const base = cfg.sideFlipSourceFirst ? flipBufferHoriz(standDownRaw) : cloneBuffer(standDownRaw);
+  const prof = measureSilhouette(base, p.skin);
+  const { minY, maxY } = getAlphaBounds(base);
+  const totalH = Math.max(20, maxY - minY);
+  const splitX = findLegSplitX(base, minY, maxY);
+  const bodyCx = prof.bodyCenterX;
+  const headCx = prof.headCenterX;
+  const chinY = prof.headBottomY;
+  const waistY = prof.waistY;
+  const out = createBuffer(fw, fh);
+
+  const isElder = cfg.ageType === 'elder';
+
+  for (let y = minY; y <= maxY; y++) {
+    let rowL = fw;
+    let rowR = -1;
+    for (let x = 0; x < fw; x++) {
+      if (base.data[(y * fw + x) * 4 + 3] > 0) {
+        if (x < rowL) rowL = x;
+        if (x > rowR) rowR = x;
+      }
+    }
+    if (rowR < rowL) continue;
+
+    if (y <= chinY) {
+      // 3/4 Right-Turned Head Projection: preserve full painted face, eyes, beard & hair curls
+      const leftSpan = Math.max(2, headCx - rowL);
+      const rightSpan = Math.max(2, rowR - headCx);
+      const outL = Math.round(headCx - leftSpan * 0.80);
+      const outR = Math.round(headCx + rightSpan * 0.90);
+
+      for (let x = Math.max(1, outL); x <= Math.min(fw - 2, outR); x++) {
+        const dx = x - headCx;
+        const tOut = (x - outL) / Math.max(1, outR - outL);
+        let sx = Math.round(rowL + tOut * (rowR - rowL));
+
+        // Gently rotate inner features (+20% headHalfW) toward the right while keeping silhouette edges intact
+        const edgeFade = Math.min(1, Math.min(x - outL, outR - x) / Math.max(2, prof.headHalfW * 0.30));
+        const shiftPx = Math.round(prof.headHalfW * 0.22 * edgeFade);
+        const shiftedX = sx - shiftPx;
+
+        let [r, g, b, a] = getPixel(base, Math.max(rowL, Math.min(rowR, shiftedX)), y);
+        if (a === 0) {
+          [r, g, b, a] = getPixel(base, sx, y);
+        }
+        if (a === 0) continue;
+
+        // If rotating shifted left/rear skin forward, fill revealed rear-left temple smoothly with hair
+        if (dx < -prof.headHalfW * 0.14 && edgeFade > 0.25) {
+          const dSkin = Math.min(
+            Math.abs(r - p.skin[0]) + Math.abs(g - p.skin[1]) + Math.abs(b - p.skin[2]),
+            Math.abs(r - p.skinShade[0]) + Math.abs(g - p.skinShade[1]) + Math.abs(b - p.skinShade[2])
+          );
+          const isDarkEye = r < 96 && g < 96 && b < 96 && y > prof.minY + (chinY - prof.minY) * 0.30;
+          if (dSkin < 115 || isDarkEye) {
+            const strand = ((x + y) % 5 === 0) ? p.hairLight : p.hair;
+            r = strand[0];
+            g = strand[1];
+            b = strand[2];
+          }
+        }
+        setPixel(out, x, y, r, g, b, 255);
+      }
+      continue;
+    }
+
+    // Torso / Robes / Legs: subtle 3/4 side stance silhouette compression + depth separation
+    const isLowerLeg = !isElder && y > waistY + Math.round(totalH * 0.12);
+    const scaleL = isLowerLeg ? 0.78 : 0.76;
+    const scaleR = isLowerLeg ? 0.90 : 0.90;
+    const forwardNudge = Math.round(fw * 0.012);
+    const outL = Math.round(bodyCx - (bodyCx - rowL) * scaleL + forwardNudge);
+    const outR = Math.round(bodyCx + (rowR - bodyCx) * scaleR + forwardNudge);
+
+    for (let x = Math.max(1, outL); x <= Math.min(fw - 2, outR); x++) {
+      const dxOut = x - (bodyCx + forwardNudge);
+      const sxFloat =
+        dxOut < 0
+          ? bodyCx + dxOut / scaleL
+          : bodyCx + dxOut / scaleR;
+      const sx = Math.max(rowL, Math.min(rowR, Math.round(sxFloat)));
+      let [r, g, b, a] = getPixel(base, sx, y);
+      if (a === 0) continue;
+
+      // Subtle trailing-side depth shading on far left sleeve/leg edge
+      if (sx < splitX - fw * 0.04 && y > chinY + Math.round(totalH * 0.08)) {
+        const shaded = tintRgb([r, g, b], 0.92);
+        r = shaded[0];
+        g = shaded[1];
+        b = shaded[2];
+      }
+      setPixel(out, x, y, r, g, b, 255);
+    }
+  }
+
+  fillSmallEnclosedHolesInBuffer(out, 20);
+  return enforceBinaryAlpha(out);
+}
+
+/**
  * True per-pixel 256x256 (and 32..64px) Side Profile (`left`/`right`) renderer across 8 seamless human walk phases.
  */
 function drawSideHighDetail(
@@ -1735,7 +2105,9 @@ function drawSideHighDetail(
     const walkedRight = animateSideHumanWalkFrame(
       orientedRight,
       walkCol,
-      cfg.ageType
+      cfg.ageType,
+      cfg.coatMaskMode,
+      !!cfg.elderHeldSword
     );
     return facing === 'right' ? walkedRight : flipBufferHoriz(walkedRight);
   }
@@ -1768,6 +2140,11 @@ function drawSideHighDetail(
   const isYoungAdult = cfg.ageType === 'young_adult';
   const isMiddle = cfg.ageType === 'middle_aged';
   const isElder = cfg.ageType === 'elder';
+  const effectiveHemY = isElder
+    ? footBotY - Math.max(4, Math.round(fh * 0.036))
+    : isYouth
+      ? Math.min(hemY, waistY + Math.round(totalH * 0.14))
+      : hemY;
 
   // Exact Gongbi head proportion anchored to portrait width (~fw * 0.068)
   const headRx = prof ? prof.headHalfW : fw * 0.068;
@@ -1778,7 +2155,7 @@ function drawSideHighDetail(
   const bunRx = Math.max(2, Math.round(headRx * 0.44));
   const bunRy = Math.max(2, Math.round(headH * 0.14));
   fillEllipse(f, bunX, bunY, bunRx, bunRy, isYoungAdult ? p.sash : p.hair);
-  if (isYoungAdult) {
+  if (isYoungAdult || isElder) {
     drawRoundedStroke(f, bunX - headRx * 0.72, bunY, bunX + headRx * 0.72, bunY, Math.max(0.65, strokeR * 0.7), p.trim);
   }
 
@@ -1831,7 +2208,7 @@ function drawSideHighDetail(
     }
   }
 
-  // Flowing back hair cascade for Young Adult
+  // Flowing back hair cascade + ribbon for Young Adult
   if (isYoungAdult) {
     const tailBot = shoulderY + totalH * 0.18;
     for (let y = Math.round(faceCenterY); y <= tailBot; y++) {
@@ -1846,8 +2223,8 @@ function drawSideHighDetail(
   }
 
   // 3. Slender Neck + Contoured Torso Profile + Crossed Lapel + Waist Sash
-  const torsoBackBase = -fw * (isMiddle ? 0.088 : 0.075);
-  const torsoFrontBase = fw * (isMiddle ? 0.084 : 0.072);
+  const torsoBackBase = -fw * (isMiddle ? 0.088 : isElder ? 0.085 : 0.075);
+  const torsoFrontBase = fw * (isMiddle ? 0.084 : isElder ? 0.082 : 0.072);
   for (let y = chinY; y <= waistY + Math.round(totalH * 0.025); y++) {
     const wt = (y - chinY) / Math.max(1, waistY - chinY);
     const isNeck = y < shoulderY;
@@ -1877,43 +2254,21 @@ function drawSideHighDetail(
   }
 
   // 4. Draped Lower Robe + Grounded Trousers & Articulated Boots (seamless ankle connection across 8 walk phases)
-  const strideSep = Math.abs(pose.nearPos - pose.farPos) * fw * 0.045;
-  for (let y = waistY + Math.round(totalH * 0.02); y < hemY; y++) {
-    const lt = (y - waistY) / Math.max(1, hemY - waistY);
-    const flare = lt * fw * (isYouth ? 0.032 : 0.062) + strideSep * lt * 0.65;
-    const x0 = Math.round(torsoBackBase - flare);
-    const x1 = Math.round(torsoFrontBase + flare * 0.85);
-    const baseSkirt = isYouth ? p.robeInner : p.robePrimary;
-    for (let u = x0; u <= x1; u++) {
-      const x = cx + u * dir;
-      const fold =
-        Math.sin((u / Math.max(1, fw * 0.085)) * 5.2 + lt * 1.6) > 0.60 ||
-        u <= x0 + headRx * 0.3;
-      const legWrap = isYouth && lt >= 0.82;
-      const col = legWrap
-        ? p.sash
-        : fold
-          ? isYouth
-            ? tintRgb(p.robeInner, 0.78)
-            : p.robeShade
-          : baseSkirt;
-      setPixel(f, x, y, ...col, 255);
-    }
-  }
-
-  // Continuous trouser/shin shafts bridging hemY down directly into boots (zero floating gap!)
-  const legTopJoin = Math.max(waistY + 4, hemY - Math.round(fh * 0.035));
+  const legTopJoin = Math.max(waistY + 4, effectiveHemY - Math.round(fh * 0.035));
   const bootTopY = footBotY - Math.max(4, Math.round(fh * 0.048));
+  const useSashPants = isYouth && cfg.legColorMode !== 'trouser';
   const drawLegAndBoot = (footOffsetU: number, footLiftPx: number, isBackLeg: boolean) => {
     const legCol = isBackLeg ? tintRgb(p.robeInner, 0.76) : p.robeInner;
     const bootCol = isBackLeg ? tintRgb(p.boot, 0.82) : p.boot;
     const ankleBotY = bootTopY - footLiftPx + 2;
-    for (let y = legTopJoin; y <= ankleBotY; y++) {
-      const lt = (y - legTopJoin) / Math.max(1, ankleBotY - legTopJoin);
-      const uMid = footOffsetU * lt;
-      const halfLeg = Math.max(2, headRx * 0.42);
-      for (let du = -Math.round(halfLeg); du <= Math.round(halfLeg); du++) {
-        setPixel(f, Math.round(cx + (uMid + du) * dir), y, ...(isYouth ? p.sash : legCol), 255);
+    if (!isElder) {
+      for (let y = legTopJoin; y <= ankleBotY; y++) {
+        const lt = (y - legTopJoin) / Math.max(1, ankleBotY - legTopJoin);
+        const uMid = footOffsetU * lt;
+        const halfLeg = Math.max(2, headRx * 0.42);
+        for (let du = -Math.round(halfLeg); du <= Math.round(halfLeg); du++) {
+          setPixel(f, Math.round(cx + (uMid + du) * dir), y, ...(useSashPants ? p.sash : legCol), 255);
+        }
       }
     }
     // Articulated Gongbi boot (ankle cuff + forward toe)
@@ -1931,25 +2286,62 @@ function drawSideHighDetail(
     );
   };
 
-  const liftMaxPx = Math.max(2, Math.round(fh * 0.042));
-  const frontU = pose.nearPos * fw * 0.072;
-  const backU = pose.farPos * fw * 0.072;
+  const liftMaxPx = isElder ? Math.max(2, Math.round(fh * 0.024)) : Math.max(2, Math.round(fh * 0.042));
+  const frontU = pose.nearPos * fw * (isElder ? 0.040 : 0.072);
+  const backU = pose.farPos * fw * (isElder ? 0.040 : 0.072);
   drawLegAndBoot(backU, Math.round(pose.farLift * liftMaxPx), true);
   drawLegAndBoot(frontU, Math.round(pose.nearLift * liftMaxPx), false);
+
+  const strideSep = Math.abs(pose.nearPos - pose.farPos) * fw * 0.045;
+  for (let y = waistY + Math.round(totalH * 0.02); y < effectiveHemY; y++) {
+    const lt = (y - waistY) / Math.max(1, effectiveHemY - waistY);
+    const flare = lt * fw * (isYouth ? 0.032 : isElder ? 0.072 : 0.062) + strideSep * lt * (isElder ? 0.28 : 0.65);
+    const x0 = Math.round(torsoBackBase - flare);
+    const x1 = Math.round(torsoFrontBase + flare * 0.85);
+    const baseSkirt = isYouth ? p.robePrimary : p.robePrimary;
+    for (let u = x0; u <= x1; u++) {
+      const x = cx + u * dir;
+      const fold =
+        Math.sin((u / Math.max(1, fw * 0.085)) * 5.2 + lt * 1.6) > 0.60 ||
+        u <= x0 + headRx * 0.3;
+      const hemTrim = (isElder || isMiddle || isYoungAdult) && lt >= 0.92;
+      const col = hemTrim
+        ? p.trim
+        : fold
+          ? p.robeShade
+          : baseSkirt;
+      setPixel(f, x, y, ...col, 255);
+    }
+  }
+
+  // Flowing sash ribbon for Young Adult & Elder
+  if (isYoungAdult) {
+    const ribLen = totalH * 0.34;
+    const armShiftRib = pose.armSwing * fw * 0.022;
+    drawRoundedStroke(
+      f,
+      cx - dir * fw * 0.055,
+      waistY + 2,
+      cx - dir * (fw * 0.13 + armShiftRib * 0.4),
+      waistY + ribLen,
+      strokeR * 1.15,
+      p.trim
+    );
+  }
 
   // 5. Forearm / Draped Wide Hanging Sleeve + Hand
   const armSwing = pose.armSwing * fw * 0.042;
   const sleeveStart = shoulderY + Math.round(totalH * 0.02);
-  const sleeveEnd = waistY + Math.round(totalH * 0.06);
+  const sleeveEnd = waistY + Math.round(totalH * (isElder ? 0.14 : 0.06));
   const sleeveCol = isMiddle ? p.robeInner : p.robePrimary;
   for (let y = sleeveStart; y <= sleeveEnd; y++) {
     const st = (y - sleeveStart) / Math.max(1, sleeveEnd - sleeveStart);
     const armShift = armSwing * st;
     const halfS =
-      fw * (isYouth || isMiddle ? 0.030 : 0.028 + st * 0.032);
+      fw * (isYouth || isMiddle ? 0.030 : isElder ? 0.032 + st * 0.045 : 0.028 + st * 0.032);
     for (let dx = -Math.round(halfS); dx <= Math.round(halfS); dx++) {
       const x = Math.round(cx + (dx + armShift) * dir);
-      const isCuff = (isYouth || isMiddle) && st >= 0.78;
+      const isCuff = (isYouth || isMiddle || isElder) && st >= 0.80;
       const isShade = dx < -halfS * 0.35;
       const col = isCuff ? p.trim : isShade ? p.robeShade : sleeveCol;
       setPixel(f, x, y, ...col, 255);
@@ -1965,41 +2357,92 @@ function drawSideHighDetail(
   );
 
   // 6. Canon Weapons (smooth scaled curves & hilts)
-  if (isYoungAdult) {
+  if (cfg.weaponOverShoulder) {
     drawRoundedStroke(
       f,
-      cx - dir * fw * 0.045,
-      chinY + totalH * 0.02,
-      cx - dir * fw * 0.16,
-      waistY + totalH * 0.09,
+      cx - dir * fw * 0.12,
+      chinY - headH * 0.16,
+      cx + dir * fw * 0.13,
+      shoulderY + headH * 0.10,
       strokeR * 1.15,
       p.weaponMetal
     );
-    fillEllipse(f, Math.round(cx - dir * fw * 0.065), Math.round(chinY + totalH * 0.04), Math.round(strokeR * 1.8), Math.round(strokeR * 1.4), p.weaponAccent);
-  } else if (isElder) {
-    const staffBaseX = cx + dir * (facing === 'left' ? fw * 0.095 : armSwing + fw * 0.095);
-    const staffTopY = chinY + totalH * 0.03;
-    const staffBotY = footBotY - fh * 0.015;
-    let prevX = staffBaseX;
-    let prevY = staffTopY;
-    for (let i = 1; i <= 14; i++) {
-      const tt = i / 14;
-      const cy = staffTopY + (staffBotY - staffTopY) * tt;
-      const cxCur = staffBaseX + Math.sin(tt * Math.PI * 2.2) * fw * 0.014 * dir;
-      drawRoundedStroke(f, prevX, prevY, cxCur, cy, strokeR * 1.05, p.weaponMetal);
-      prevX = cxCur;
-      prevY = cy;
-    }
-    fillEllipse(f, Math.round(staffBaseX), Math.round(staffTopY - fh * 0.012), Math.round(strokeR * 2), Math.round(strokeR * 1.6), p.weaponMetal);
-    drawRoundedStroke(
+    fillEllipse(
       f,
-      cx - dir * fw * 0.03,
-      waistY,
-      cx - dir * fw * 0.17,
-      hemY - fh * 0.02,
-      strokeR * 1.1,
+      Math.round(cx + dir * fw * 0.055),
+      Math.round(shoulderY + headH * 0.02),
+      Math.round(strokeR * 1.6),
+      Math.round(strokeR * 1.6),
       p.weaponAccent
     );
+  } else if (cfg.backSlungSword) {
+    drawRoundedStroke(
+      f,
+      cx - dir * fw * 0.13,
+      chinY - headH * 0.25,
+      cx + dir * fw * 0.09,
+      hemY - fh * 0.05,
+      strokeR * 1.25,
+      p.weaponMetal
+    );
+    fillEllipse(
+      f,
+      Math.round(cx - dir * fw * 0.095),
+      Math.round(chinY - headH * 0.05),
+      Math.round(strokeR * 1.9),
+      Math.round(strokeR * 1.5),
+      p.weaponAccent
+    );
+  } else if (isYoungAdult) {
+    drawRoundedStroke(
+      f,
+      cx + dir * armSwing,
+      waistY + totalH * 0.03,
+      cx + dir * (armSwing + fw * 0.15),
+      waistY + totalH * 0.24,
+      strokeR * 1.1,
+      p.weaponMetal
+    );
+    fillEllipse(
+      f,
+      Math.round(cx + dir * armSwing),
+      Math.round(waistY + totalH * 0.03),
+      Math.round(strokeR * 1.8),
+      Math.round(strokeR * 1.5),
+      p.weaponAccent
+    );
+  } else if (isElder) {
+    const staffBaseX = cx + dir * (armSwing + fw * 0.038);
+    if (cfg.elderHeldSword) {
+      const hiltY = shoulderY + totalH * 0.16;
+      const tipY = footBotY - fh * 0.02;
+      drawRoundedStroke(f, staffBaseX, hiltY, staffBaseX, tipY, strokeR * 1.15, p.weaponMetal);
+      drawRoundedStroke(f, staffBaseX, hiltY - headH * 0.42, staffBaseX, hiltY, strokeR * 1.25, p.weaponAccent);
+      drawRoundedStroke(f, staffBaseX - fw * 0.022, hiltY, staffBaseX + fw * 0.022, hiltY, strokeR * 1.1, p.weaponAccent);
+    } else {
+      const staffTopY = chinY + totalH * 0.03;
+      const staffBotY = footBotY - fh * 0.015;
+      let prevX = staffBaseX;
+      let prevY = staffTopY;
+      for (let i = 1; i <= 14; i++) {
+        const tt = i / 14;
+        const cy = staffTopY + (staffBotY - staffTopY) * tt;
+        const cxCur = staffBaseX + Math.sin(tt * Math.PI * 2.2) * fw * 0.014 * dir;
+        drawRoundedStroke(f, prevX, prevY, cxCur, cy, strokeR * 1.05, p.weaponMetal);
+        prevX = cxCur;
+        prevY = cy;
+      }
+      fillEllipse(f, Math.round(staffBaseX), Math.round(staffTopY - fh * 0.012), Math.round(strokeR * 2), Math.round(strokeR * 1.6), p.weaponMetal);
+      drawRoundedStroke(
+        f,
+        cx - dir * fw * 0.03,
+        waistY,
+        cx - dir * fw * 0.17,
+        hemY - fh * 0.02,
+        strokeR * 1.1,
+        p.weaponAccent
+      );
+    }
   } else {
     drawRoundedStroke(
       f,
@@ -2013,7 +2456,7 @@ function drawSideHighDetail(
     fillEllipse(f, Math.round(cx + dir * armSwing), waistY, Math.round(strokeR * 1.8), Math.round(strokeR * 1.6), p.weaponAccent);
   }
 
-  return f;
+  return applyTintedOutline(f, 0.36);
 }
 
 function buildCharacterSpriteFramesTres(
@@ -2123,6 +2566,7 @@ export interface ConvertedCharacterResult {
   id: string;
   name: string;
   role: string;
+  batch?: 'pilot' | 'remaining';
   sourcePath: string;
   frameWidth: number;
   frameHeight: number;
@@ -2170,7 +2614,7 @@ export async function convertPilotCharacter(
     }),
     actionUrl
       ? loadOriginalForeground(actionUrl, {
-          crop: { x0: 0.01, y0: 0.01, x1: 0.45, y1: 0.49 },
+          crop: cfg.actionCrop ?? { x0: 0.01, y0: 0.01, x1: 0.45, y1: 0.49 },
           maxDim: sampleMaxDim,
           stripWhiteBg: true,
           keepLargestComponent: true,
@@ -2227,7 +2671,10 @@ export async function convertPilotCharacter(
 
   const standDownRaw = pixelizeClean(origBmp);
   const backViewRaw = pixelizeClean(directBackBmp ?? turnBackBmp);
-  const sideSourceRaw = pixelizeClean(pose0Bmp) ?? pixelizeClean(turnSideBmp);
+  const sideSourceRaw =
+    pixelizeClean(pose0Bmp) ??
+    pixelizeClean(turnSideBmp) ??
+    (standDownRaw ? synthesizeSideFromPortrait(cfg, calibratedPalette, standDownRaw) : null);
 
   const renderDirRaw = (dir: Direction, walkCol: number): PixelBuffer => {
     if (dir === 'down' && standDownRaw) {
@@ -2270,6 +2717,7 @@ export async function convertPilotCharacter(
     id: cfg.id,
     name: cfg.name,
     role: cfg.role,
+    batch: cfg.batch ?? 'pilot',
     sourcePath: cfg.sourcePath,
     frameWidth: fw,
     frameHeight: fh,
@@ -2288,6 +2736,26 @@ export async function convertAllPilotCharacters(
 ): Promise<ConvertedCharacterResult[]> {
   const results: ConvertedCharacterResult[] = [];
   for (const cfg of PILOT_CHARACTER_CONFIGS) {
+    results.push(await convertPilotCharacter(cfg, detailMode));
+  }
+  return results;
+}
+
+export async function convertAllRemainingCharacters(
+  detailMode: CharacterDetailMode = '256x256'
+): Promise<ConvertedCharacterResult[]> {
+  const results: ConvertedCharacterResult[] = [];
+  for (const cfg of REMAINING_CHARACTER_CONFIGS) {
+    results.push(await convertPilotCharacter(cfg, detailMode));
+  }
+  return results;
+}
+
+export async function convertAllCharacters(
+  detailMode: CharacterDetailMode = '256x256'
+): Promise<ConvertedCharacterResult[]> {
+  const results: ConvertedCharacterResult[] = [];
+  for (const cfg of ALL_CHARACTER_CONFIGS) {
     results.push(await convertPilotCharacter(cfg, detailMode));
   }
   return results;

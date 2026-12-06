@@ -17,7 +17,7 @@ Scope in this Pilot Pack:
 - NPCs: sword_disciple_youth, sword_disciple_young_adult, sword_disciple_middle_aged, sword_disciple_elder
 - Tileset: sword_jian_atlas.png (256x176, 16x16 tiles, 3x47 blob autotiles, 4-frame animated water)
 - Props: sect_and_shrine (12 props in 16px multiples, including 80x80 x 6-frame rift_gate)
-- Originals: Untouched source artwork preserved under godot_pack/originals/
+- Export Scope: Generated Godot-ready assets, .tres resources, manifest, and validation reports only
 
 1. GODOT 4.3+ PROJECT SETTINGS
 -----------------------------------------
@@ -207,6 +207,7 @@ export function buildGodotPackFiles(
       id: c.id,
       name: c.name,
       role: c.role,
+      batch: c.batch,
       sheetPath: `assets/characters/${c.id}/${c.id}.png`,
       tresPath: `assets/characters/${c.id}/${c.id}.tres`,
       sourceOriginal: c.sourcePath,
@@ -258,29 +259,214 @@ export function buildGodotPackFiles(
   return files;
 }
 
-export async function downloadGodotPackZip(
-  files: PackFileEntry[],
-  originalsScope: 'all' | 'pilot' = 'all',
-  useDiskGodotPack = false
-): Promise<void> {
-  const res = await fetch('/api/pack-zip', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      originalsScope,
-      useDiskGodotPack,
-      files: useDiskGodotPack
-        ? []
-        : files.map((f) => ({ path: f.path, base64: f.base64 })),
-    }),
-  });
+const ZIP_CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`ZIP packaging failed: ${errText}`);
+function zipCrc32(buf: Uint8Array): number {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) c = ZIP_CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function writeU16LE(arr: Uint8Array, offset: number, val: number): void {
+  arr[offset] = val & 0xff;
+  arr[offset + 1] = (val >>> 8) & 0xff;
+}
+
+function writeU32LE(arr: Uint8Array, offset: number, val: number): void {
+  arr[offset] = val & 0xff;
+  arr[offset + 1] = (val >>> 8) & 0xff;
+  arr[offset + 2] = (val >>> 16) & 0xff;
+  arr[offset + 3] = (val >>> 24) & 0xff;
+}
+
+export function buildZipBytes(entries: Array<{ path: string; data: Uint8Array }>): Uint8Array {
+  const encoder = new TextEncoder();
+  const localParts: Uint8Array[] = [];
+  const centralParts: Uint8Array[] = [];
+  let offset = 0;
+
+  for (const entry of entries) {
+    const nameBytes = encoder.encode(entry.path);
+    const data = entry.data;
+    const crc = zipCrc32(data);
+
+    const lh = new Uint8Array(30 + nameBytes.length);
+    writeU32LE(lh, 0, 0x04034b50);
+    writeU16LE(lh, 4, 20);
+    writeU32LE(lh, 14, crc);
+    writeU32LE(lh, 18, data.length);
+    writeU32LE(lh, 22, data.length);
+    writeU16LE(lh, 26, nameBytes.length);
+    lh.set(nameBytes, 30);
+
+    localParts.push(lh, data);
+
+    const ch = new Uint8Array(46 + nameBytes.length);
+    writeU32LE(ch, 0, 0x02014b50);
+    writeU16LE(ch, 4, 20);
+    writeU16LE(ch, 6, 20);
+    writeU32LE(ch, 16, crc);
+    writeU32LE(ch, 20, data.length);
+    writeU32LE(ch, 24, data.length);
+    writeU16LE(ch, 28, nameBytes.length);
+    writeU32LE(ch, 42, offset);
+    ch.set(nameBytes, 46);
+
+    centralParts.push(ch);
+    offset += lh.length + data.length;
   }
 
-  const blob = await res.blob();
+  const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+  const eocd = new Uint8Array(22);
+  writeU32LE(eocd, 0, 0x06054b50);
+  writeU16LE(eocd, 8, entries.length);
+  writeU16LE(eocd, 10, entries.length);
+  writeU32LE(eocd, 12, centralSize);
+  writeU32LE(eocd, 16, offset);
+
+  const totalLen = offset + centralSize + eocd.length;
+  const out = new Uint8Array(totalLen);
+  let pos = 0;
+  for (const p of localParts) {
+    out.set(p, pos);
+    pos += p.length;
+  }
+  for (const p of centralParts) {
+    out.set(p, pos);
+    pos += p.length;
+  }
+  out.set(eocd, pos);
+  return out;
+}
+
+export async function buildCharactersZipBlob(
+  characters: PilotBundleData['characters'],
+  label = 'remaining_characters',
+  onProgress?: (percent: number) => void
+): Promise<Blob> {
+  const encoder = new TextEncoder();
+  const entries: Array<{ path: string; data: Uint8Array }> = [];
+  const total = Math.max(1, characters.length);
+
+  onProgress?.(4);
+  await new Promise<void>((r) => setTimeout(r, 0));
+
+  for (let i = 0; i < characters.length; i++) {
+    const ch = characters[i];
+    entries.push({
+      path: `characters/${ch.id}/${ch.id}.png`,
+      data: encodePngBytes(ch.sheet),
+    });
+    entries.push({
+      path: `characters/${ch.id}/${ch.id}.tres`,
+      data: encoder.encode(ch.tresContent),
+    });
+    const pct = Math.round(8 + ((i + 1) / total) * 78);
+    onProgress?.(pct);
+    await new Promise<void>((r) => setTimeout(r, 0));
+  }
+
+  const manifest = {
+    packName: `Tianxu Godot 4.3+ Characters (${label})`,
+    godotMinVersion: '4.3',
+    frameResolution: '256x256',
+    sheetGrid: '8x4 (2048x1024)',
+    rows: ['down', 'left', 'right', 'up'],
+    characters: characters.map((c) => ({
+      id: c.id,
+      name: c.name,
+      role: c.role,
+      batch: c.batch,
+      sheetPath: `characters/${c.id}/${c.id}.png`,
+      tresPath: `characters/${c.id}/${c.id}.tres`,
+      sourceOriginal: c.sourcePath,
+      sheetDimensions: { width: c.sheet.width, height: c.sheet.height },
+      frameDimensions: { width: c.frameWidth, height: c.frameHeight },
+      paletteCount: c.paletteHex.length,
+      palette: c.paletteHex,
+    })),
+  };
+
+  entries.push({
+    path: 'characters/manifest.json',
+    data: encoder.encode(JSON.stringify(manifest, null, 2)),
+  });
+
+  onProgress?.(92);
+  await new Promise<void>((r) => setTimeout(r, 0));
+
+  const zipBytes = buildZipBytes(entries);
+  const copy = new Uint8Array(zipBytes.length);
+  copy.set(zipBytes);
+  onProgress?.(100);
+  return new Blob([copy.buffer], { type: 'application/zip' });
+}
+
+export async function downloadCharactersZip(
+  characters: PilotBundleData['characters'],
+  filename = 'tianxu_remaining_characters_256x256.zip',
+  label = 'remaining_characters',
+  onProgress?: (percent: number) => void
+): Promise<void> {
+  const blob = await buildCharactersZipBlob(characters, label, onProgress);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function decodeBase64Bytes(base64: string): Uint8Array {
+  const bin = atob(base64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    out[i] = bin.charCodeAt(i);
+  }
+  return out;
+}
+
+export async function downloadGodotPackZip(
+  files: PackFileEntry[],
+  onProgress?: (percent: number) => void
+): Promise<void> {
+  const report = (pct: number) => onProgress?.(Math.max(1, Math.min(100, Math.round(pct))));
+  report(4);
+
+  const zipEntries: Array<{ path: string; data: Uint8Array }> = [];
+  const totalGenerated = Math.max(1, files.length);
+
+  // Decode generated Godot pack files locally (4% -> 86%)
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    zipEntries.push({
+      path: f.path,
+      data: decodeBase64Bytes(f.base64),
+    });
+    report(4 + ((i + 1) / totalGenerated) * 82);
+    await new Promise<void>((r) => setTimeout(r, 0));
+  }
+
+  // Assemble generated-only ZIP blob locally (86% -> 100%)
+  report(92);
+  await new Promise<void>((r) => setTimeout(r, 0));
+
+  const zipBytes = buildZipBytes(zipEntries);
+  const copy = new Uint8Array(zipBytes.length);
+  copy.set(zipBytes);
+  const blob = new Blob([copy.buffer], { type: 'application/zip' });
+  report(100);
+
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

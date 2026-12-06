@@ -6,6 +6,7 @@ import {
   FolderOpen,
   Gamepad2,
   Layers,
+  Loader2,
   Pause,
   Play,
   RefreshCw,
@@ -24,7 +25,7 @@ import {
 import {
   ConvertedCharacterResult,
   Direction,
-  convertAllPilotCharacters,
+  convertAllCharacters,
 } from './pipeline/characterConverter';
 import {
   ConvertedPropResult,
@@ -38,6 +39,7 @@ import {
 import {
   PackFileEntry,
   buildGodotPackFiles,
+  downloadCharactersZip,
   downloadGodotPackZip,
 } from './pipeline/packBuilder';
 import { LiveOverworldPreview } from './components/LiveOverworldPreview';
@@ -256,10 +258,14 @@ export default function App() {
 
   const [charDir, setCharDir] = useState<Direction>('down');
   const [charPlaying, setCharPlaying] = useState(true);
+  const [charBatchFilter, setCharBatchFilter] = useState<'all' | 'remaining' | 'pilot'>('all');
   const [selectedTresTab, setSelectedTresTab] = useState<string>('sword_jian');
 
   const [zipDownloading, setZipDownloading] = useState(false);
-  const [originalsScope, setOriginalsScope] = useState<'all' | 'pilot'>('all');
+  const [zipProgress, setZipProgress] = useState(0);
+  const [charZipDownloading, setCharZipDownloading] = useState(false);
+  const [charZipScope, setCharZipScope] = useState<'remaining' | 'all' | null>(null);
+  const [charZipProgress, setCharZipProgress] = useState(0);
   const [zipError, setZipError] = useState<string | null>(null);
 
   const runPipeline = async () => {
@@ -268,7 +274,7 @@ export default function App() {
     try {
       const [tileset, characters, propsRes] = await Promise.all([
         convertSwordJianTileset(),
-        convertAllPilotCharacters('256x256'),
+        convertAllCharacters('256x256'),
         convertSectAndShrineProps(),
       ]);
 
@@ -303,15 +309,68 @@ export default function App() {
   }, []);
 
   const handleDownloadZip = async () => {
-    if (packFiles.length === 0) return;
+    if (packFiles.length === 0 || zipDownloading) return;
     setZipDownloading(true);
+    setZipProgress(2);
     setZipError(null);
     try {
-      await downloadGodotPackZip(packFiles, originalsScope, false);
+      await downloadGodotPackZip(packFiles, (pct) => {
+        setZipProgress(pct);
+      });
+      setZipProgress(100);
+      await new Promise((r) => setTimeout(r, 220));
     } catch (err) {
       setZipError(err instanceof Error ? err.message : 'ZIP download failed');
     } finally {
       setZipDownloading(false);
+      setZipProgress(0);
+    }
+  };
+
+  const remainingCharacters = useMemo(
+    () => (pilotBundle?.characters ?? []).filter((c) => c.batch === 'remaining'),
+    [pilotBundle]
+  );
+
+  const pilotCharacters = useMemo(
+    () => (pilotBundle?.characters ?? []).filter((c) => c.batch !== 'remaining'),
+    [pilotBundle]
+  );
+
+  const displayedCharacters = useMemo(() => {
+    if (!pilotBundle) return [];
+    if (charBatchFilter === 'remaining') return remainingCharacters;
+    if (charBatchFilter === 'pilot') return pilotCharacters;
+    // Show remaining newly generated characters first, followed by pilot characters
+    return [...remainingCharacters, ...pilotCharacters];
+  }, [pilotBundle, charBatchFilter, remainingCharacters, pilotCharacters]);
+
+  const handleDownloadCharactersZip = async (scope: 'remaining' | 'all') => {
+    const list = scope === 'remaining' ? remainingCharacters : (pilotBundle?.characters ?? []);
+    if (list.length === 0 || charZipDownloading) return;
+    setCharZipDownloading(true);
+    setCharZipScope(scope);
+    setCharZipProgress(4);
+    setZipError(null);
+    try {
+      const filename =
+        scope === 'remaining'
+          ? 'tianxu_remaining_characters_256x256.zip'
+          : 'tianxu_all_characters_256x256.zip';
+      await downloadCharactersZip(
+        list,
+        filename,
+        scope === 'remaining' ? 'remaining_characters' : 'all_characters',
+        (pct) => setCharZipProgress(pct)
+      );
+      setCharZipProgress(100);
+      await new Promise((r) => setTimeout(r, 220));
+    } catch (err) {
+      setZipError(err instanceof Error ? err.message : 'Character ZIP download failed');
+    } finally {
+      setCharZipDownloading(false);
+      setCharZipScope(null);
+      setCharZipProgress(0);
     }
   };
 
@@ -362,12 +421,73 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={handleDownloadZip}
-              disabled={zipDownloading || packFiles.length === 0}
-              className="inline-flex items-center gap-2 rounded-lg bg-teal-400 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-teal-300 disabled:opacity-50 cursor-pointer"
+              onClick={() => handleDownloadCharactersZip('remaining')}
+              disabled={remainingCharacters.length === 0 || (charZipDownloading && charZipScope !== 'remaining')}
+              data-testid="download-remaining-characters-zip"
+              className={`relative overflow-hidden inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                charZipDownloading && charZipScope === 'remaining'
+                  ? 'border-teal-400/60 bg-[#0D2125] text-teal-100 cursor-wait'
+                  : 'border-teal-400/40 bg-[#13262A] text-teal-200 hover:bg-[#193338] disabled:opacity-50 cursor-pointer'
+              }`}
             >
-              <Download className="h-3.5 w-3.5" />
-              {zipDownloading ? 'Packaging ZIP...' : 'Download Godot Pilot Pack (.zip)'}
+              {charZipDownloading && charZipScope === 'remaining' && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 bg-teal-400/25 transition-all duration-150"
+                    style={{ width: `${charZipProgress}%` }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 h-[3px] bg-teal-400 transition-all duration-150"
+                    style={{ width: `${charZipProgress}%` }}
+                  />
+                </>
+              )}
+              <span className="relative z-10 inline-flex items-center gap-2">
+                {charZipDownloading && charZipScope === 'remaining' ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-300" />
+                ) : (
+                  <Download className="h-3.5 w-3.5" />
+                )}
+                {charZipDownloading && charZipScope === 'remaining'
+                  ? `Packing Characters... ${charZipProgress}%`
+                  : 'Download Remaining Characters (.zip)'}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadZip}
+              disabled={packFiles.length === 0}
+              data-testid="download-full-godot-pack-zip"
+              className={`relative overflow-hidden inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+                zipDownloading
+                  ? 'border border-teal-400/60 bg-[#0E2E2B] text-teal-50 cursor-wait'
+                  : 'bg-teal-400 text-slate-950 hover:bg-teal-300 disabled:opacity-50 cursor-pointer'
+              }`}
+            >
+              {zipDownloading && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 bg-teal-500/50 transition-all duration-150"
+                    style={{ width: `${zipProgress}%` }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 h-[3px] bg-teal-300 transition-all duration-150"
+                    style={{ width: `${zipProgress}%` }}
+                  />
+                </>
+              )}
+              <span className="relative z-10 inline-flex items-center gap-2">
+                {zipDownloading ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-200" />
+                ) : (
+                  <Download className="h-3.5 w-3.5" />
+                )}
+                {zipDownloading ? `Packaging ZIP... ${zipProgress}%` : 'Download Full Godot Pack (.zip)'}
+              </span>
             </button>
           </div>
         </div>
@@ -376,7 +496,11 @@ export default function App() {
         <div className="mx-auto max-w-[1360px] px-5 flex items-center gap-1 overflow-x-auto border-t border-white/5">
           {[
             { id: 'overview', label: '1. Inventory & Validation', icon: ShieldCheck },
-            { id: 'characters', label: '2. Characters (5 Sheets)', icon: Users },
+            {
+              id: 'characters',
+              label: `2. Characters (${pilotBundle?.characters.length ?? 10} Sheets)`,
+              icon: Users,
+            },
             { id: 'tileset', label: '3. Sword Jian Tileset (47-Tile)', icon: Layers },
             { id: 'props', label: '4. Sect & Shrine Props (12)', icon: FolderOpen },
             { id: 'live', label: '5. Live Overworld (256×256 HD)', icon: Gamepad2 },
@@ -404,34 +528,24 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-[1360px] px-5 py-6 space-y-6">
-        {/* Pilot Stop Checkpoint Banner */}
-        <section className="rounded-xl border border-amber-400/30 bg-amber-950/20 px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        {/* Character Roster & Export Banner */}
+        <section className="rounded-xl border border-teal-400/25 bg-teal-950/20 px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-              Pilot Checkpoint · Awaiting Approval Before Batch 2
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal-300">
+              All Character Sprites Generated · 256×256 (8×4)
             </p>
             <p className="text-sm text-slate-200">
-              Converted ONLY Pilot Scope: <span className="font-semibold text-white">Jian Qingxuan</span>,{' '}
-              <span className="font-semibold text-white">4 Sword Disciples (Youth–Elder)</span>,{' '}
-              <span className="font-semibold text-white">Sword Jian Tileset</span>, and{' '}
-              <span className="font-semibold text-white">Sect & Shrine Props</span>. All{' '}
-              <span className="font-mono text-amber-200">{inventory?.primaryKitFiles ?? '...'}</span>{' '}
-              original files remain untouched and are included in <code className="text-teal-300">originals/</code> inside the ZIP.
+              Converted <span className="font-semibold text-white">5 Pilot Characters</span> (Jian Qingxuan + Sword Disciples) and{' '}
+              <span className="font-semibold text-white">5 Remaining Characters</span> (Su Lanqing + Azure Cloud Disciples C017–C020). All{' '}
+              <span className="font-mono text-teal-200">{inventory?.primaryKitFiles ?? '...'}</span>{' '}
+              original files remain untouched.
             </p>
             <p className="text-xs text-slate-400">
-              Next batch held: remaining 11 school tilesets, 3 core zones, and remaining prop/character sheets. Tell me if the pilot passes your Godot check before I convert the rest.
+              Use <span className="text-teal-300">Download Remaining Characters (.zip)</span> for just the newly generated character sheets & .tres files, or download the full generated pack.
             </p>
           </div>
-          <div className="shrink-0 flex flex-col sm:flex-row items-start sm:items-center gap-2">
-            <select
-              value={originalsScope}
-              onChange={(e) => setOriginalsScope(e.target.value as 'all' | 'pilot')}
-              aria-label="Originals scope in ZIP"
-              className="rounded-lg border border-white/15 bg-[#10171B] px-3 py-2 text-xs text-slate-200"
-            >
-              <option value="all">ZIP originals/: All {inventory?.primaryKitFiles ?? 545} kit files</option>
-              <option value="pilot">ZIP originals/: Pilot 8 files only (smaller)</option>
-            </select>
+          <div className="shrink-0 rounded-lg border border-white/10 bg-[#10171B] px-3 py-2 text-xs font-mono text-teal-200">
+            Generated ZIP: {packFiles.length} files only (no originals)
           </div>
         </section>
 
@@ -591,13 +705,34 @@ export default function App() {
             <div className="rounded-xl border border-white/10 bg-[#10171B] p-4 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-semibold text-slate-50">
-                  Pilot Characters · 256×256 Frames (8×4 Seamless Human Walk)
+                  All Character Sprites · 256×256 Frames (8×4 Seamless Human Walk)
                 </h2>
                 <p className="text-xs text-slate-400">
                   Rows (4): Down, Left, Right, Up · Cols (8): Idle Stand + 7 Continuous Stride Phases · Faithful Gongbi Colors (≤32 HD palette)
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    { id: 'all', label: `All (${pilotBundle.characters.length})` },
+                    { id: 'remaining', label: `Remaining (${remainingCharacters.length})` },
+                    { id: 'pilot', label: `Pilot (${pilotCharacters.length})` },
+                  ] as const
+                ).map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setCharBatchFilter(f.id)}
+                    className={`px-2.5 py-1 rounded text-xs cursor-pointer ${
+                      charBatchFilter === f.id
+                        ? 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 font-semibold'
+                        : 'bg-[#0B1013] text-slate-300 border border-white/10'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+                <span className="h-4 w-px bg-white/10 mx-1" />
                 {(['down', 'left', 'right', 'up'] as Direction[]).map((d) => (
                   <button
                     key={d}
@@ -620,18 +755,100 @@ export default function App() {
                   {charPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                   {charPlaying ? 'Pause' : 'Play'}
                 </button>
+                <button
+                  type="button"
+                  onClick={() => handleDownloadCharactersZip('remaining')}
+                  disabled={remainingCharacters.length === 0 || (charZipDownloading && charZipScope !== 'remaining')}
+                  className={`relative overflow-hidden inline-flex items-center gap-1.5 rounded px-3 py-1 text-xs font-semibold transition-colors ${
+                    charZipDownloading && charZipScope === 'remaining'
+                      ? 'border border-teal-400/60 bg-[#0E2E2B] text-teal-50 cursor-wait'
+                      : 'bg-teal-400 text-slate-950 hover:bg-teal-300 disabled:opacity-50 cursor-pointer'
+                  }`}
+                >
+                  {charZipDownloading && charZipScope === 'remaining' && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-0 left-0 bg-teal-500/50 transition-all duration-150"
+                        style={{ width: `${charZipProgress}%` }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 h-[2px] bg-teal-300 transition-all duration-150"
+                        style={{ width: `${charZipProgress}%` }}
+                      />
+                    </>
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {charZipDownloading && charZipScope === 'remaining' ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-200" />
+                    ) : (
+                      <Download className="h-3.5 w-3.5" />
+                    )}
+                    {charZipDownloading && charZipScope === 'remaining'
+                      ? `Packing... ${charZipProgress}%`
+                      : 'Remaining (.zip)'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDownloadCharactersZip('all')}
+                  disabled={pilotBundle.characters.length === 0 || (charZipDownloading && charZipScope !== 'all')}
+                  data-testid="download-all-characters-zip"
+                  className={`relative overflow-hidden inline-flex items-center gap-1.5 rounded border px-3 py-1 text-xs font-semibold transition-colors ${
+                    charZipDownloading && charZipScope === 'all'
+                      ? 'border-teal-400/60 bg-[#0D2125] text-teal-100 cursor-wait'
+                      : 'border-teal-400/40 bg-[#13262A] text-teal-200 hover:bg-[#193338] disabled:opacity-50 cursor-pointer'
+                  }`}
+                >
+                  {charZipDownloading && charZipScope === 'all' && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-0 left-0 bg-teal-400/25 transition-all duration-150"
+                        style={{ width: `${charZipProgress}%` }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 h-[2px] bg-teal-400 transition-all duration-150"
+                        style={{ width: `${charZipProgress}%` }}
+                      />
+                    </>
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {charZipDownloading && charZipScope === 'all' ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-300" />
+                    ) : (
+                      <Download className="h-3.5 w-3.5" />
+                    )}
+                    {charZipDownloading && charZipScope === 'all'
+                      ? `Packing... ${charZipProgress}%`
+                      : `All ${pilotBundle.characters.length} (.zip)`}
+                  </span>
+                </button>
               </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              {pilotBundle.characters.map((ch) => (
+              {displayedCharacters.map((ch) => (
                 <div
                   key={ch.id}
                   className="rounded-xl border border-white/10 bg-[#10171B] p-4 space-y-4"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-sm font-semibold text-slate-50">{ch.name}</h3>
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-sm font-semibold text-slate-50">{ch.name}</h3>
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[10px] font-mono uppercase ${
+                            ch.batch === 'remaining'
+                              ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                              : 'bg-slate-700/40 text-slate-300 border border-white/10'
+                          }`}
+                        >
+                          {ch.batch === 'remaining' ? 'Remaining Batch' : 'Pilot'}
+                        </span>
+                      </div>
                       <p className="text-xs text-slate-400">{ch.role}</p>
                       <p className="text-[11px] font-mono text-teal-300 mt-1">
                         {ch.id}.png · {ch.sheet.width}×{ch.sheet.height} ({ch.cols}×{ch.rows} of {ch.frameWidth}×{ch.frameHeight}) · {ch.paletteHex.length} colors
@@ -871,16 +1088,40 @@ export default function App() {
             <div className="lg:col-span-5 rounded-xl border border-white/10 bg-[#10171B] p-4 space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-semibold text-slate-100">
-                  Generated Godot Pack Files ({packFiles.length} + Originals)
+                  Generated Godot Pack Files ({packFiles.length})
                 </h2>
                 <button
                   type="button"
                   onClick={handleDownloadZip}
-                  disabled={zipDownloading}
-                  className="inline-flex items-center gap-1.5 rounded bg-teal-400 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-teal-300 cursor-pointer"
+                  disabled={packFiles.length === 0}
+                  className={`relative overflow-hidden inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    zipDownloading
+                      ? 'border border-teal-400/60 bg-[#0E2E2B] text-teal-50 cursor-wait'
+                      : 'bg-teal-400 text-slate-950 hover:bg-teal-300 disabled:opacity-50 cursor-pointer'
+                  }`}
                 >
-                  <Download className="h-3.5 w-3.5" />
-                  Download ZIP
+                  {zipDownloading && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-0 left-0 bg-teal-500/50 transition-all duration-150"
+                        style={{ width: `${zipProgress}%` }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 h-[2px] bg-teal-300 transition-all duration-150"
+                        style={{ width: `${zipProgress}%` }}
+                      />
+                    </>
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {zipDownloading ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-200" />
+                    ) : (
+                      <Download className="h-3.5 w-3.5" />
+                    )}
+                    {zipDownloading ? `Packaging... ${zipProgress}%` : 'Download ZIP'}
+                  </span>
                 </button>
               </div>
               <div className="max-h-[480px] overflow-y-auto space-y-1 pr-1 font-mono text-[11px]">
@@ -895,9 +1136,6 @@ export default function App() {
                     <span className="shrink-0 text-slate-400">{formatBytes(f.byteLength)}</span>
                   </div>
                 ))}
-                <div className="rounded border border-amber-400/20 bg-amber-950/20 px-2.5 py-2 text-amber-200">
-                  + godot_pack/originals/* ({originalsScope === 'all' ? `${inventory?.primaryKitFiles ?? 545} untouched kit files` : '8 untouched pilot files'})
-                </div>
               </div>
             </div>
 
