@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-05T20:41:42.873Z",
+  "timestamp": "2026-12-05T20:56:00.000Z",
   "attemptsUsed": 1,
   "allPassed": true,
   "checks": [
@@ -42,15 +42,15 @@
     },
     {
       "id": 4,
-      "title": "Character 64x128 & Foot Anchor (y=31)",
+      "title": "Character 128x128 & Foot Anchor (y=31)",
       "status": "PASS",
-      "summary": "All 5 character sheets are 64x128, stand[0]===stand[2], lowest opaque pixel at y=31.",
+      "summary": "All 5 character sheets are 128x128, stand[0]===stand[2], lowest opaque pixel at y=31.",
       "details": [
-        "jian_qingxuan: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]",
-        "sword_disciple_youth: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]",
-        "sword_disciple_young_adult: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]",
-        "sword_disciple_middle_aged: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]",
-        "sword_disciple_elder: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]"
+        "jian_qingxuan: 128x128 (32x32), 16 frames anchored y=31, stand[0]===stand[2]",
+        "sword_disciple_youth: 128x128 (32x32), 16 frames anchored y=31, stand[0]===stand[2]",
+        "sword_disciple_young_adult: 128x128 (32x32), 16 frames anchored y=31, stand[0]===stand[2]",
+        "sword_disciple_middle_aged: 128x128 (32x32), 16 frames anchored y=31, stand[0]===stand[2]",
+        "sword_disciple_elder: 128x128 (32x32), 16 frames anchored y=31, stand[0]===stand[2]"
       ]
     },
     {

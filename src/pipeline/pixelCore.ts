@@ -771,7 +771,7 @@ export function pixelizeForegroundWithInkDetail(
   const padT = options?.padTop ?? 1;
   const padB = options?.padBottom ?? 1;
   const covThresh = options?.coverageThreshold ?? 0.36;
-  const inkBoost = options?.inkContrastStrength ?? 0.35;
+  const inkBoost = options?.inkContrastStrength ?? 0.28;
 
   const availW = Math.max(1, targetW - padL - padR);
   const availH = Math.max(1, targetH - padT - padB);
@@ -792,6 +792,9 @@ export function pixelizeForegroundWithInkDetail(
 
       let total = 0;
       let opaque = 0;
+      let sumR = 0;
+      let sumG = 0;
+      let sumB = 0;
       const samples: Array<{ r: number; g: number; b: number; luma: number }> = [];
 
       for (let sy = sy0; sy < sy1; sy++) {
@@ -803,6 +806,9 @@ export function pixelizeForegroundWithInkDetail(
           const r = bmp.data[idx];
           const g = bmp.data[idx + 1];
           const b = bmp.data[idx + 2];
+          sumR += r;
+          sumG += g;
+          sumB += b;
           samples.push({
             r,
             g,
@@ -815,36 +821,50 @@ export function pixelizeForegroundWithInkDetail(
       if (total === 0 || opaque / total < covThresh || samples.length === 0) continue;
 
       samples.sort((a, b) => a.luma - b.luma);
-      const mid = samples[Math.floor(samples.length * 0.5)];
+      const mid = samples[Math.floor(samples.length * 0.55)];
       const darkest = samples[0];
       const brightest = samples[samples.length - 1];
 
+      // Only trigger dark ink emphasis when an actual dark line dominates >= 38% of the cell
       let inkCount = 0;
       for (const s of samples) {
-        if (s.luma < 98 && mid.luma - s.luma > 26) inkCount++;
+        if (s.luma < 86 && mid.luma - s.luma > 38) inkCount++;
       }
 
-      let pick = mid;
       if (
-        inkCount >= Math.max(1, Math.ceil(samples.length * 0.15)) &&
-        mid.luma - darkest.luma > 32
+        inkBoost > 0 &&
+        inkCount >= Math.max(1, Math.ceil(samples.length * 0.38)) &&
+        mid.luma - darkest.luma > 42
       ) {
         const mixed = mixRgb(
           [mid.r, mid.g, mid.b],
           [darkest.r, darkest.g, darkest.b],
-          0.42 + inkBoost * 0.35
+          Math.min(0.68, 0.36 + inkBoost * 0.35)
         );
         setPixel(out, offsetX + dx, offsetY + dy, mixed[0], mixed[1], mixed[2], 255);
       } else {
+        let pick = mid;
+        // Preserve crisp highlights & faithful mean color on clothing/skin
+        const avgR = sumR / samples.length;
+        const avgG = sumG / samples.length;
+        const avgB = sumB / samples.length;
         if (brightest.luma - mid.luma > 34 && samples.length >= 4) {
           const highlightCount = samples.filter(
-            (s) => brightest.luma - s.luma < 22
+            (s) => brightest.luma - s.luma < 24
           ).length;
-          if (highlightCount >= Math.ceil(samples.length * 0.28)) {
+          if (highlightCount >= Math.ceil(samples.length * 0.30)) {
             pick = brightest;
+          } else {
+            const [cr, cg, cb] = clampNonBlack(avgR, avgG, avgB);
+            setPixel(out, offsetX + dx, offsetY + dy, cr, cg, cb, 255);
+            continue;
           }
         }
-        const [cr, cg, cb] = clampNonBlack(pick.r, pick.g, pick.b);
+        const [cr, cg, cb] = clampNonBlack(
+          Math.round(avgR * 0.45 + pick.r * 0.55),
+          Math.round(avgG * 0.45 + pick.g * 0.55),
+          Math.round(avgB * 0.45 + pick.b * 0.55)
+        );
         setPixel(out, offsetX + dx, offsetY + dy, cr, cg, cb, 255);
       }
     }
@@ -872,6 +892,85 @@ export function pixelizeForegroundWithInkDetail(
     return filled;
   }
 
+  return out;
+}
+
+/**
+ * Downsamples a grid sprite sheet frame-by-frame using color-accurate nearest-to-mean
+ * palette sampling (zero extra darkening, preserves original luminance and crisp silhouettes).
+ */
+export function downsampleSpriteSheet(
+  sheet: PixelBuffer,
+  cols: number,
+  rows: number,
+  srcFw: number,
+  srcFh: number,
+  dstFw: number,
+  dstFh: number
+): PixelBuffer {
+  if (srcFw === dstFw && srcFh === dstFh) return cloneBuffer(sheet);
+  const out = createBuffer(cols * dstFw, rows * dstFh);
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const ox = c * srcFw;
+      const oy = r * srcFh;
+      const dstOx = c * dstFw;
+      const dstOy = r * dstFh;
+
+      for (let dy = 0; dy < dstFh; dy++) {
+        const sy0 = Math.floor((dy * srcFh) / dstFh);
+        const sy1 = Math.max(sy0 + 1, Math.floor(((dy + 1) * srcFh) / dstFh));
+        for (let dx = 0; dx < dstFw; dx++) {
+          const sx0 = Math.floor((dx * srcFw) / dstFw);
+          const sx1 = Math.max(sx0 + 1, Math.floor(((dx + 1) * srcFw) / dstFw));
+
+          let total = 0;
+          let opaque = 0;
+          let sumR = 0;
+          let sumG = 0;
+          let sumB = 0;
+          const pixels: Array<[number, number, number]> = [];
+
+          for (let sy = sy0; sy < sy1; sy++) {
+            for (let sx = sx0; sx < sx1; sx++) {
+              total++;
+              const idx = ((oy + sy) * sheet.width + (ox + sx)) * 4;
+              if (sheet.data[idx + 3] < 128) continue;
+              opaque++;
+              const pr = sheet.data[idx];
+              const pg = sheet.data[idx + 1];
+              const pb = sheet.data[idx + 2];
+              sumR += pr;
+              sumG += pg;
+              sumB += pb;
+              pixels.push([pr, pg, pb]);
+            }
+          }
+
+          if (total === 0 || opaque / total < 0.34 || pixels.length === 0) continue;
+          const mr = sumR / pixels.length;
+          const mg = sumG / pixels.length;
+          const mb = sumB / pixels.length;
+
+          // Pick actual existing palette color closest to cell mean (preserves exact crispness & brightness)
+          let best = pixels[0];
+          let bestDist = Infinity;
+          for (const px of pixels) {
+            const dr = px[0] - mr;
+            const dg = px[1] - mg;
+            const db = px[2] - mb;
+            const d = dr * dr + dg * dg + db * db;
+            if (d < bestDist) {
+              bestDist = d;
+              best = px;
+            }
+          }
+          setPixel(out, dstOx + dx, dstOy + dy, best[0], best[1], best[2], 255);
+        }
+      }
+    }
+  }
   return out;
 }
 

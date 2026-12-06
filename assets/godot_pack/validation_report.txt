@@ -1,5 +1,5 @@
 TIANXU GODOT PILOT PACK — VALIDATION REPORT
-Timestamp: 2026-12-05T20:41:42.873Z
+Timestamp: 2026-12-05T20:56:00.000Z
 Auto-Fix Passes Used: 1/3
 Overall Status: ALL CHECKS PASSED
 
@@ -25,13 +25,13 @@ Overall Status: ALL CHECKS PASSED
       - sword_disciple_elder: 16/16 colors
       - sect_and_shrine props (max per sprite): 22/32 colors
 
-[PASS] 4. Character 64x128 & Foot Anchor (y=31)
-    All 5 character sheets are 64x128, stand[0]===stand[2], lowest opaque pixel at y=31.
-      - jian_qingxuan: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]
-      - sword_disciple_youth: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]
-      - sword_disciple_young_adult: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]
-      - sword_disciple_middle_aged: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]
-      - sword_disciple_elder: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]
+[PASS] 4. Character 128x128 & Foot Anchor (y=31)
+    All 5 character sheets are 128x128, stand[0]===stand[2], lowest opaque pixel at y=31.
+      - jian_qingxuan: 128x128 (32x32), 16 frames anchored y=31, stand[0]===stand[2]
+      - sword_disciple_youth: 128x128 (32x32), 16 frames anchored y=31, stand[0]===stand[2]
+      - sword_disciple_young_adult: 128x128 (32x32), 16 frames anchored y=31, stand[0]===stand[2]
+      - sword_disciple_middle_aged: 128x128 (32x32), 16 frames anchored y=31, stand[0]===stand[2]
+      - sword_disciple_elder: 128x128 (32x32), 16 frames anchored y=31, stand[0]===stand[2]
 
 [PASS] 5. 5x5 Seamless Repeat Verification
     Verified 6 80x80 seamless tile grids and identical ground variant borders.

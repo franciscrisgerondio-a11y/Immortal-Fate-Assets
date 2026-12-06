@@ -81,9 +81,10 @@ function readImageDimensions(filePath: string): { width: number | null; height: 
 }
 
 function classifyAsset(relPath: string): string {
-  if (relPath.startsWith('assets/characters_godot/')) return 'Godot Characters (_godot)';
-  if (relPath.startsWith('assets/tilesets_godot/')) return 'Godot Tilesets (_godot)';
-  if (relPath.startsWith('assets/props_godot/')) return 'Godot Props (_godot)';
+  if (relPath.startsWith('assets/godot_pack/')) return 'Godot Pack (Latest Build)';
+  if (relPath.startsWith('assets/characters_godot/')) return 'Godot Characters Export';
+  if (relPath.startsWith('assets/props_godot/')) return 'Godot Props Export';
+  if (relPath.startsWith('assets/tilesets_godot/')) return 'Godot Tilesets Export';
   if (relPath.startsWith('assets/01_key_art/')) return 'Key Art';
   if (relPath.startsWith('assets/02_protagonists/')) return 'Protagonist Cards & Action Sheets';
   if (relPath.startsWith('assets/03_tilesets/core_zones/')) return 'Core Zone Tilesets';
@@ -122,30 +123,18 @@ function walkImages(
           bytes: stat.size,
           width: dims.width,
           height: dims.height,
-          inPilotScope: PILOT_PATHS.has(rel) || isInGodotFolder(rel),
+          inPilotScope: PILOT_PATHS.has(rel),
         });
       }
     }
   }
 }
 
-function isInGodotFolder(relPath: string): boolean {
-  const clean = relPath.replace(/\\/g, '/').replace(/^\/+/, '');
-  const lastSlash = clean.lastIndexOf('/');
-  if (lastSlash <= 0) return false;
-  const dirPart = clean.slice(0, lastSlash);
-  return dirPart.split('/').some((seg) => seg.includes('_godot'));
-}
-
-function scanInventory(godotFoldersOnly = false) {
-  const allItems: InventoryItem[] = [];
-  walkImages(ASSETS_DIR, 'assets', 'assets', allItems);
-  walkImages(PUBLIC_ASSETS_DIR, 'public/assets', 'public_assets', allItems);
-  walkImages(SRC_IMAGES_DIR, 'src/assets/images', 'src_images', allItems);
-
-  const items = godotFoldersOnly
-    ? allItems.filter((item) => isInGodotFolder(item.path))
-    : allItems;
+function scanInventory() {
+  const items: InventoryItem[] = [];
+  walkImages(ASSETS_DIR, 'assets', 'assets', items);
+  walkImages(PUBLIC_ASSETS_DIR, 'public/assets', 'public_assets', items);
+  walkImages(SRC_IMAGES_DIR, 'src/assets/images', 'src_images', items);
 
   items.sort((a, b) => a.path.localeCompare(b.path));
 
@@ -175,6 +164,31 @@ function safeResolveOriginal(relPath: string): string | null {
   if (!resolved.startsWith(__dirname + path.sep)) return null;
   if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) return null;
   return resolved;
+}
+
+const GODOT_PACK_DIR = path.resolve(ASSETS_DIR, 'godot_pack');
+
+function safeResolveGodotPackFile(relPath: string): string | null {
+  const normalized = path.posix.normalize(relPath).replace(/^\/+/, '');
+  if (normalized.includes('..')) return null;
+  const resolved = path.resolve(GODOT_PACK_DIR, normalized);
+  if (!resolved.startsWith(GODOT_PACK_DIR + path.sep)) return null;
+  if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) return null;
+  return resolved;
+}
+
+function walkAllFiles(dir: string, rootPrefix: string, out: Array<{ path: string; fullPath: string }>) {
+  if (!fs.existsSync(dir)) return;
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    const rel = `${rootPrefix}/${entry.name}`;
+    if (entry.isDirectory()) {
+      walkAllFiles(full, rel, out);
+    } else if (entry.isFile()) {
+      out.push({ path: rel, fullPath: full });
+    }
+  }
 }
 
 // --- Zero-dependency Store ZIP builder for server-side packaging ---
@@ -260,11 +274,11 @@ function buildZip(entries: Array<{ path: string; data: Uint8Array }>): Buffer {
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '128mb' }));
+  app.use(express.json({ limit: '32mb' }));
 
-  // 1. Read-only asset inventory restricted strictly to *_godot folders
+  // 1. Read-only asset inventory across the entire repo
   app.get('/api/inventory', (_req, res) => {
-    const inv = scanInventory(true);
+    const inv = scanInventory();
     res.json(inv);
   });
 
@@ -276,6 +290,89 @@ async function startServer() {
       res.status(404).json({ error: 'Original file not found' });
       return;
     }
+    res.setHeader('Cache-Control', 'no-store');
+    res.sendFile(resolved);
+  });
+
+  // 2b. Read latest Godot Pack manifest, .tres resources, README, and validation report directly from assets/godot_pack/
+  app.get('/api/godot-pack', (_req, res) => {
+    try {
+      const manifestPath = path.join(GODOT_PACK_DIR, 'manifest.json');
+      if (!fs.existsSync(manifestPath)) {
+        res.status(404).json({ error: 'assets/godot_pack/manifest.json not found' });
+        return;
+      }
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+      const readmePath = path.join(GODOT_PACK_DIR, 'README.txt');
+      const readme = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf-8') : '';
+      const reportPath = path.join(GODOT_PACK_DIR, 'validation_report.json');
+      const validationReport = fs.existsSync(reportPath)
+        ? JSON.parse(fs.readFileSync(reportPath, 'utf-8'))
+        : null;
+
+      const tresFiles: Record<string, string> = {};
+      for (const ts of manifest.tilesets ?? []) {
+        if (ts.tresPath) {
+          const p = safeResolveGodotPackFile(ts.tresPath);
+          if (p) tresFiles[ts.tresPath] = fs.readFileSync(p, 'utf-8');
+        }
+      }
+      for (const ch of manifest.characters ?? []) {
+        if (ch.tresPath) {
+          const p = safeResolveGodotPackFile(ch.tresPath);
+          if (p) tresFiles[ch.tresPath] = fs.readFileSync(p, 'utf-8');
+        }
+      }
+
+      const seamDir = path.join(GODOT_PACK_DIR, 'assets/tilesets/sword_jian/seam_tests');
+      const seamTests: Array<{ id: string; path: string }> = [];
+      if (fs.existsSync(seamDir)) {
+        for (const name of fs.readdirSync(seamDir).sort()) {
+          if (name.endsWith('_5x5.png')) {
+            seamTests.push({
+              id: name.replace(/_5x5\.png$/, ''),
+              path: `assets/tilesets/sword_jian/seam_tests/${name}`,
+            });
+          }
+        }
+      }
+
+      const diskFiles: Array<{ path: string; byteLength: number }> = [];
+      const collected: Array<{ path: string; fullPath: string }> = [];
+      walkAllFiles(path.join(GODOT_PACK_DIR, 'assets'), 'godot_pack/assets', collected);
+      for (const extra of ['manifest.json', 'README.txt', 'validation_report.json', 'validation_report.txt']) {
+        const ep = path.join(GODOT_PACK_DIR, extra);
+        if (fs.existsSync(ep)) collected.push({ path: `godot_pack/${extra}`, fullPath: ep });
+      }
+      for (const item of collected) {
+        diskFiles.push({ path: item.path, byteLength: fs.statSync(item.fullPath).size });
+      }
+
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        loadedAt: Date.now(),
+        manifest,
+        readme,
+        validationReport,
+        tresFiles,
+        seamTests,
+        diskFiles,
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to load godot_pack';
+      res.status(500).json({ error: message });
+    }
+  });
+
+  // 2c. Serve any file inside assets/godot_pack/ with no-store caching
+  app.get('/api/godot-pack/file', (req, res) => {
+    const rel = typeof req.query.path === 'string' ? req.query.path : '';
+    const resolved = safeResolveGodotPackFile(rel);
+    if (!resolved) {
+      res.status(404).json({ error: 'Godot pack file not found' });
+      return;
+    }
+    res.setHeader('Cache-Control', 'no-store');
     res.sendFile(resolved);
   });
 
@@ -333,28 +430,41 @@ async function startServer() {
     }
   });
 
-  // 4. Package complete Godot Pack ZIP (including untouched originals/ copies from disk + converted files sent from client pipeline)
+  // 4. Package complete Godot Pack ZIP (including untouched originals/ copies from disk + converted files or disk godot_pack/)
   app.post('/api/pack-zip', (req, res) => {
     try {
-      const { files, originalsScope } = req.body as {
-        files: Array<{ path: string; base64: string }>;
+      const { files, originalsScope, useDiskGodotPack } = req.body as {
+        files?: Array<{ path: string; base64: string }>;
         originalsScope?: 'all' | 'pilot';
+        useDiskGodotPack?: boolean;
       };
-      if (!Array.isArray(files)) {
-        res.status(400).json({ error: 'files array is required' });
-        return;
-      }
 
       const zipEntries: Array<{ path: string; data: Uint8Array }> = [];
 
-      // Converted Godot Pack files
-      for (const f of files) {
-        const cleanPath = path.posix.normalize(f.path).replace(/^\/+/, '');
-        if (cleanPath.includes('..')) continue;
-        zipEntries.push({
-          path: cleanPath,
-          data: Buffer.from(f.base64, 'base64'),
-        });
+      if (useDiskGodotPack && fs.existsSync(GODOT_PACK_DIR)) {
+        const diskEntries: Array<{ path: string; fullPath: string }> = [];
+        walkAllFiles(path.join(GODOT_PACK_DIR, 'assets'), 'godot_pack/assets', diskEntries);
+        for (const extra of ['manifest.json', 'README.txt', 'validation_report.json', 'validation_report.txt']) {
+          const ep = path.join(GODOT_PACK_DIR, extra);
+          if (fs.existsSync(ep)) diskEntries.push({ path: `godot_pack/${extra}`, fullPath: ep });
+        }
+        for (const entry of diskEntries) {
+          zipEntries.push({ path: entry.path, data: fs.readFileSync(entry.fullPath) });
+        }
+      } else {
+        if (!Array.isArray(files)) {
+          res.status(400).json({ error: 'files array is required' });
+          return;
+        }
+        // Converted Godot Pack files
+        for (const f of files) {
+          const cleanPath = path.posix.normalize(f.path).replace(/^\/+/, '');
+          if (cleanPath.includes('..')) continue;
+          zipEntries.push({
+            path: cleanPath,
+            data: Buffer.from(f.base64, 'base64'),
+          });
+        }
       }
 
       // Untouched originals copied directly from disk into godot_pack/originals/
@@ -362,7 +472,7 @@ async function startServer() {
       const scope = originalsScope ?? 'all';
       for (const item of inv.items) {
         if (item.sourceRoot !== 'assets') continue;
-        if (isInGodotFolder(item.path)) continue;
+        if (item.path.startsWith('assets/godot_pack/') || item.path.startsWith('assets/characters_godot/') || item.path.startsWith('assets/props_godot/') || item.path.startsWith('assets/tilesets_godot/')) continue;
         if (scope === 'pilot' && !item.inPilotScope) continue;
         const resolved = safeResolveOriginal(item.path);
         if (!resolved) continue;

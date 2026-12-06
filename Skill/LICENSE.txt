@@ -1,0 +1,20 @@
+HOANTDZ - XIANXIA & WUXIA SKILLS & STATUS EFFECTS (8,000 GAME ICONS)
+COMMERCIAL GAME ASSET LICENSE (v2.0)
+
+1. PERMITTED USES (ROYALTY-FREE):
+   - You MAY use these icons in unlimited commercial and non-commercial video games,
+     tabletop RPGs, apps, prototypes, streams, and promotional trailers/screenshots.
+   - You MAY resize, recolor, composite rarity frames, crop, and convert formats
+     for your projects.
+   - Credit is appreciated ("Icons by HOANTDZ") but not required.
+
+2. PROHIBITED USES:
+   - You MAY NOT resell, redistribute, sublicense, or share these icons as a standalone
+     asset pack, icon library, template bundle, stock collection, or open-source
+     archive where raw PNGs can be extracted (free or paid).
+   - You MAY NOT mint NFTs or redistribute/train them as a public AI dataset.
+
+3. AI DISCLOSURE:
+   - Initial 5x5 sheet artwork was assisted with generative AI under strict Xianxia
+     art direction, followed by automated gutter-snapping QA, dual-format Obsidian-Gold
+     slot framing, resolution normalization, and relational catalog indexing.

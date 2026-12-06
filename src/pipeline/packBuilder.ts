@@ -1,4 +1,3 @@
-import { CHAR_COLS, CHAR_ROWS } from './characterConverter';
 import { bytesToBase64, encodePngBytes, utf8ToBase64 } from './pixelCore';
 import { PilotBundleData, ValidationReport } from './validator';
 
@@ -9,25 +8,15 @@ export interface PackFileEntry {
   byteLength: number;
 }
 
-export function buildReadmeTxt(bundle?: PilotBundleData): string {
-  const tsSize = bundle?.tileset.tileSize ?? 32;
-  const cw = bundle?.characters[0]?.frameWidth ?? 256;
-  const ch = bundle?.characters[0]?.frameHeight ?? 256;
-  const sheetW = cw * CHAR_COLS;
-  const sheetH = ch * CHAR_ROWS;
-  const overworldScale = ch > tsSize * 2 ? Number(((tsSize * 2) / ch).toFixed(4)) : 1;
-  const rift = bundle?.props.find((p) => p.id === 'rift_gate');
-  const atlasW = bundle?.tileset.atlas.width ?? tsSize * 16;
-  const atlasH = bundle?.tileset.atlas.height ?? tsSize * 11;
-
+export function buildReadmeTxt(): string {
   return `TIANXU — GODOT 4.3+ PIXEL ART PILOT PACK
 =========================================
 
 Scope in this Pilot Pack:
-- Hero: jian_qingxuan (${sheetW}x${sheetH} SpriteFrames, ${CHAR_COLS}x${CHAR_ROWS} of ${cw}x${ch})
+- Hero: jian_qingxuan (2048x1024 SpriteFrames, 8x4 of 256x256, 8-frame human walk per direction)
 - NPCs: sword_disciple_youth, sword_disciple_young_adult, sword_disciple_middle_aged, sword_disciple_elder
-- Tileset: sword_jian_atlas.png (${atlasW}x${atlasH}, ${tsSize}x${tsSize} tiles, 3x47 blob autotiles, 4-frame animated water)
-- Props: sect_and_shrine (${bundle?.props.length ?? 12} props in 16px multiples, including ${rift?.frameWidth ?? 160}x${rift?.frameHeight ?? 160} x 6-frame rift_gate)
+- Tileset: sword_jian_atlas.png (256x176, 16x16 tiles, 3x47 blob autotiles, 4-frame animated water)
+- Props: sect_and_shrine (12 props in 16px multiples, including 80x80 x 6-frame rift_gate)
 - Originals: Untouched source artwork preserved under godot_pack/originals/
 
 1. GODOT 4.3+ PROJECT SETTINGS
@@ -58,10 +47,10 @@ Click "Set as Default for 'Texture2D'" then Reimport.
 -----------------------------------------
 - Characters: Add an AnimatedSprite2D node and assign
   res://assets/characters/<name>/<name>.tres to Sprite Frames.
-  Animations included: idle_down/left/right/up, walk_down/left/right/up (8 fps, looping),
-  ready_down/left/right/up (col 4), and action (row 4, frames 0..4, 8 fps).
-  Set Offset -> Centered: ON, Offset: Vector2(0, -${Math.floor(ch / 2)})${overworldScale !== 1 ? `, Scale: Vector2(${overworldScale}, ${overworldScale})` : ''} so the y=${ch - 1} foot row
-  aligns directly onto your ${tsSize}x${tsSize} tile center!
+  Animations included: idle_down, idle_left, idle_right, idle_up,
+  walk_down, walk_left, walk_right, walk_up (8 frames @ 10 fps, looping).
+  Set Offset -> Centered: ON so the bottom-center foot baseline
+  aligns directly onto your tile center!
 
 - Tileset: Add a TileMapLayer node and assign
   res://assets/tilesets/sword_jian/sword_jian.tres to Tile Set.
@@ -170,7 +159,7 @@ export function buildGodotPackFiles(
     viewport: {
       width: 480,
       height: 270,
-      tileSize: bundle.tileset.tileSize,
+      tileSize: 16,
       movement: '4-direction grid (no diagonals)',
       stretchMode: 'viewport',
       stretchScale: 'integer',
@@ -190,7 +179,7 @@ export function buildGodotPackFiles(
           width: bundle.tileset.atlas.width,
           height: bundle.tileset.atlas.height,
         },
-        tileSize: bundle.tileset.tileSize,
+        tileSize: 16,
         margins: 0,
         spacing: 0,
         paletteCount: bundle.tileset.paletteHex.length,
@@ -222,20 +211,22 @@ export function buildGodotPackFiles(
       tresPath: `assets/characters/${c.id}/${c.id}.tres`,
       sourceOriginal: c.sourcePath,
       detailMode: c.detailMode,
-      grid: { cols: c.cols, rows: c.rows },
       sheetDimensions: { width: c.sheet.width, height: c.sheet.height },
       frameDimensions: { width: c.frameWidth, height: c.frameHeight },
-      recommendedOverworldScale:
-        c.frameHeight > bundle.tileset.tileSize * 2
-          ? Number(((bundle.tileset.tileSize * 2) / c.frameHeight).toFixed(4))
-          : 1,
-      rows: ['down', 'left', 'right', 'up', 'action'],
-      columns: ['stand', 'left_foot_forward', 'stand', 'right_foot_forward', 'ready'],
+      rows: ['down', 'left', 'right', 'up'],
+      columns: [
+        'idle_stand',
+        'walk_1_lift_near',
+        'walk_2_contact',
+        'walk_3_lift_far',
+        'walk_4_pass',
+        'walk_5_lift_far2',
+        'walk_6_contact2',
+        'walk_7_pass2',
+      ],
       animations: {
         idle: { fps: 5, frames: [0] },
-        walk: { fps: 8, frames: [0, 1, 2, 3], loop: true },
-        ready: { fps: 6, frames: [4], loop: false },
-        action: { row: 4, fps: 8, frames: [0, 1, 2, 3, 4], loop: false },
+        walk: { fps: 10, frames: [0, 1, 2, 3, 4, 5, 6, 7], loop: true },
       },
       anchorBottomCenter: { x: Math.floor(c.frameWidth / 2), y: c.frameHeight },
       paletteCount: c.paletteHex.length,
@@ -260,7 +251,7 @@ export function buildGodotPackFiles(
   };
 
   addText('godot_pack/manifest.json', JSON.stringify(manifest, null, 2), 'json');
-  addText('godot_pack/README.txt', buildReadmeTxt(bundle), 'txt');
+  addText('godot_pack/README.txt', buildReadmeTxt(), 'txt');
   addText('godot_pack/validation_report.json', JSON.stringify(report, null, 2), 'json');
   addText('godot_pack/validation_report.txt', buildValidationReportTxt(report), 'txt');
 
@@ -269,14 +260,18 @@ export function buildGodotPackFiles(
 
 export async function downloadGodotPackZip(
   files: PackFileEntry[],
-  originalsScope: 'all' | 'pilot' = 'all'
+  originalsScope: 'all' | 'pilot' = 'all',
+  useDiskGodotPack = false
 ): Promise<void> {
   const res = await fetch('/api/pack-zip', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       originalsScope,
-      files: files.map((f) => ({ path: f.path, base64: f.base64 })),
+      useDiskGodotPack,
+      files: useDiskGodotPack
+        ? []
+        : files.map((f) => ({ path: f.path, base64: f.base64 })),
     }),
   });
 

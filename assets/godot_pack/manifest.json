@@ -176,13 +176,13 @@
       "sheetPath": "assets/characters/jian_qingxuan/jian_qingxuan.png",
       "tresPath": "assets/characters/jian_qingxuan/jian_qingxuan.tres",
       "sourceOriginal": "assets/02_protagonists/male_lin_qingxuan/portrait.jpg",
-      "detailMode": "16x32",
+      "detailMode": "32x32",
       "sheetDimensions": {
-        "width": 64,
+        "width": 128,
         "height": 128
       },
       "frameDimensions": {
-        "width": 16,
+        "width": 32,
         "height": 32
       },
       "rows": [
@@ -216,27 +216,27 @@
         }
       },
       "anchorBottomCenter": {
-        "x": 8,
+        "x": 16,
         "y": 32
       },
       "paletteCount": 16,
       "palette": [
-        "#121418",
-        "#171E2E",
-        "#1F4754",
-        "#2C2B30",
-        "#323F58",
-        "#414553",
-        "#45577A",
-        "#52494A",
-        "#5CD0DC",
-        "#604638",
-        "#827D7D",
-        "#858794",
-        "#B2EAF2",
-        "#B6C5CA",
-        "#CEAC94",
-        "#F2D8C4"
+        "#1D1E21",
+        "#37393A",
+        "#3E4247",
+        "#4C5258",
+        "#59626C",
+        "#686F76",
+        "#6E7882",
+        "#7C868D",
+        "#89959F",
+        "#9AA4A8",
+        "#9EACB2",
+        "#A8B3B7",
+        "#B3C0C3",
+        "#C2CDCD",
+        "#CDDADA",
+        "#E0E9E8"
       ]
     },
     {
@@ -246,13 +246,13 @@
       "sheetPath": "assets/characters/sword_disciple_youth/sword_disciple_youth.png",
       "tresPath": "assets/characters/sword_disciple_youth/sword_disciple_youth.tres",
       "sourceOriginal": "assets/06_characters/01_human_cultivators/sword_disciple/C001_male_youth.png",
-      "detailMode": "16x32",
+      "detailMode": "32x32",
       "sheetDimensions": {
-        "width": 64,
+        "width": 128,
         "height": 128
       },
       "frameDimensions": {
-        "width": 16,
+        "width": 32,
         "height": 32
       },
       "rows": [
@@ -286,27 +286,27 @@
         }
       },
       "anchorBottomCenter": {
-        "x": 8,
+        "x": 16,
         "y": 32
       },
       "paletteCount": 16,
       "palette": [
-        "#161418",
-        "#21272E",
-        "#2B2729",
-        "#312F30",
-        "#403C38",
-        "#524949",
-        "#62727A",
-        "#7A7D6C",
-        "#7E6044",
-        "#7F746C",
-        "#8F8A7F",
-        "#B0B4B8",
-        "#C7C0B0",
-        "#CCAA92",
-        "#E4E0D6",
-        "#F1D6C0"
+        "#191918",
+        "#282723",
+        "#41403B",
+        "#4E4C45",
+        "#5D5B54",
+        "#656863",
+        "#75746D",
+        "#898377",
+        "#8A8B85",
+        "#9D9688",
+        "#A8A092",
+        "#B9AF9F",
+        "#C9C0AE",
+        "#D3CBB9",
+        "#DDCAB9",
+        "#E7D3C4"
       ]
     },
     {
@@ -316,13 +316,13 @@
       "sheetPath": "assets/characters/sword_disciple_young_adult/sword_disciple_young_adult.png",
       "tresPath": "assets/characters/sword_disciple_young_adult/sword_disciple_young_adult.tres",
       "sourceOriginal": "assets/06_characters/01_human_cultivators/sword_disciple/C002_male_young_adult.png",
-      "detailMode": "16x32",
+      "detailMode": "32x32",
       "sheetDimensions": {
-        "width": 64,
+        "width": 128,
         "height": 128
       },
       "frameDimensions": {
-        "width": 16,
+        "width": 32,
         "height": 32
       },
       "rows": [
@@ -356,27 +356,27 @@
         }
       },
       "anchorBottomCenter": {
-        "x": 8,
+        "x": 16,
         "y": 32
       },
       "paletteCount": 16,
       "palette": [
-        "#121418",
-        "#20242C",
-        "#2C2D2F",
-        "#354142",
-        "#40434A",
-        "#463A25",
-        "#484D52",
-        "#4A6E60",
-        "#524A4B",
-        "#70897D",
-        "#80A69E",
-        "#9CBEAE",
-        "#CEAC62",
-        "#CEAE98",
-        "#D5E1D9",
-        "#F2D9C6"
+        "#161D18",
+        "#333C36",
+        "#3B4B43",
+        "#475950",
+        "#52635A",
+        "#5F756A",
+        "#6D877B",
+        "#7B9185",
+        "#87A395",
+        "#96AD9F",
+        "#9EBAAA",
+        "#AABEB0",
+        "#AFC9B8",
+        "#BACFBF",
+        "#C7D6C7",
+        "#D7DDD0"
       ]
     },
     {
@@ -386,13 +386,13 @@
       "sheetPath": "assets/characters/sword_disciple_middle_aged/sword_disciple_middle_aged.png",
       "tresPath": "assets/characters/sword_disciple_middle_aged/sword_disciple_middle_aged.tres",
       "sourceOriginal": "assets/06_characters/01_human_cultivators/sword_disciple/C003_male_middle_aged.png",
-      "detailMode": "16x32",
+      "detailMode": "32x32",
       "sheetDimensions": {
-        "width": 64,
+        "width": 128,
         "height": 128
       },
       "frameDimensions": {
-        "width": 16,
+        "width": 32,
         "height": 32
       },
       "rows": [
@@ -426,27 +426,27 @@
         }
       },
       "anchorBottomCenter": {
-        "x": 8,
+        "x": 16,
         "y": 32
       },
       "paletteCount": 16,
       "palette": [
-        "#121418",
-        "#212023",
-        "#212530",
-        "#322E2B",
-        "#363841",
-        "#391918",
-        "#3A332E",
-        "#474442",
-        "#625F5C",
-        "#626E7E",
-        "#86664A",
-        "#9EA4AA",
-        "#A84A3C",
-        "#AA9678",
-        "#BC9478",
-        "#E4C0A4"
+        "#1C1B19",
+        "#2A2824",
+        "#3F3B36",
+        "#4C463F",
+        "#544F48",
+        "#5F574E",
+        "#66615C",
+        "#6D6358",
+        "#71675C",
+        "#796F63",
+        "#7B766F",
+        "#8D7F71",
+        "#998776",
+        "#9F9387",
+        "#AC9787",
+        "#BFA691"
       ]
     },
     {
@@ -456,13 +456,13 @@
       "sheetPath": "assets/characters/sword_disciple_elder/sword_disciple_elder.png",
       "tresPath": "assets/characters/sword_disciple_elder/sword_disciple_elder.tres",
       "sourceOriginal": "assets/06_characters/01_human_cultivators/sword_disciple/C004_male_elder.png",
-      "detailMode": "16x32",
+      "detailMode": "32x32",
       "sheetDimensions": {
-        "width": 64,
+        "width": 128,
         "height": 128
       },
       "frameDimensions": {
-        "width": 16,
+        "width": 32,
         "height": 32
       },
       "rows": [
@@ -496,27 +496,27 @@
         }
       },
       "anchorBottomCenter": {
-        "x": 8,
+        "x": 16,
         "y": 32
       },
       "paletteCount": 16,
       "palette": [
-        "#121419",
-        "#191F2B",
-        "#271D18",
-        "#292E3C",
-        "#343842",
-        "#474852",
-        "#50515C",
-        "#526076",
-        "#74543A",
-        "#7A889E",
-        "#97989C",
-        "#B6BECA",
-        "#C4CEDA",
-        "#D2D3D8",
-        "#EAEEF2",
-        "#ECCEB8"
+        "#181A20",
+        "#1C1E24",
+        "#26272E",
+        "#3B3E4A",
+        "#474952",
+        "#4A4F60",
+        "#555863",
+        "#5B6071",
+        "#6A6E7D",
+        "#7C7F8A",
+        "#90939C",
+        "#9FA2AA",
+        "#B0B1B8",
+        "#BEC0C5",
+        "#D0D1D5",
+        "#E6E7E7"
       ]
     }
   ],

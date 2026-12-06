@@ -15,6 +15,7 @@ import {
   clampNonBlack,
 } from './pixelCore';
 
+export const TILE_SIZE = 16;
 export const ATLAS_COLS = 16;
 export const ATLAS_ROWS = 11; // 16x11 grid, exact multiple of tileSize, 0px margin/spacing
 
