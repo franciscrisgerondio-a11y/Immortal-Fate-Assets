@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wuxia &amp; Xianxia Pixel Battlebacks (100 Arenas)</title>
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #0f1624;
+    --card: #141d2e;
+    --card-hover: #1b273d;
+    --line: #26344e;
+    --gold: #e5b858;
+    --gold-dim: #967638;
+    --cyan: #6cc4ff;
+    --jade: #9fd3c7;
+    --ink: #f2f5fb;
+    --muted: #98a7c0;
+    --boss: #e06c75;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(10, 15, 26, 0.96);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 22px;
+    backdrop-filter: blur(8px);
+  }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    color: var(--gold);
+    letter-spacing: 0.4px;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  input[type="search"], select, button {
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 11px;
+    font-size: 13px;
+    outline: none;
+  }
+  input[type="search"] { width: 220px; }
+  input[type="search"]:focus, select:focus { border-color: var(--gold); }
+  button { cursor: pointer; transition: 0.14s border-color, 0.14s background; }
+  button:hover { border-color: var(--gold); background: var(--card-hover); }
+  button.active {
+    background: rgba(229, 184, 88, 0.16);
+    border-color: var(--gold);
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tab {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .count-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--cyan);
+    padding: 5px 10px;
+    border: 1px solid rgba(108, 196, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(108, 196, 255, 0.08);
+  }
+  main { padding: 18px 22px 44px; max-width: 1680px; margin: 0 auto; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.14s, border-color 0.14s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .thumb-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #070b14;
+    overflow: hidden;
+  }
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .badge-id {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(10, 15, 26, 0.85);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .badge-boss {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(110, 22, 32, 0.9);
+    border: 1px solid var(--boss);
+    color: #ffd7dc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 10px 12px; }
+  .card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 0 3px; }
+  .card-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(6, 9, 16, 0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--panel);
+    border: 1px solid var(--gold-dim);
+    border-radius: 10px;
+    width: min(1400px, 98vw);
+    max-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .modal-head h2 { margin: 0; font-size: 16px; color: var(--gold); }
+  .modal-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #0c1220;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .stage-scroll {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: #060911;
+  }
+  .stage-box {
+    position: relative;
+    background: #000;
+    border: 1px solid var(--line);
+    user-select: none;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .stage-box.fit { width: min(100%, 1066px); aspect-ratio: 16 / 9; }
+  .stage-box.z1 { width: 640px; height: 360px; }
+  .stage-box.z2 { width: 1280px; height: 720px; }
+  .stage-bg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    pointer-events: none;
+  }
+  .guides {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: none;
+  }
+  .guides.on { display: block; }
+  .guide-hud {
+    position: absolute;
+    left: 0; right: 0; top: 0; height: 28%;
+    border-bottom: 1px dashed rgba(108, 196, 255, 0.75);
+    background: rgba(108, 196, 255, 0.06);
+  }
+  .guide-floor {
+    position: absolute;
+    left: 0; right: 0; bottom: 0; height: 35%;
+    border-top: 1px dashed rgba(229, 184, 88, 0.85);
+    background: rgba(229, 184, 88, 0.06);
+  }
+  .guide-rm {
+    position: absolute;
+    left: 18.125%; width: 63.75%; top: 6.667%; height: 86.667%;
+    border: 1px dashed rgba(159, 211, 199, 0.85);
+  }
+  .guide-label {
+    position: absolute;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    background: rgba(10, 15, 26, 0.85);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .sprite-item {
+    position: absolute;
+    cursor: grab;
+    transform-origin: bottom center;
+  }
+  .sprite-item.selected { outline: 1px dashed var(--cyan); outline-offset: 2px; }
+  .sprite-item img {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    pointer-events: none;
+  }
+  .sprite-shadow {
+    position: absolute;
+    left: 16%; right: 16%; bottom: -4px; height: 12px;
+    border-radius: 50%;
+    background: rgba(5, 8, 16, 0.55);
+    pointer-events: none;
+  }
+  .modal-foot {
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+    background: #0c1220;
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .paths-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--jade);
+  }
+  .path-chip {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 3px 7px;
+  }
+  label.file-btn {
+    display: inline-block;
+    background: rgba(108, 196, 255, 0.14);
+    border: 1px solid rgba(108, 196, 255, 0.65);
+    color: var(--cyan);
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  label.file-btn:hover { background: rgba(108, 196, 255, 0.24); }
+  .sep { width: 1px; height: 22px; background: var(--line); margin: 0 2px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-row">
+    <div class="brand">
+      <h1>HOANTDZ · Wuxia &amp; Xianxia Pixel Battlebacks (100 Arenas)</h1>
+      <p>Click any arena to inspect native pixels and drop PNG character sprites onto the combat floor</p>
+    </div>
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="Search ID, name, tags...">
+      <select id="timeSelect"><option value="all">All Times / Moods</option></select>
+      <button id="bossToggle" type="button">Boss Arenas Only</button>
+      <span id="countPill" class="count-pill">0 / 0</span>
+    </div>
+  </div>
+  <div id="biomeTabs" class="tabs"></div>
+</header>
+
+<main>
+  <div id="grid" class="grid"></div>
+  <div id="emptyMsg" class="empty" style="display:none;">No battlebacks match your filter.</div>
+</main>
+
+<div id="modalBackdrop" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2 id="modalTitle">BB01-01</h2>
+      <div class="controls">
+        <button id="prevBtn" type="button">&larr; Prev</button>
+        <button id="nextBtn" type="button">Next &rarr;</button>
+        <button id="closeBtn" type="button">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="modal-toolbar">
+      <span>Zoom:</span>
+      <button class="zoom-btn active" data-zoom="fit" type="button">Fit</button>
+      <button class="zoom-btn" data-zoom="z1" type="button">1x (640&times;360)</button>
+      <button class="zoom-btn" data-zoom="z2" type="button">2x (1280&times;720)</button>
+      <span class="sep"></span>
+      <label class="file-btn">+ Upload PNG Sprite(s)<input id="spriteUpload" type="file" accept="image/png,image/*" multiple hidden></label>
+      <button id="dummyBtn" type="button">Dummy Party Markers</button>
+      <button id="guidesBtn" type="button">Stage Guides</button>
+      <span class="sep"></span>
+      <span id="selControls" style="display:none; align-items:center; gap:6px;">
+        <span>Sprite Scale: <strong id="scaleReadout">1.0x</strong></span>
+        <input id="scaleSlider" type="range" min="0.25" max="3" step="0.05" value="1">
+        <button id="flipBtn" type="button">Flip H</button>
+        <button id="shadowBtn" type="button">Shadow</button>
+        <button id="removeSelBtn" type="button">Remove</button>
+      </span>
+      <button id="clearSpritesBtn" type="button" style="display:none;">Clear All Sprites</button>
+    </div>
+    <div class="stage-scroll">
+      <div id="stageBox" class="stage-box fit">
+        <img id="stageBg" class="stage-bg" alt="">
+        <div id="guidesOverlay" class="guides">
+          <div class="guide-hud"><span class="guide-label" style="bottom:4px; left:8px; color:#6cc4ff;">Top 28% HUD Breathing Room</span></div>
+          <div class="guide-floor"><span class="guide-label" style="top:4px; left:8px; color:#e5b858;">Lower 35% Combat Floor</span></div>
+          <div class="guide-rm"><span class="guide-label" style="top:4px; right:8px; color:#9fd3c7;">RPG Maker 816&times;624 Safe Frame</span></div>
+        </div>
+        <div id="spriteLayer" style="position:absolute; inset:0;"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div id="modalMeta" style="color:var(--muted);"></div>
+      <div id="modalPaths" class="paths-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SCENES = [{"id": "BB01-01", "biome_index": 1, "biome_dir": "01_Jianghu_Towns_Inns", "name_en": "Lantern-Lit Jianghu Street", "lighting_mood": "warm-night", "time_of_day": "night", "palette_family": "indigo-amber-vermilion", "is_boss_arena": false, "tags": "wuxia,town,lantern,night,inn,street,pilot", "filename": "BB01-01_Lantern_Lit_Jianghu_Street.png", "rel_native": "../01_Native_640x360/01_Jianghu_Towns_Inns/BB01-01_Lantern_Lit_Jianghu_Street.png", "rel_2x": "02_HD_1280x720/01_Jianghu_Towns_Inns/BB01-01_Lantern_Lit_Jianghu_Street.png", "rel_3x": "03_FullHD_1920x1080/01_Jianghu_Towns_Inns/BB01-01_Lantern_Lit_Jianghu_Street.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB01-01_Lantern_Lit_Jianghu_Street.png"}, {"id": "BB01-02", "biome_index": 1, "biome_dir": "01_Jianghu_Towns_Inns", "name_en": "Timber Dragon-Gate Inn Courtyard", "lighting_mood": "warm-amber", "time_of_day": "evening", "palette_family": "mahogany-amber-gold", "is_boss_arena": false, "tags": "wuxia,inn,interior,courtyard,wooden", "filename": "BB01-02_Timber_Dragon_Gate_Inn_Courtyard.png", "rel_native": "../01_Native_640x360/01_Jianghu_Towns_Inns/BB01-02_Timber_Dragon_Gate_Inn_Courtyard.png", "rel_2x": "02_HD_1280x720/01_Jianghu_Towns_Inns/BB01-02_Timber_Dragon_Gate_Inn_Courtyard.png", "rel_3x": "03_FullHD_1920x1080/01_Jianghu_Towns_Inns/BB01-02_Timber_Dragon_Gate_Inn_Courtyard.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB01-02_Timber_Dragon_Gate_Inn_Courtyard.png"}, {"id": "BB01-03", "biome_index": 1, "biome_dir": "01_Jianghu_Towns_Inns", "name_en": "Arch Stone Canal Bridge at Dusk", "lighting_mood": "golden-dusk", "time_of_day": "sunset", "palette_family": "peach-slate-teal", "is_boss_arena": false, "tags": "wuxia,canal,bridge,jiangnan,dusk", "filename": "BB01-03_Arch_Stone_Canal_Bridge_at_Dusk.png", "rel_native": "../01_Native_640x360/01_Jianghu_Towns_Inns/BB01-03_Arch_Stone_Canal_Bridge_at_Dusk.png", "rel_2x": "02_HD_1280x720/01_Jianghu_Towns_Inns/BB01-03_Arch_Stone_Canal_Bridge_at_Dusk.png", "rel_3x": "03_FullHD_1920x1080/01_Jianghu_Towns_Inns/BB01-03_Arch_Stone_Canal_Bridge_at_Dusk.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB01-03_Arch_Stone_Canal_Bridge_at_Dusk.png"}, {"id": "BB01-04", "biome_index": 1, "biome_dir": "01_Jianghu_Towns_Inns", "name_en": "Red-Banner Martial Dojo Lei Tai", "lighting_mood": "bright-day", "time_of_day": "day", "palette_family": "ochre-crimson-sky", "is_boss_arena": true, "tags": "wuxia,dojo,arena,leitai,tournament", "filename": "BB01-04_Red_Banner_Martial_Dojo_Lei_Tai.png", "rel_native": "../01_Native_640x360/01_Jianghu_Towns_Inns/BB01-04_Red_Banner_Martial_Dojo_Lei_Tai.png", "rel_2x": "02_HD_1280x720/01_Jianghu_Towns_Inns/BB01-04_Red_Banner_Martial_Dojo_Lei_Tai.png", "rel_3x": "03_FullHD_1920x1080/01_Jianghu_Towns_Inns/BB01-04_Red_Banner_Martial_Dojo_Lei_Tai.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB01-04_Red_Banner_Martial_Dojo_Lei_Tai.png"}, {"id": "BB01-05", "biome_index": 1, "biome_dir": "01_Jianghu_Towns_Inns", "name_en": "Rain-Slicked Bamboo Alleyway", "lighting_mood": "cool-rainy", "time_of_day": "night", "palette_family": "slate-blue-ochre", "is_boss_arena": false, "tags": "wuxia,alley,rain,ambush,night", "filename": "BB01-05_Rain_Slicked_Bamboo_Alleyway.png", "rel_native": "../01_Native_640x360/01_Jianghu_Towns_Inns/BB01-05_Rain_Slicked_Bamboo_Alleyway.png", "rel_2x": "02_HD_1280x720/01_Jianghu_Towns_Inns/BB01-05_Rain_Slicked_Bamboo_Alleyway.png", "rel_3x": "03_FullHD_1920x1080/01_Jianghu_Towns_Inns/BB01-05_Rain_Slicked_Bamboo_Alleyway.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB01-05_Rain_Slicked_Bamboo_Alleyway.png"}, {"id": "BB01-06", "biome_index": 1, "biome_dir": "01_Jianghu_Towns_Inns", "name_en": "Roadside Riverside Tea Pavilion", "lighting_mood": "calm-morning", "time_of_day": "morning", "palette_family": "sage-wood-sky", "is_boss_arena": false, "tags": "wuxia,teahouse,river,morning", "filename": "BB01-06_Roadside_Riverside_Tea_Pavilion.png", "rel_native": "../01_Native_640x360/01_Jianghu_Towns_Inns/BB01-06_Roadside_Riverside_Tea_Pavilion.png", "rel_2x": "02_HD_1280x720/01_Jianghu_Towns_Inns/BB01-06_Roadside_Riverside_Tea_Pavilion.png", "rel_3x": "03_FullHD_1920x1080/01_Jianghu_Towns_Inns/BB01-06_Roadside_Riverside_Tea_Pavilion.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB01-06_Roadside_Riverside_Tea_Pavilion.png"}, {"id": "BB01-07", "biome_index": 1, "biome_dir": "01_Jianghu_Towns_Inns", "name_en": "Bustling Festival Market Square", "lighting_mood": "festive-twilight", "time_of_day": "evening", "palette_family": "violet-gold-vermilion", "is_boss_arena": false, "tags": "wuxia,market,festival,lanterns", "filename": "BB01-07_Bustling_Festival_Market_Square.png", "rel_native": "../01_Native_640x360/01_Jianghu_Towns_Inns/BB01-07_Bustling_Festival_Market_Square.png", "rel_2x": "02_HD_1280x720/01_Jianghu_Towns_Inns/BB01-07_Bustling_Festival_Market_Square.png", "rel_3x": "03_FullHD_1920x1080/01_Jianghu_Towns_Inns/BB01-07_Bustling_Festival_Market_Square.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB01-07_Bustling_Festival_Market_Square.png"}, {"id": "BB01-08", "biome_index": 1, "biome_dir": "01_Jianghu_Towns_Inns", "name_en": "Morning Mist Ferry Dock", "lighting_mood": "misty-dawn", "time_of_day": "dawn", "palette_family": "pearl-teal-cedar", "is_boss_arena": false, "tags": "wuxia,dock,river,mist,dawn", "filename": "BB01-08_Morning_Mist_Ferry_Dock.png", "rel_native": "../01_Native_640x360/01_Jianghu_Towns_Inns/BB01-08_Morning_Mist_Ferry_Dock.png", "rel_2x": "02_HD_1280x720/01_Jianghu_Towns_Inns/BB01-08_Morning_Mist_Ferry_Dock.png", "rel_3x": "03_FullHD_1920x1080/01_Jianghu_Towns_Inns/BB01-08_Morning_Mist_Ferry_Dock.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB01-08_Morning_Mist_Ferry_Dock.png"}, {"id": "BB01-09", "biome_index": 1, "biome_dir": "01_Jianghu_Towns_Inns", "name_en": "County Yamen Magistrate Courtyard", "lighting_mood": "solemn-overcast", "time_of_day": "day", "palette_family": "granite-crimson-silver", "is_boss_arena": false, "tags": "wuxia,yamen,courtyard,government", "filename": "BB01-09_County_Yamen_Magistrate_Courtyard.png", "rel_native": "../01_Native_640x360/01_Jianghu_Towns_Inns/BB01-09_County_Yamen_Magistrate_Courtyard.png", "rel_2x": "02_HD_1280x720/01_Jianghu_Towns_Inns/BB01-09_County_Yamen_Magistrate_Courtyard.png", "rel_3x": "03_FullHD_1920x1080/01_Jianghu_Towns_Inns/BB01-09_County_Yamen_Magistrate_Courtyard.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB01-09_County_Yamen_Magistrate_Courtyard.png"}, {"id": "BB01-10", "biome_index": 1, "biome_dir": "01_Jianghu_Towns_Inns", "name_en": "Hanging Flower-Lantern Brocade Lane", "lighting_mood": "romantic-night", "time_of_day": "night", "palette_family": "midnight-magenta-amber", "is_boss_arena": false, "tags": "wuxia,lane,lantern,blossom,night", "filename": "BB01-10_Hanging_Flower_Lantern_Brocade_Lane.png", "rel_native": "../01_Native_640x360/01_Jianghu_Towns_Inns/BB01-10_Hanging_Flower_Lantern_Brocade_Lane.png", "rel_2x": "02_HD_1280x720/01_Jianghu_Towns_Inns/BB01-10_Hanging_Flower_Lantern_Brocade_Lane.png", "rel_3x": "03_FullHD_1920x1080/01_Jianghu_Towns_Inns/BB01-10_Hanging_Flower_Lantern_Brocade_Lane.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB01-10_Hanging_Flower_Lantern_Brocade_Lane.png"}, {"id": "BB02-01", "biome_index": 2, "biome_dir": "02_Bamboo_Forests_Wilds", "name_en": "Mist-Shrouded Bamboo Grove", "lighting_mood": "misty-dawn", "time_of_day": "dawn", "palette_family": "emerald-jade-mist", "is_boss_arena": false, "tags": "wuxia,bamboo,forest,mist,dawn,pilot", "filename": "BB02-01_Mist_Shrouded_Bamboo_Grove.png", "rel_native": "../01_Native_640x360/02_Bamboo_Forests_Wilds/BB02-01_Mist_Shrouded_Bamboo_Grove.png", "rel_2x": "02_HD_1280x720/02_Bamboo_Forests_Wilds/BB02-01_Mist_Shrouded_Bamboo_Grove.png", "rel_3x": "03_FullHD_1920x1080/02_Bamboo_Forests_Wilds/BB02-01_Mist_Shrouded_Bamboo_Grove.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB02-01_Mist_Shrouded_Bamboo_Grove.png"}, {"id": "BB02-02", "biome_index": 2, "biome_dir": "02_Bamboo_Forests_Wilds", "name_en": "Night Rain Bamboo Ambush Trail", "lighting_mood": "dark-stormy", "time_of_day": "night", "palette_family": "deep-teal-silver-black", "is_boss_arena": false, "tags": "wuxia,bamboo,night,rain,ambush", "filename": "BB02-02_Night_Rain_Bamboo_Ambush_Trail.png", "rel_native": "../01_Native_640x360/02_Bamboo_Forests_Wilds/BB02-02_Night_Rain_Bamboo_Ambush_Trail.png", "rel_2x": "02_HD_1280x720/02_Bamboo_Forests_Wilds/BB02-02_Night_Rain_Bamboo_Ambush_Trail.png", "rel_3x": "03_FullHD_1920x1080/02_Bamboo_Forests_Wilds/BB02-02_Night_Rain_Bamboo_Ambush_Trail.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB02-02_Night_Rain_Bamboo_Ambush_Trail.png"}, {"id": "BB02-03", "biome_index": 2, "biome_dir": "02_Bamboo_Forests_Wilds", "name_en": "Crimson Autumn Maple Valley", "lighting_mood": "warm-autumn", "time_of_day": "afternoon", "palette_family": "crimson-amber-slate", "is_boss_arena": false, "tags": "wuxia,autumn,maple,valley,leaves", "filename": "BB02-03_Crimson_Autumn_Maple_Valley.png", "rel_native": "../01_Native_640x360/02_Bamboo_Forests_Wilds/BB02-03_Crimson_Autumn_Maple_Valley.png", "rel_2x": "02_HD_1280x720/02_Bamboo_Forests_Wilds/BB02-03_Crimson_Autumn_Maple_Valley.png", "rel_3x": "03_FullHD_1920x1080/02_Bamboo_Forests_Wilds/BB02-03_Crimson_Autumn_Maple_Valley.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB02-03_Crimson_Autumn_Maple_Valley.png"}, {"id": "BB02-04", "biome_index": 2, "biome_dir": "02_Bamboo_Forests_Wilds", "name_en": "Emerald Gorge Twin Waterfalls", "lighting_mood": "fresh-daylight", "time_of_day": "day", "palette_family": "turquoise-moss-slate", "is_boss_arena": false, "tags": "wuxia,waterfall,gorge,river,mountain", "filename": "BB02-04_Emerald_Gorge_Twin_Waterfalls.png", "rel_native": "../01_Native_640x360/02_Bamboo_Forests_Wilds/BB02-04_Emerald_Gorge_Twin_Waterfalls.png", "rel_2x": "02_HD_1280x720/02_Bamboo_Forests_Wilds/BB02-04_Emerald_Gorge_Twin_Waterfalls.png", "rel_3x": "03_FullHD_1920x1080/02_Bamboo_Forests_Wilds/BB02-04_Emerald_Gorge_Twin_Waterfalls.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB02-04_Emerald_Gorge_Twin_Waterfalls.png"}, {"id": "BB02-05", "biome_index": 2, "biome_dir": "02_Bamboo_Forests_Wilds", "name_en": "Pink Peach-Blossom Mountain Grove", "lighting_mood": "soft-spring", "time_of_day": "morning", "palette_family": "blush-sage-cream", "is_boss_arena": false, "tags": "xianxia,peach,blossom,spring,grove", "filename": "BB02-05_Pink_Peach_Blossom_Mountain_Grove.png", "rel_native": "../01_Native_640x360/02_Bamboo_Forests_Wilds/BB02-05_Pink_Peach_Blossom_Mountain_Grove.png", "rel_2x": "02_HD_1280x720/02_Bamboo_Forests_Wilds/BB02-05_Pink_Peach_Blossom_Mountain_Grove.png", "rel_3x": "03_FullHD_1920x1080/02_Bamboo_Forests_Wilds/BB02-05_Pink_Peach_Blossom_Mountain_Grove.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB02-05_Pink_Peach_Blossom_Mountain_Grove.png"}, {"id": "BB02-06", "biome_index": 2, "biome_dir": "02_Bamboo_Forests_Wilds", "name_en": "Swaying Rope Bridge Over Chasm", "lighting_mood": "dramatic-highland", "time_of_day": "afternoon", "palette_family": "stone-umber-azure", "is_boss_arena": false, "tags": "wuxia,bridge,cliff,chasm,mountain", "filename": "BB02-06_Swaying_Rope_Bridge_Over_Chasm.png", "rel_native": "../01_Native_640x360/02_Bamboo_Forests_Wilds/BB02-06_Swaying_Rope_Bridge_Over_Chasm.png", "rel_2x": "02_HD_1280x720/02_Bamboo_Forests_Wilds/BB02-06_Swaying_Rope_Bridge_Over_Chasm.png", "rel_3x": "03_FullHD_1920x1080/02_Bamboo_Forests_Wilds/BB02-06_Swaying_Rope_Bridge_Over_Chasm.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB02-06_Swaying_Rope_Bridge_Over_Chasm.png"}, {"id": "BB02-07", "biome_index": 2, "biome_dir": "02_Bamboo_Forests_Wilds", "name_en": "Golden Sunset Reed Marsh", "lighting_mood": "amber-sunset", "time_of_day": "sunset", "palette_family": "amber-rust-violet", "is_boss_arena": false, "tags": "wuxia,marsh,reeds,sunset,duel", "filename": "BB02-07_Golden_Sunset_Reed_Marsh.png", "rel_native": "../01_Native_640x360/02_Bamboo_Forests_Wilds/BB02-07_Golden_Sunset_Reed_Marsh.png", "rel_2x": "02_HD_1280x720/02_Bamboo_Forests_Wilds/BB02-07_Golden_Sunset_Reed_Marsh.png", "rel_3x": "03_FullHD_1920x1080/02_Bamboo_Forests_Wilds/BB02-07_Golden_Sunset_Reed_Marsh.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB02-07_Golden_Sunset_Reed_Marsh.png"}, {"id": "BB02-08", "biome_index": 2, "biome_dir": "02_Bamboo_Forests_Wilds", "name_en": "Wooden Palisade Bandit Stronghold", "lighting_mood": "gritty-dusk", "time_of_day": "dusk", "palette_family": "ochre-charcoal-ember", "is_boss_arena": false, "tags": "wuxia,bandit,fortress,stronghold,mountain", "filename": "BB02-08_Wooden_Palisade_Bandit_Stronghold.png", "rel_native": "../01_Native_640x360/02_Bamboo_Forests_Wilds/BB02-08_Wooden_Palisade_Bandit_Stronghold.png", "rel_2x": "02_HD_1280x720/02_Bamboo_Forests_Wilds/BB02-08_Wooden_Palisade_Bandit_Stronghold.png", "rel_3x": "03_FullHD_1920x1080/02_Bamboo_Forests_Wilds/BB02-08_Wooden_Palisade_Bandit_Stronghold.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB02-08_Wooden_Palisade_Bandit_Stronghold.png"}, {"id": "BB02-09", "biome_index": 2, "biome_dir": "02_Bamboo_Forests_Wilds", "name_en": "Abandoned Forest Courier Post", "lighting_mood": "overcast-twilight", "time_of_day": "dusk", "palette_family": "moss-taupe-slate", "is_boss_arena": false, "tags": "wuxia,ruins,forest,outpost,road", "filename": "BB02-09_Abandoned_Forest_Courier_Post.png", "rel_native": "../01_Native_640x360/02_Bamboo_Forests_Wilds/BB02-09_Abandoned_Forest_Courier_Post.png", "rel_2x": "02_HD_1280x720/02_Bamboo_Forests_Wilds/BB02-09_Abandoned_Forest_Courier_Post.png", "rel_3x": "03_FullHD_1920x1080/02_Bamboo_Forests_Wilds/BB02-09_Abandoned_Forest_Courier_Post.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB02-09_Abandoned_Forest_Courier_Post.png"}, {"id": "BB02-10", "biome_index": 2, "biome_dir": "02_Bamboo_Forests_Wilds", "name_en": "Wind-Swept Highland Crag Meadow", "lighting_mood": "crisp-daylight", "time_of_day": "day", "palette_family": "cerulean-emerald-ochre", "is_boss_arena": false, "tags": "wuxia,meadow,highland,wind,mountain", "filename": "BB02-10_Wind_Swept_Highland_Crag_Meadow.png", "rel_native": "../01_Native_640x360/02_Bamboo_Forests_Wilds/BB02-10_Wind_Swept_Highland_Crag_Meadow.png", "rel_2x": "02_HD_1280x720/02_Bamboo_Forests_Wilds/BB02-10_Wind_Swept_Highland_Crag_Meadow.png", "rel_3x": "03_FullHD_1920x1080/02_Bamboo_Forests_Wilds/BB02-10_Wind_Swept_Highland_Crag_Meadow.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB02-10_Wind_Swept_Highland_Crag_Meadow.png"}, {"id": "BB03-01", "biome_index": 3, "biome_dir": "03_Orthodox_Sects_Temples", "name_en": "Thousand-Step Mountain Sect Gate", "lighting_mood": "bright-morning", "time_of_day": "morning", "palette_family": "granite-pine-azure", "is_boss_arena": false, "tags": "wuxia,xianxia,sect,gate,mountain", "filename": "BB03-01_Thousand_Step_Mountain_Sect_Gate.png", "rel_native": "../01_Native_640x360/03_Orthodox_Sects_Temples/BB03-01_Thousand_Step_Mountain_Sect_Gate.png", "rel_2x": "02_HD_1280x720/03_Orthodox_Sects_Temples/BB03-01_Thousand_Step_Mountain_Sect_Gate.png", "rel_3x": "03_FullHD_1920x1080/03_Orthodox_Sects_Temples/BB03-01_Thousand_Step_Mountain_Sect_Gate.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB03-01_Thousand_Step_Mountain_Sect_Gate.png"}, {"id": "BB03-02", "biome_index": 3, "biome_dir": "03_Orthodox_Sects_Temples", "name_en": "Grand Martial Hall Training Plaza", "lighting_mood": "crisp-daylight", "time_of_day": "day", "palette_family": "jade-crimson-granite", "is_boss_arena": false, "tags": "wuxia,sect,plaza,training,hall", "filename": "BB03-02_Grand_Martial_Hall_Training_Plaza.png", "rel_native": "../01_Native_640x360/03_Orthodox_Sects_Temples/BB03-02_Grand_Martial_Hall_Training_Plaza.png", "rel_2x": "02_HD_1280x720/03_Orthodox_Sects_Temples/BB03-02_Grand_Martial_Hall_Training_Plaza.png", "rel_3x": "03_FullHD_1920x1080/03_Orthodox_Sects_Temples/BB03-02_Grand_Martial_Hall_Training_Plaza.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB03-02_Grand_Martial_Hall_Training_Plaza.png"}, {"id": "BB03-03", "biome_index": 3, "biome_dir": "03_Orthodox_Sects_Temples", "name_en": "Tiered Scripture Library Terrace", "lighting_mood": "serene-dusk", "time_of_day": "evening", "palette_family": "indigo-teak-amber", "is_boss_arena": false, "tags": "wuxia,library,pavilion,scripture,sect", "filename": "BB03-03_Tiered_Scripture_Library_Terrace.png", "rel_native": "../01_Native_640x360/03_Orthodox_Sects_Temples/BB03-03_Tiered_Scripture_Library_Terrace.png", "rel_2x": "02_HD_1280x720/03_Orthodox_Sects_Temples/BB03-03_Tiered_Scripture_Library_Terrace.png", "rel_3x": "03_FullHD_1920x1080/03_Orthodox_Sects_Temples/BB03-03_Tiered_Scripture_Library_Terrace.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB03-03_Tiered_Scripture_Library_Terrace.png"}, {"id": "BB03-04", "biome_index": 3, "biome_dir": "03_Orthodox_Sects_Temples", "name_en": "Ancient Buddhist Pagoda Courtyard", "lighting_mood": "warm-afternoon", "time_of_day": "afternoon", "palette_family": "ochre-gold-sienna", "is_boss_arena": false, "tags": "wuxia,buddhist,temple,pagoda,shaolin", "filename": "BB03-04_Ancient_Buddhist_Pagoda_Courtyard.png", "rel_native": "../01_Native_640x360/03_Orthodox_Sects_Temples/BB03-04_Ancient_Buddhist_Pagoda_Courtyard.png", "rel_2x": "02_HD_1280x720/03_Orthodox_Sects_Temples/BB03-04_Ancient_Buddhist_Pagoda_Courtyard.png", "rel_3x": "03_FullHD_1920x1080/03_Orthodox_Sects_Temples/BB03-04_Ancient_Buddhist_Pagoda_Courtyard.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB03-04_Ancient_Buddhist_Pagoda_Courtyard.png"}, {"id": "BB03-05", "biome_index": 3, "biome_dir": "03_Orthodox_Sects_Temples", "name_en": "Cliffside Daoist Cloud Observatory", "lighting_mood": "clear-highland", "time_of_day": "day", "palette_family": "cyan-stone-gold", "is_boss_arena": false, "tags": "xianxia,daoist,observatory,cliff,clouds", "filename": "BB03-05_Cliffside_Daoist_Cloud_Observatory.png", "rel_native": "../01_Native_640x360/03_Orthodox_Sects_Temples/BB03-05_Cliffside_Daoist_Cloud_Observatory.png", "rel_2x": "02_HD_1280x720/03_Orthodox_Sects_Temples/BB03-05_Cliffside_Daoist_Cloud_Observatory.png", "rel_3x": "03_FullHD_1920x1080/03_Orthodox_Sects_Temples/BB03-05_Cliffside_Daoist_Cloud_Observatory.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB03-05_Cliffside_Daoist_Cloud_Observatory.png"}, {"id": "BB03-06", "biome_index": 3, "biome_dir": "03_Orthodox_Sects_Temples", "name_en": "Lotus Pond Chess Pavilion", "lighting_mood": "tranquil-afternoon", "time_of_day": "afternoon", "palette_family": "emerald-pink-stone", "is_boss_arena": false, "tags": "wuxia,lotus,pavilion,garden,pond", "filename": "BB03-06_Lotus_Pond_Chess_Pavilion.png", "rel_native": "../01_Native_640x360/03_Orthodox_Sects_Temples/BB03-06_Lotus_Pond_Chess_Pavilion.png", "rel_2x": "02_HD_1280x720/03_Orthodox_Sects_Temples/BB03-06_Lotus_Pond_Chess_Pavilion.png", "rel_3x": "03_FullHD_1920x1080/03_Orthodox_Sects_Temples/BB03-06_Lotus_Pond_Chess_Pavilion.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB03-06_Lotus_Pond_Chess_Pavilion.png"}, {"id": "BB03-07", "biome_index": 3, "biome_dir": "03_Orthodox_Sects_Temples", "name_en": "Terraced Spirit-Herb Alchemy Garden", "lighting_mood": "fresh-morning", "time_of_day": "morning", "palette_family": "jade-gold-terracotta", "is_boss_arena": false, "tags": "xianxia,alchemy,herbs,garden,sect", "filename": "BB03-07_Terraced_Spirit_Herb_Alchemy_Garden.png", "rel_native": "../01_Native_640x360/03_Orthodox_Sects_Temples/BB03-07_Terraced_Spirit_Herb_Alchemy_Garden.png", "rel_2x": "02_HD_1280x720/03_Orthodox_Sects_Temples/BB03-07_Terraced_Spirit_Herb_Alchemy_Garden.png", "rel_3x": "03_FullHD_1920x1080/03_Orthodox_Sects_Temples/BB03-07_Terraced_Spirit_Herb_Alchemy_Garden.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB03-07_Terraced_Spirit_Herb_Alchemy_Garden.png"}, {"id": "BB03-08", "biome_index": 3, "biome_dir": "03_Orthodox_Sects_Temples", "name_en": "Ancient Sword Mound Graveyard", "lighting_mood": "solemn-mist", "time_of_day": "afternoon", "palette_family": "steel-slate-cyan", "is_boss_arena": true, "tags": "xianxia,wuxia,sword,mound,boss", "filename": "BB03-08_Ancient_Sword_Mound_Graveyard.png", "rel_native": "../01_Native_640x360/03_Orthodox_Sects_Temples/BB03-08_Ancient_Sword_Mound_Graveyard.png", "rel_2x": "02_HD_1280x720/03_Orthodox_Sects_Temples/BB03-08_Ancient_Sword_Mound_Graveyard.png", "rel_3x": "03_FullHD_1920x1080/03_Orthodox_Sects_Temples/BB03-08_Ancient_Sword_Mound_Graveyard.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB03-08_Ancient_Sword_Mound_Graveyard.png"}, {"id": "BB03-09", "biome_index": 3, "biome_dir": "03_Orthodox_Sects_Temples", "name_en": "Stone Arch Bridge Linking Twin Peaks", "lighting_mood": "epic-daylight", "time_of_day": "day", "palette_family": "granite-azure-jade", "is_boss_arena": false, "tags": "xianxia,bridge,peaks,clouds,mountain", "filename": "BB03-09_Stone_Arch_Bridge_Linking_Twin_Peaks.png", "rel_native": "../01_Native_640x360/03_Orthodox_Sects_Temples/BB03-09_Stone_Arch_Bridge_Linking_Twin_Peaks.png", "rel_2x": "02_HD_1280x720/03_Orthodox_Sects_Temples/BB03-09_Stone_Arch_Bridge_Linking_Twin_Peaks.png", "rel_3x": "03_FullHD_1920x1080/03_Orthodox_Sects_Temples/BB03-09_Stone_Arch_Bridge_Linking_Twin_Peaks.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB03-09_Stone_Arch_Bridge_Linking_Twin_Peaks.png"}, {"id": "BB03-10", "biome_index": 3, "biome_dir": "03_Orthodox_Sects_Temples", "name_en": "Grand Wulin Alliance Tournament Stage", "lighting_mood": "grand-daylight", "time_of_day": "day", "palette_family": "gold-crimson-limestone", "is_boss_arena": true, "tags": "wuxia,tournament,wulin,arena,boss", "filename": "BB03-10_Grand_Wulin_Alliance_Tournament_Stage.png", "rel_native": "../01_Native_640x360/03_Orthodox_Sects_Temples/BB03-10_Grand_Wulin_Alliance_Tournament_Stage.png", "rel_2x": "02_HD_1280x720/03_Orthodox_Sects_Temples/BB03-10_Grand_Wulin_Alliance_Tournament_Stage.png", "rel_3x": "03_FullHD_1920x1080/03_Orthodox_Sects_Temples/BB03-10_Grand_Wulin_Alliance_Tournament_Stage.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB03-10_Grand_Wulin_Alliance_Tournament_Stage.png"}, {"id": "BB04-01", "biome_index": 4, "biome_dir": "04_Immortal_Realms_Cloud_Peaks", "name_en": "Floating Cloud-Sea Immortal Isle", "lighting_mood": "luminous-dawn", "time_of_day": "dawn", "palette_family": "jade-ivory-gold", "is_boss_arena": false, "tags": "xianxia,immortal,floating,clouds,jade,pilot", "filename": "BB04-01_Floating_Cloud_Sea_Immortal_Isle.png", "rel_native": "../01_Native_640x360/04_Immortal_Realms_Cloud_Peaks/BB04-01_Floating_Cloud_Sea_Immortal_Isle.png", "rel_2x": "02_HD_1280x720/04_Immortal_Realms_Cloud_Peaks/BB04-01_Floating_Cloud_Sea_Immortal_Isle.png", "rel_3x": "03_FullHD_1920x1080/04_Immortal_Realms_Cloud_Peaks/BB04-01_Floating_Cloud_Sea_Immortal_Isle.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB04-01_Floating_Cloud_Sea_Immortal_Isle.png"}, {"id": "BB04-02", "biome_index": 4, "biome_dir": "04_Immortal_Realms_Cloud_Peaks", "name_en": "White-Jade Celestial Pavilion Plaza", "lighting_mood": "ethereal-bright", "time_of_day": "day", "palette_family": "ivory-turquoise-lavender", "is_boss_arena": false, "tags": "xianxia,palace,jade,celestial", "filename": "BB04-02_White_Jade_Celestial_Pavilion_Plaza.png", "rel_native": "../01_Native_640x360/04_Immortal_Realms_Cloud_Peaks/BB04-02_White_Jade_Celestial_Pavilion_Plaza.png", "rel_2x": "02_HD_1280x720/04_Immortal_Realms_Cloud_Peaks/BB04-02_White_Jade_Celestial_Pavilion_Plaza.png", "rel_3x": "03_FullHD_1920x1080/04_Immortal_Realms_Cloud_Peaks/BB04-02_White_Jade_Celestial_Pavilion_Plaza.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB04-02_White_Jade_Celestial_Pavilion_Plaza.png"}, {"id": "BB04-03", "biome_index": 4, "biome_dir": "04_Immortal_Realms_Cloud_Peaks", "name_en": "Starlight Constellation Sky Bridge", "lighting_mood": "cosmic-night", "time_of_day": "night", "palette_family": "navy-cyan-starlight", "is_boss_arena": true, "tags": "xianxia,stars,cosmos,bridge,boss", "filename": "BB04-03_Starlight_Constellation_Sky_Bridge.png", "rel_native": "../01_Native_640x360/04_Immortal_Realms_Cloud_Peaks/BB04-03_Starlight_Constellation_Sky_Bridge.png", "rel_2x": "02_HD_1280x720/04_Immortal_Realms_Cloud_Peaks/BB04-03_Starlight_Constellation_Sky_Bridge.png", "rel_3x": "03_FullHD_1920x1080/04_Immortal_Realms_Cloud_Peaks/BB04-03_Starlight_Constellation_Sky_Bridge.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB04-03_Starlight_Constellation_Sky_Bridge.png"}, {"id": "BB04-04", "biome_index": 4, "biome_dir": "04_Immortal_Realms_Cloud_Peaks", "name_en": "Ascending Rainbow Stone Stairway", "lighting_mood": "radiant-dawn", "time_of_day": "dawn", "palette_family": "opal-gold-pastel", "is_boss_arena": false, "tags": "xianxia,ascension,rainbow,stairs,heaven", "filename": "BB04-04_Ascending_Rainbow_Stone_Stairway.png", "rel_native": "../01_Native_640x360/04_Immortal_Realms_Cloud_Peaks/BB04-04_Ascending_Rainbow_Stone_Stairway.png", "rel_2x": "02_HD_1280x720/04_Immortal_Realms_Cloud_Peaks/BB04-04_Ascending_Rainbow_Stone_Stairway.png", "rel_3x": "03_FullHD_1920x1080/04_Immortal_Realms_Cloud_Peaks/BB04-04_Ascending_Rainbow_Stone_Stairway.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB04-04_Ascending_Rainbow_Stone_Stairway.png"}, {"id": "BB04-05", "biome_index": 4, "biome_dir": "04_Immortal_Realms_Cloud_Peaks", "name_en": "Luminous Jade-Lotus Sacred Lake", "lighting_mood": "luminous-twilight", "time_of_day": "twilight", "palette_family": "aqua-jade-violet", "is_boss_arena": false, "tags": "xianxia,yaochi,lotus,lake,glow", "filename": "BB04-05_Luminous_Jade_Lotus_Sacred_Lake.png", "rel_native": "../01_Native_640x360/04_Immortal_Realms_Cloud_Peaks/BB04-05_Luminous_Jade_Lotus_Sacred_Lake.png", "rel_2x": "02_HD_1280x720/04_Immortal_Realms_Cloud_Peaks/BB04-05_Luminous_Jade_Lotus_Sacred_Lake.png", "rel_3x": "03_FullHD_1920x1080/04_Immortal_Realms_Cloud_Peaks/BB04-05_Luminous_Jade_Lotus_Sacred_Lake.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB04-05_Luminous_Jade_Lotus_Sacred_Lake.png"}, {"id": "BB04-06", "biome_index": 4, "biome_dir": "04_Immortal_Realms_Cloud_Peaks", "name_en": "Spirit-Vein Jade Crystal Cavern", "lighting_mood": "bioluminescent-cave", "time_of_day": "interior", "palette_family": "emerald-charcoal-cyan", "is_boss_arena": false, "tags": "xianxia,cave,crystal,spirit-vein,cultivation", "filename": "BB04-06_Spirit_Vein_Jade_Crystal_Cavern.png", "rel_native": "../01_Native_640x360/04_Immortal_Realms_Cloud_Peaks/BB04-06_Spirit_Vein_Jade_Crystal_Cavern.png", "rel_2x": "02_HD_1280x720/04_Immortal_Realms_Cloud_Peaks/BB04-06_Spirit_Vein_Jade_Crystal_Cavern.png", "rel_3x": "03_FullHD_1920x1080/04_Immortal_Realms_Cloud_Peaks/BB04-06_Spirit_Vein_Jade_Crystal_Cavern.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB04-06_Spirit_Vein_Jade_Crystal_Cavern.png"}, {"id": "BB04-07", "biome_index": 4, "biome_dir": "04_Immortal_Realms_Cloud_Peaks", "name_en": "Heavenly Immortal Peach Orchard", "lighting_mood": "warm-heavenly", "time_of_day": "morning", "palette_family": "rose-gold-emerald", "is_boss_arena": false, "tags": "xianxia,orchard,peach,immortal,garden", "filename": "BB04-07_Heavenly_Immortal_Peach_Orchard.png", "rel_native": "../01_Native_640x360/04_Immortal_Realms_Cloud_Peaks/BB04-07_Heavenly_Immortal_Peach_Orchard.png", "rel_2x": "02_HD_1280x720/04_Immortal_Realms_Cloud_Peaks/BB04-07_Heavenly_Immortal_Peach_Orchard.png", "rel_3x": "03_FullHD_1920x1080/04_Immortal_Realms_Cloud_Peaks/BB04-07_Heavenly_Immortal_Peach_Orchard.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB04-07_Heavenly_Immortal_Peach_Orchard.png"}, {"id": "BB04-08", "biome_index": 4, "biome_dir": "04_Immortal_Realms_Cloud_Peaks", "name_en": "Thunder Tribulation Cloud Altar", "lighting_mood": "electric-storm", "time_of_day": "storm", "palette_family": "indigo-violet-electric", "is_boss_arena": true, "tags": "xianxia,tribulation,lightning,altar,boss", "filename": "BB04-08_Thunder_Tribulation_Cloud_Altar.png", "rel_native": "../01_Native_640x360/04_Immortal_Realms_Cloud_Peaks/BB04-08_Thunder_Tribulation_Cloud_Altar.png", "rel_2x": "02_HD_1280x720/04_Immortal_Realms_Cloud_Peaks/BB04-08_Thunder_Tribulation_Cloud_Altar.png", "rel_3x": "03_FullHD_1920x1080/04_Immortal_Realms_Cloud_Peaks/BB04-08_Thunder_Tribulation_Cloud_Altar.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB04-08_Thunder_Tribulation_Cloud_Altar.png"}, {"id": "BB04-09", "biome_index": 4, "biome_dir": "04_Immortal_Realms_Cloud_Peaks", "name_en": "South Heaven Golden Archway", "lighting_mood": "majestic-bright", "time_of_day": "day", "palette_family": "gold-ivory-azure", "is_boss_arena": true, "tags": "xianxia,heaven,gate,palace,boss", "filename": "BB04-09_South_Heaven_Golden_Archway.png", "rel_native": "../01_Native_640x360/04_Immortal_Realms_Cloud_Peaks/BB04-09_South_Heaven_Golden_Archway.png", "rel_2x": "02_HD_1280x720/04_Immortal_Realms_Cloud_Peaks/BB04-09_South_Heaven_Golden_Archway.png", "rel_3x": "03_FullHD_1920x1080/04_Immortal_Realms_Cloud_Peaks/BB04-09_South_Heaven_Golden_Archway.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB04-09_South_Heaven_Golden_Archway.png"}, {"id": "BB04-10", "biome_index": 4, "biome_dir": "04_Immortal_Realms_Cloud_Peaks", "name_en": "Taiji Bagua Mirror Sanctuary", "lighting_mood": "mystic-balanced", "time_of_day": "interior", "palette_family": "slate-ivory-teal", "is_boss_arena": true, "tags": "xianxia,taiji,bagua,secret-realm,boss", "filename": "BB04-10_Taiji_Bagua_Mirror_Sanctuary.png", "rel_native": "../01_Native_640x360/04_Immortal_Realms_Cloud_Peaks/BB04-10_Taiji_Bagua_Mirror_Sanctuary.png", "rel_2x": "02_HD_1280x720/04_Immortal_Realms_Cloud_Peaks/BB04-10_Taiji_Bagua_Mirror_Sanctuary.png", "rel_3x": "03_FullHD_1920x1080/04_Immortal_Realms_Cloud_Peaks/BB04-10_Taiji_Bagua_Mirror_Sanctuary.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB04-10_Taiji_Bagua_Mirror_Sanctuary.png"}, {"id": "BB05-01", "biome_index": 5, "biome_dir": "05_Imperial_Court_Palaces", "name_en": "Golden Dragon Throne Grand Hall", "lighting_mood": "regal-warm", "time_of_day": "interior", "palette_family": "crimson-gold-obsidian", "is_boss_arena": true, "tags": "wuxia,imperial,throne,palace,boss", "filename": "BB05-01_Golden_Dragon_Throne_Grand_Hall.png", "rel_native": "../01_Native_640x360/05_Imperial_Court_Palaces/BB05-01_Golden_Dragon_Throne_Grand_Hall.png", "rel_2x": "02_HD_1280x720/05_Imperial_Court_Palaces/BB05-01_Golden_Dragon_Throne_Grand_Hall.png", "rel_3x": "03_FullHD_1920x1080/05_Imperial_Court_Palaces/BB05-01_Golden_Dragon_Throne_Grand_Hall.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB05-01_Golden_Dragon_Throne_Grand_Hall.png"}, {"id": "BB05-02", "biome_index": 5, "biome_dir": "05_Imperial_Court_Palaces", "name_en": "Imperial Marble Garden Bridge", "lighting_mood": "bright-royal", "time_of_day": "morning", "palette_family": "marble-crimson-emerald", "is_boss_arena": false, "tags": "wuxia,imperial,garden,marble,bridge", "filename": "BB05-02_Imperial_Marble_Garden_Bridge.png", "rel_native": "../01_Native_640x360/05_Imperial_Court_Palaces/BB05-02_Imperial_Marble_Garden_Bridge.png", "rel_2x": "02_HD_1280x720/05_Imperial_Court_Palaces/BB05-02_Imperial_Marble_Garden_Bridge.png", "rel_3x": "03_FullHD_1920x1080/05_Imperial_Court_Palaces/BB05-02_Imperial_Marble_Garden_Bridge.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB05-02_Imperial_Marble_Garden_Bridge.png"}, {"id": "BB05-03", "biome_index": 5, "biome_dir": "05_Imperial_Court_Palaces", "name_en": "Vermilion Fortress Moat Gate", "lighting_mood": "imposing-daylight", "time_of_day": "day", "palette_family": "vermilion-granite-azure", "is_boss_arena": false, "tags": "wuxia,imperial,gate,fortress,moat", "filename": "BB05-03_Vermilion_Fortress_Moat_Gate.png", "rel_native": "../01_Native_640x360/05_Imperial_Court_Palaces/BB05-03_Vermilion_Fortress_Moat_Gate.png", "rel_2x": "02_HD_1280x720/05_Imperial_Court_Palaces/BB05-03_Vermilion_Fortress_Moat_Gate.png", "rel_3x": "03_FullHD_1920x1080/05_Imperial_Court_Palaces/BB05-03_Vermilion_Fortress_Moat_Gate.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB05-03_Vermilion_Fortress_Moat_Gate.png"}, {"id": "BB05-04", "biome_index": 5, "biome_dir": "05_Imperial_Court_Palaces", "name_en": "Snow-Covered Meridian Gate Square", "lighting_mood": "cold-snowy-night", "time_of_day": "night", "palette_family": "ice-navy-crimson", "is_boss_arena": true, "tags": "wuxia,imperial,snow,night,duel,boss", "filename": "BB05-04_Snow_Covered_Meridian_Gate_Square.png", "rel_native": "../01_Native_640x360/05_Imperial_Court_Palaces/BB05-04_Snow_Covered_Meridian_Gate_Square.png", "rel_2x": "02_HD_1280x720/05_Imperial_Court_Palaces/BB05-04_Snow_Covered_Meridian_Gate_Square.png", "rel_3x": "03_FullHD_1920x1080/05_Imperial_Court_Palaces/BB05-04_Snow_Covered_Meridian_Gate_Square.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB05-04_Snow_Covered_Meridian_Gate_Square.png"}, {"id": "BB05-05", "biome_index": 5, "biome_dir": "05_Imperial_Court_Palaces", "name_en": "Lacquer Pillar Imperial Corridor", "lighting_mood": "warm-twilight", "time_of_day": "evening", "palette_family": "crimson-amber-indigo", "is_boss_arena": false, "tags": "wuxia,palace,corridor,colonade,night", "filename": "BB05-05_Lacquer_Pillar_Imperial_Corridor.png", "rel_native": "../01_Native_640x360/05_Imperial_Court_Palaces/BB05-05_Lacquer_Pillar_Imperial_Corridor.png", "rel_2x": "02_HD_1280x720/05_Imperial_Court_Palaces/BB05-05_Lacquer_Pillar_Imperial_Corridor.png", "rel_3x": "03_FullHD_1920x1080/05_Imperial_Court_Palaces/BB05-05_Lacquer_Pillar_Imperial_Corridor.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB05-05_Lacquer_Pillar_Imperial_Corridor.png"}, {"id": "BB05-06", "biome_index": 5, "biome_dir": "05_Imperial_Court_Palaces", "name_en": "Silk-Draped Inner Palace Courtyard", "lighting_mood": "intimate-warm", "time_of_day": "evening", "palette_family": "plum-gold-crimson", "is_boss_arena": false, "tags": "wuxia,palace,courtyard,silk,lantern", "filename": "BB05-06_Silk_Draped_Inner_Palace_Courtyard.png", "rel_native": "../01_Native_640x360/05_Imperial_Court_Palaces/BB05-06_Silk_Draped_Inner_Palace_Courtyard.png", "rel_2x": "02_HD_1280x720/05_Imperial_Court_Palaces/BB05-06_Silk_Draped_Inner_Palace_Courtyard.png", "rel_3x": "03_FullHD_1920x1080/05_Imperial_Court_Palaces/BB05-06_Silk_Draped_Inner_Palace_Courtyard.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB05-06_Silk_Draped_Inner_Palace_Courtyard.png"}, {"id": "BB05-07", "biome_index": 5, "biome_dir": "05_Imperial_Court_Palaces", "name_en": "Jade & Gold Royal Treasury Vault", "lighting_mood": "warm-vault", "time_of_day": "interior", "palette_family": "gold-obsidian-jade", "is_boss_arena": false, "tags": "wuxia,treasury,vault,gold,dungeon", "filename": "BB05-07_Jade_Gold_Royal_Treasury_Vault.png", "rel_native": "../01_Native_640x360/05_Imperial_Court_Palaces/BB05-07_Jade_Gold_Royal_Treasury_Vault.png", "rel_2x": "02_HD_1280x720/05_Imperial_Court_Palaces/BB05-07_Jade_Gold_Royal_Treasury_Vault.png", "rel_3x": "03_FullHD_1920x1080/05_Imperial_Court_Palaces/BB05-07_Jade_Gold_Royal_Treasury_Vault.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB05-07_Jade_Gold_Royal_Treasury_Vault.png"}, {"id": "BB05-08", "biome_index": 5, "biome_dir": "05_Imperial_Court_Palaces", "name_en": "Iron-Grate Jinyiwei Dungeon Hall", "lighting_mood": "grim-dungeon", "time_of_day": "interior", "palette_family": "charcoal-steel-ember", "is_boss_arena": false, "tags": "wuxia,dungeon,prison,jinyiwei,interior", "filename": "BB05-08_Iron_Grate_Jinyiwei_Dungeon_Hall.png", "rel_native": "../01_Native_640x360/05_Imperial_Court_Palaces/BB05-08_Iron_Grate_Jinyiwei_Dungeon_Hall.png", "rel_2x": "02_HD_1280x720/05_Imperial_Court_Palaces/BB05-08_Iron_Grate_Jinyiwei_Dungeon_Hall.png", "rel_3x": "03_FullHD_1920x1080/05_Imperial_Court_Palaces/BB05-08_Iron_Grate_Jinyiwei_Dungeon_Hall.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB05-08_Iron_Grate_Jinyiwei_Dungeon_Hall.png"}, {"id": "BB05-09", "biome_index": 5, "biome_dir": "05_Imperial_Court_Palaces", "name_en": "Grand Imperial Parade Grounds", "lighting_mood": "martial-daylight", "time_of_day": "day", "palette_family": "ochre-crimson-azure", "is_boss_arena": false, "tags": "wuxia,military,parade,imperial,arena", "filename": "BB05-09_Grand_Imperial_Parade_Grounds.png", "rel_native": "../01_Native_640x360/05_Imperial_Court_Palaces/BB05-09_Grand_Imperial_Parade_Grounds.png", "rel_2x": "02_HD_1280x720/05_Imperial_Court_Palaces/BB05-09_Grand_Imperial_Parade_Grounds.png", "rel_3x": "03_FullHD_1920x1080/05_Imperial_Court_Palaces/BB05-09_Grand_Imperial_Parade_Grounds.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB05-09_Grand_Imperial_Parade_Grounds.png"}, {"id": "BB05-10", "biome_index": 5, "biome_dir": "05_Imperial_Court_Palaces", "name_en": "Dragon-Prow Imperial Barge Deck", "lighting_mood": "twilight-regal", "time_of_day": "evening", "palette_family": "teak-gold-plum", "is_boss_arena": false, "tags": "wuxia,ship,imperial,barge,river", "filename": "BB05-10_Dragon_Prow_Imperial_Barge_Deck.png", "rel_native": "../01_Native_640x360/05_Imperial_Court_Palaces/BB05-10_Dragon_Prow_Imperial_Barge_Deck.png", "rel_2x": "02_HD_1280x720/05_Imperial_Court_Palaces/BB05-10_Dragon_Prow_Imperial_Barge_Deck.png", "rel_3x": "03_FullHD_1920x1080/05_Imperial_Court_Palaces/BB05-10_Dragon_Prow_Imperial_Barge_Deck.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB05-10_Dragon_Prow_Imperial_Barge_Deck.png"}, {"id": "BB06-01", "biome_index": 6, "biome_dir": "06_Demonic_Cult_Blood_Lands", "name_en": "Crimson Blood-Sect Grand Hall", "lighting_mood": "dark-crimson", "time_of_day": "interior", "palette_family": "obsidian-crimson-ember", "is_boss_arena": true, "tags": "wuxia,xianxia,demonic,blood-sect,hall,boss,pilot", "filename": "BB06-01_Crimson_Blood_Sect_Grand_Hall.png", "rel_native": "../01_Native_640x360/06_Demonic_Cult_Blood_Lands/BB06-01_Crimson_Blood_Sect_Grand_Hall.png", "rel_2x": "02_HD_1280x720/06_Demonic_Cult_Blood_Lands/BB06-01_Crimson_Blood_Sect_Grand_Hall.png", "rel_3x": "03_FullHD_1920x1080/06_Demonic_Cult_Blood_Lands/BB06-01_Crimson_Blood_Sect_Grand_Hall.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB06-01_Crimson_Blood_Sect_Grand_Hall.png"}, {"id": "BB06-02", "biome_index": 6, "biome_dir": "06_Demonic_Cult_Blood_Lands", "name_en": "Obsidian Magma Fissure Gorge", "lighting_mood": "volcanic-infernal", "time_of_day": "dusk", "palette_family": "charcoal-orange-crimson", "is_boss_arena": false, "tags": "xianxia,volcanic,lava,gorge,demonic", "filename": "BB06-02_Obsidian_Magma_Fissure_Gorge.png", "rel_native": "../01_Native_640x360/06_Demonic_Cult_Blood_Lands/BB06-02_Obsidian_Magma_Fissure_Gorge.png", "rel_2x": "02_HD_1280x720/06_Demonic_Cult_Blood_Lands/BB06-02_Obsidian_Magma_Fissure_Gorge.png", "rel_3x": "03_FullHD_1920x1080/06_Demonic_Cult_Blood_Lands/BB06-02_Obsidian_Magma_Fissure_Gorge.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB06-02_Obsidian_Magma_Fissure_Gorge.png"}, {"id": "BB06-03", "biome_index": 6, "biome_dir": "06_Demonic_Cult_Blood_Lands", "name_en": "Blood-Moon Sacrifice Obsidian Altar", "lighting_mood": "blood-moon", "time_of_day": "night", "palette_family": "black-scarlet-burgundy", "is_boss_arena": true, "tags": "xianxia,blood-moon,altar,ritual,boss", "filename": "BB06-03_Blood_Moon_Sacrifice_Obsidian_Altar.png", "rel_native": "../01_Native_640x360/06_Demonic_Cult_Blood_Lands/BB06-03_Blood_Moon_Sacrifice_Obsidian_Altar.png", "rel_2x": "02_HD_1280x720/06_Demonic_Cult_Blood_Lands/BB06-03_Blood_Moon_Sacrifice_Obsidian_Altar.png", "rel_3x": "03_FullHD_1920x1080/06_Demonic_Cult_Blood_Lands/BB06-03_Blood_Moon_Sacrifice_Obsidian_Altar.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB06-03_Blood_Moon_Sacrifice_Obsidian_Altar.png"}, {"id": "BB06-04", "biome_index": 6, "biome_dir": "06_Demonic_Cult_Blood_Lands", "name_en": "Iron-Chained Withered Forest", "lighting_mood": "cursed-bleak", "time_of_day": "dusk", "palette_family": "ash-plum-rust", "is_boss_arena": false, "tags": "wuxia,demonic,forest,chains,cursed", "filename": "BB06-04_Iron_Chained_Withered_Forest.png", "rel_native": "../01_Native_640x360/06_Demonic_Cult_Blood_Lands/BB06-04_Iron_Chained_Withered_Forest.png", "rel_2x": "02_HD_1280x720/06_Demonic_Cult_Blood_Lands/BB06-04_Iron_Chained_Withered_Forest.png", "rel_3x": "03_FullHD_1920x1080/06_Demonic_Cult_Blood_Lands/BB06-04_Iron_Chained_Withered_Forest.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB06-04_Iron_Chained_Withered_Forest.png"}, {"id": "BB06-05", "biome_index": 6, "biome_dir": "06_Demonic_Cult_Blood_Lands", "name_en": "Miao Venom & Gu-Poison Cavern", "lighting_mood": "toxic-glow", "time_of_day": "interior", "palette_family": "plum-lime-slate", "is_boss_arena": false, "tags": "wuxia,poison,gu,cavern,miao", "filename": "BB06-05_Miao_Venom_Gu_Poison_Cavern.png", "rel_native": "../01_Native_640x360/06_Demonic_Cult_Blood_Lands/BB06-05_Miao_Venom_Gu_Poison_Cavern.png", "rel_2x": "02_HD_1280x720/06_Demonic_Cult_Blood_Lands/BB06-05_Miao_Venom_Gu_Poison_Cavern.png", "rel_3x": "03_FullHD_1920x1080/06_Demonic_Cult_Blood_Lands/BB06-05_Miao_Venom_Gu_Poison_Cavern.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB06-05_Miao_Venom_Gu_Poison_Cavern.png"}, {"id": "BB06-06", "biome_index": 6, "biome_dir": "06_Demonic_Cult_Blood_Lands", "name_en": "Violet Miasma Toxic Valley", "lighting_mood": "toxic-dusk", "time_of_day": "dusk", "palette_family": "violet-magenta-charcoal", "is_boss_arena": false, "tags": "wuxia,xianxia,miasma,poison,valley", "filename": "BB06-06_Violet_Miasma_Toxic_Valley.png", "rel_native": "../01_Native_640x360/06_Demonic_Cult_Blood_Lands/BB06-06_Violet_Miasma_Toxic_Valley.png", "rel_2x": "02_HD_1280x720/06_Demonic_Cult_Blood_Lands/BB06-06_Violet_Miasma_Toxic_Valley.png", "rel_3x": "03_FullHD_1920x1080/06_Demonic_Cult_Blood_Lands/BB06-06_Violet_Miasma_Toxic_Valley.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB06-06_Violet_Miasma_Toxic_Valley.png"}, {"id": "BB06-07", "biome_index": 6, "biome_dir": "06_Demonic_Cult_Blood_Lands", "name_en": "Spine-Bone Bridge Over Abyss", "lighting_mood": "abyssal-dark", "time_of_day": "interior", "palette_family": "bone-charcoal-crimson", "is_boss_arena": false, "tags": "xianxia,bone,bridge,abyss,demonic", "filename": "BB06-07_Spine_Bone_Bridge_Over_Abyss.png", "rel_native": "../01_Native_640x360/06_Demonic_Cult_Blood_Lands/BB06-07_Spine_Bone_Bridge_Over_Abyss.png", "rel_2x": "02_HD_1280x720/06_Demonic_Cult_Blood_Lands/BB06-07_Spine_Bone_Bridge_Over_Abyss.png", "rel_3x": "03_FullHD_1920x1080/06_Demonic_Cult_Blood_Lands/BB06-07_Spine_Bone_Bridge_Over_Abyss.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB06-07_Spine_Bone_Bridge_Over_Abyss.png"}, {"id": "BB06-08", "biome_index": 6, "biome_dir": "06_Demonic_Cult_Blood_Lands", "name_en": "Shattered Dark Fortress Ruins", "lighting_mood": "smoldering-ruin", "time_of_day": "dusk", "palette_family": "charcoal-ash-amber", "is_boss_arena": false, "tags": "wuxia,ruins,citadel,demonic,fire", "filename": "BB06-08_Shattered_Dark_Fortress_Ruins.png", "rel_native": "../01_Native_640x360/06_Demonic_Cult_Blood_Lands/BB06-08_Shattered_Dark_Fortress_Ruins.png", "rel_2x": "02_HD_1280x720/06_Demonic_Cult_Blood_Lands/BB06-08_Shattered_Dark_Fortress_Ruins.png", "rel_3x": "03_FullHD_1920x1080/06_Demonic_Cult_Blood_Lands/BB06-08_Shattered_Dark_Fortress_Ruins.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB06-08_Shattered_Dark_Fortress_Ruins.png"}, {"id": "BB06-09", "biome_index": 6, "biome_dir": "06_Demonic_Cult_Blood_Lands", "name_en": "Ghost-Fire Soul-Refining Furnace", "lighting_mood": "eerie-cyan-fire", "time_of_day": "interior", "palette_family": "black-cyan-bronze", "is_boss_arena": false, "tags": "xianxia,furnace,ghost-fire,demonic,alchemy", "filename": "BB06-09_Ghost_Fire_Soul_Refining_Furnace.png", "rel_native": "../01_Native_640x360/06_Demonic_Cult_Blood_Lands/BB06-09_Ghost_Fire_Soul_Refining_Furnace.png", "rel_2x": "02_HD_1280x720/06_Demonic_Cult_Blood_Lands/BB06-09_Ghost_Fire_Soul_Refining_Furnace.png", "rel_3x": "03_FullHD_1920x1080/06_Demonic_Cult_Blood_Lands/BB06-09_Ghost_Fire_Soul_Refining_Furnace.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB06-09_Ghost_Fire_Soul_Refining_Furnace.png"}, {"id": "BB06-10", "biome_index": 6, "biome_dir": "06_Demonic_Cult_Blood_Lands", "name_en": "Demon Sovereign Skull Throne Platform", "lighting_mood": "final-demonic", "time_of_day": "night", "palette_family": "obsidian-crimson-gold", "is_boss_arena": true, "tags": "xianxia,throne,demon-lord,sanctum,boss", "filename": "BB06-10_Demon_Sovereign_Skull_Throne_Platform.png", "rel_native": "../01_Native_640x360/06_Demonic_Cult_Blood_Lands/BB06-10_Demon_Sovereign_Skull_Throne_Platform.png", "rel_2x": "02_HD_1280x720/06_Demonic_Cult_Blood_Lands/BB06-10_Demon_Sovereign_Skull_Throne_Platform.png", "rel_3x": "03_FullHD_1920x1080/06_Demonic_Cult_Blood_Lands/BB06-10_Demon_Sovereign_Skull_Throne_Platform.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB06-10_Demon_Sovereign_Skull_Throne_Platform.png"}, {"id": "BB07-01", "biome_index": 7, "biome_dir": "07_Underworld_Ghosts_Tombs", "name_en": "Will-o'-the-Wisp Ancient Graveyard", "lighting_mood": "ghostly-moonlight", "time_of_day": "night", "palette_family": "indigo-cyan-slate", "is_boss_arena": false, "tags": "wuxia,xianxia,graveyard,ghost,night,pilot", "filename": "BB07-01_Will_o_the_Wisp_Ancient_Graveyard.png", "rel_native": "../01_Native_640x360/07_Underworld_Ghosts_Tombs/BB07-01_Will_o_the_Wisp_Ancient_Graveyard.png", "rel_2x": "02_HD_1280x720/07_Underworld_Ghosts_Tombs/BB07-01_Will_o_the_Wisp_Ancient_Graveyard.png", "rel_3x": "03_FullHD_1920x1080/07_Underworld_Ghosts_Tombs/BB07-01_Will_o_the_Wisp_Ancient_Graveyard.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB07-01_Will_o_the_Wisp_Ancient_Graveyard.png"}, {"id": "BB07-02", "biome_index": 7, "biome_dir": "07_Underworld_Ghosts_Tombs", "name_en": "Ruined Forest Shrine Under Full Moon", "lighting_mood": "cold-moonlit", "time_of_day": "night", "palette_family": "silver-navy-moss", "is_boss_arena": false, "tags": "wuxia,shrine,ruined,moonlight,ghost", "filename": "BB07-02_Ruined_Forest_Shrine_Under_Full_Moon.png", "rel_native": "../01_Native_640x360/07_Underworld_Ghosts_Tombs/BB07-02_Ruined_Forest_Shrine_Under_Full_Moon.png", "rel_2x": "02_HD_1280x720/07_Underworld_Ghosts_Tombs/BB07-02_Ruined_Forest_Shrine_Under_Full_Moon.png", "rel_3x": "03_FullHD_1920x1080/07_Underworld_Ghosts_Tombs/BB07-02_Ruined_Forest_Shrine_Under_Full_Moon.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB07-02_Ruined_Forest_Shrine_Under_Full_Moon.png"}, {"id": "BB07-03", "biome_index": 7, "biome_dir": "07_Underworld_Ghosts_Tombs", "name_en": "Subterranean Imperial Tomb Chamber", "lighting_mood": "ancient-subterranean", "time_of_day": "interior", "palette_family": "limestone-jade-umber", "is_boss_arena": false, "tags": "wuxia,tomb,mausoleum,underground,traps", "filename": "BB07-03_Subterranean_Imperial_Tomb_Chamber.png", "rel_native": "../01_Native_640x360/07_Underworld_Ghosts_Tombs/BB07-03_Subterranean_Imperial_Tomb_Chamber.png", "rel_2x": "02_HD_1280x720/07_Underworld_Ghosts_Tombs/BB07-03_Subterranean_Imperial_Tomb_Chamber.png", "rel_3x": "03_FullHD_1920x1080/07_Underworld_Ghosts_Tombs/BB07-03_Subterranean_Imperial_Tomb_Chamber.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB07-03_Subterranean_Imperial_Tomb_Chamber.png"}, {"id": "BB07-04", "biome_index": 7, "biome_dir": "07_Underworld_Ghosts_Tombs", "name_en": "Bridge of Helplessness Over Forget-River", "lighting_mood": "underworld-mist", "time_of_day": "interior", "palette_family": "slate-teal-ash", "is_boss_arena": false, "tags": "xianxia,underworld,naihe,bridge,river", "filename": "BB07-04_Bridge_of_Helplessness_Over_Forget_River.png", "rel_native": "../01_Native_640x360/07_Underworld_Ghosts_Tombs/BB07-04_Bridge_of_Helplessness_Over_Forget_River.png", "rel_2x": "02_HD_1280x720/07_Underworld_Ghosts_Tombs/BB07-04_Bridge_of_Helplessness_Over_Forget_River.png", "rel_3x": "03_FullHD_1920x1080/07_Underworld_Ghosts_Tombs/BB07-04_Bridge_of_Helplessness_Over_Forget_River.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB07-04_Bridge_of_Helplessness_Over_Forget_River.png"}, {"id": "BB07-05", "biome_index": 7, "biome_dir": "07_Underworld_Ghosts_Tombs", "name_en": "Iron-Horned Ghost Gate Entrance", "lighting_mood": "chilling-underworld", "time_of_day": "night", "palette_family": "charcoal-violet-cyan", "is_boss_arena": true, "tags": "xianxia,ghost-gate,underworld,boss", "filename": "BB07-05_Iron_Horned_Ghost_Gate_Entrance.png", "rel_native": "../01_Native_640x360/07_Underworld_Ghosts_Tombs/BB07-05_Iron_Horned_Ghost_Gate_Entrance.png", "rel_2x": "02_HD_1280x720/07_Underworld_Ghosts_Tombs/BB07-05_Iron_Horned_Ghost_Gate_Entrance.png", "rel_3x": "03_FullHD_1920x1080/07_Underworld_Ghosts_Tombs/BB07-05_Iron_Horned_Ghost_Gate_Entrance.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB07-05_Iron_Horned_Ghost_Gate_Entrance.png"}, {"id": "BB07-06", "biome_index": 7, "biome_dir": "07_Underworld_Ghosts_Tombs", "name_en": "King Yama Underworld Judgment Court", "lighting_mood": "solemn-underworld", "time_of_day": "interior", "palette_family": "obsidian-emerald-crimson", "is_boss_arena": true, "tags": "xianxia,yama,court,underworld,boss", "filename": "BB07-06_King_Yama_Underworld_Judgment_Court.png", "rel_native": "../01_Native_640x360/07_Underworld_Ghosts_Tombs/BB07-06_King_Yama_Underworld_Judgment_Court.png", "rel_2x": "02_HD_1280x720/07_Underworld_Ghosts_Tombs/BB07-06_King_Yama_Underworld_Judgment_Court.png", "rel_3x": "03_FullHD_1920x1080/07_Underworld_Ghosts_Tombs/BB07-06_King_Yama_Underworld_Judgment_Court.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB07-06_King_Yama_Underworld_Judgment_Court.png"}, {"id": "BB07-07", "biome_index": 7, "biome_dir": "07_Underworld_Ghosts_Tombs", "name_en": "Fog-Bound Stone Stele Forest", "lighting_mood": "foggy-eerie", "time_of_day": "dusk", "palette_family": "grey-sage-indigo", "is_boss_arena": false, "tags": "wuxia,steles,fog,graveyard,forest", "filename": "BB07-07_Fog_Bound_Stone_Stele_Forest.png", "rel_native": "../01_Native_640x360/07_Underworld_Ghosts_Tombs/BB07-07_Fog_Bound_Stone_Stele_Forest.png", "rel_2x": "02_HD_1280x720/07_Underworld_Ghosts_Tombs/BB07-07_Fog_Bound_Stone_Stele_Forest.png", "rel_3x": "03_FullHD_1920x1080/07_Underworld_Ghosts_Tombs/BB07-07_Fog_Bound_Stone_Stele_Forest.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB07-07_Fog_Bound_Stone_Stele_Forest.png"}, {"id": "BB07-08", "biome_index": 7, "biome_dir": "07_Underworld_Ghosts_Tombs", "name_en": "Talisman-Sealed Haunted Mansion Hall", "lighting_mood": "haunted-moonlit", "time_of_day": "night", "palette_family": "navy-mahogany-ochre", "is_boss_arena": false, "tags": "wuxia,haunted,mansion,talisman,jiangshi", "filename": "BB07-08_Talisman_Sealed_Haunted_Mansion_Hall.png", "rel_native": "../01_Native_640x360/07_Underworld_Ghosts_Tombs/BB07-08_Talisman_Sealed_Haunted_Mansion_Hall.png", "rel_2x": "02_HD_1280x720/07_Underworld_Ghosts_Tombs/BB07-08_Talisman_Sealed_Haunted_Mansion_Hall.png", "rel_3x": "03_FullHD_1920x1080/07_Underworld_Ghosts_Tombs/BB07-08_Talisman_Sealed_Haunted_Mansion_Hall.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB07-08_Talisman_Sealed_Haunted_Mansion_Hall.png"}, {"id": "BB07-09", "biome_index": 7, "biome_dir": "07_Underworld_Ghosts_Tombs", "name_en": "Jiangshi Cursed Coffin Crypt", "lighting_mood": "cold-crypt", "time_of_day": "interior", "palette_family": "slate-blue-burgundy", "is_boss_arena": false, "tags": "wuxia,jiangshi,coffin,crypt,vampire", "filename": "BB07-09_Jiangshi_Cursed_Coffin_Crypt.png", "rel_native": "../01_Native_640x360/07_Underworld_Ghosts_Tombs/BB07-09_Jiangshi_Cursed_Coffin_Crypt.png", "rel_2x": "02_HD_1280x720/07_Underworld_Ghosts_Tombs/BB07-09_Jiangshi_Cursed_Coffin_Crypt.png", "rel_3x": "03_FullHD_1920x1080/07_Underworld_Ghosts_Tombs/BB07-09_Jiangshi_Cursed_Coffin_Crypt.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB07-09_Jiangshi_Cursed_Coffin_Crypt.png"}, {"id": "BB07-10", "biome_index": 7, "biome_dir": "07_Underworld_Ghosts_Tombs", "name_en": "Red Spider-Lily Yellow Springs Path", "lighting_mood": "melancholic-underworld", "time_of_day": "twilight", "palette_family": "indigo-scarlet-charcoal", "is_boss_arena": false, "tags": "xianxia,spider-lily,underworld,huangquan,flowers", "filename": "BB07-10_Red_Spider_Lily_Yellow_Springs_Path.png", "rel_native": "../01_Native_640x360/07_Underworld_Ghosts_Tombs/BB07-10_Red_Spider_Lily_Yellow_Springs_Path.png", "rel_2x": "02_HD_1280x720/07_Underworld_Ghosts_Tombs/BB07-10_Red_Spider_Lily_Yellow_Springs_Path.png", "rel_3x": "03_FullHD_1920x1080/07_Underworld_Ghosts_Tombs/BB07-10_Red_Spider_Lily_Yellow_Springs_Path.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB07-10_Red_Spider_Lily_Yellow_Springs_Path.png"}, {"id": "BB08-01", "biome_index": 8, "biome_dir": "08_Spirit_Beasts_Ancient_Ruins", "name_en": "Qingqiu Nine-Tail Fox Blossom Valley", "lighting_mood": "enchanted-twilight", "time_of_day": "twilight", "palette_family": "lavender-jade-magenta", "is_boss_arena": false, "tags": "xianxia,qingqiu,fox,blossom,yao", "filename": "BB08-01_Qingqiu_Nine_Tail_Fox_Blossom_Valley.png", "rel_native": "../01_Native_640x360/08_Spirit_Beasts_Ancient_Ruins/BB08-01_Qingqiu_Nine_Tail_Fox_Blossom_Valley.png", "rel_2x": "02_HD_1280x720/08_Spirit_Beasts_Ancient_Ruins/BB08-01_Qingqiu_Nine_Tail_Fox_Blossom_Valley.png", "rel_3x": "03_FullHD_1920x1080/08_Spirit_Beasts_Ancient_Ruins/BB08-01_Qingqiu_Nine_Tail_Fox_Blossom_Valley.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB08-01_Qingqiu_Nine_Tail_Fox_Blossom_Valley.png"}, {"id": "BB08-02", "biome_index": 8, "biome_dir": "08_Spirit_Beasts_Ancient_Ruins", "name_en": "Ancient Flood-Dragon Grotto Cavern", "lighting_mood": "deep-grotto", "time_of_day": "interior", "palette_family": "navy-teal-slate", "is_boss_arena": true, "tags": "xianxia,dragon,grotto,cavern,boss", "filename": "BB08-02_Ancient_Flood_Dragon_Grotto_Cavern.png", "rel_native": "../01_Native_640x360/08_Spirit_Beasts_Ancient_Ruins/BB08-02_Ancient_Flood_Dragon_Grotto_Cavern.png", "rel_2x": "02_HD_1280x720/08_Spirit_Beasts_Ancient_Ruins/BB08-02_Ancient_Flood_Dragon_Grotto_Cavern.png", "rel_3x": "03_FullHD_1920x1080/08_Spirit_Beasts_Ancient_Ruins/BB08-02_Ancient_Flood_Dragon_Grotto_Cavern.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB08-02_Ancient_Flood_Dragon_Grotto_Cavern.png"}, {"id": "BB08-03", "biome_index": 8, "biome_dir": "08_Spirit_Beasts_Ancient_Ruins", "name_en": "Bioluminescent Spirit Mushroom Woods", "lighting_mood": "bioluminescent-forest", "time_of_day": "night", "palette_family": "indigo-cyan-amber", "is_boss_arena": false, "tags": "xianxia,mushroom,forest,bioluminescent,yao", "filename": "BB08-03_Bioluminescent_Spirit_Mushroom_Woods.png", "rel_native": "../01_Native_640x360/08_Spirit_Beasts_Ancient_Ruins/BB08-03_Bioluminescent_Spirit_Mushroom_Woods.png", "rel_2x": "02_HD_1280x720/08_Spirit_Beasts_Ancient_Ruins/BB08-03_Bioluminescent_Spirit_Mushroom_Woods.png", "rel_3x": "03_FullHD_1920x1080/08_Spirit_Beasts_Ancient_Ruins/BB08-03_Bioluminescent_Spirit_Mushroom_Woods.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB08-03_Bioluminescent_Spirit_Mushroom_Woods.png"}, {"id": "BB08-04", "biome_index": 8, "biome_dir": "08_Spirit_Beasts_Ancient_Ruins", "name_en": "Four Sacred Beasts Totem Temple", "lighting_mood": "ancient-sacred", "time_of_day": "afternoon", "palette_family": "sandstone-jade-gold", "is_boss_arena": true, "tags": "xianxia,four-beasts,temple,ruins,boss", "filename": "BB08-04_Four_Sacred_Beasts_Totem_Temple.png", "rel_native": "../01_Native_640x360/08_Spirit_Beasts_Ancient_Ruins/BB08-04_Four_Sacred_Beasts_Totem_Temple.png", "rel_2x": "02_HD_1280x720/08_Spirit_Beasts_Ancient_Ruins/BB08-04_Four_Sacred_Beasts_Totem_Temple.png", "rel_3x": "03_FullHD_1920x1080/08_Spirit_Beasts_Ancient_Ruins/BB08-04_Four_Sacred_Beasts_Totem_Temple.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB08-04_Four_Sacred_Beasts_Totem_Temple.png"}, {"id": "BB08-05", "biome_index": 8, "biome_dir": "08_Spirit_Beasts_Ancient_Ruins", "name_en": "Mossy Primordial Rune Ruin Plaza", "lighting_mood": "mystic-morning", "time_of_day": "morning", "palette_family": "moss-stone-cyan", "is_boss_arena": false, "tags": "xianxia,ruins,array,formation,ancient", "filename": "BB08-05_Mossy_Primordial_Rune_Ruin_Plaza.png", "rel_native": "../01_Native_640x360/08_Spirit_Beasts_Ancient_Ruins/BB08-05_Mossy_Primordial_Rune_Ruin_Plaza.png", "rel_2x": "02_HD_1280x720/08_Spirit_Beasts_Ancient_Ruins/BB08-05_Mossy_Primordial_Rune_Ruin_Plaza.png", "rel_3x": "03_FullHD_1920x1080/08_Spirit_Beasts_Ancient_Ruins/BB08-05_Mossy_Primordial_Rune_Ruin_Plaza.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB08-05_Mossy_Primordial_Rune_Ruin_Plaza.png"}, {"id": "BB08-06", "biome_index": 8, "biome_dir": "08_Spirit_Beasts_Ancient_Ruins", "name_en": "Thousand-Year Sacred Spirit Tree", "lighting_mood": "sacred-dawn", "time_of_day": "dawn", "palette_family": "emerald-gold-bark", "is_boss_arena": false, "tags": "xianxia,spirit-tree,sacred,forest,yao", "filename": "BB08-06_Thousand_Year_Sacred_Spirit_Tree.png", "rel_native": "../01_Native_640x360/08_Spirit_Beasts_Ancient_Ruins/BB08-06_Thousand_Year_Sacred_Spirit_Tree.png", "rel_2x": "02_HD_1280x720/08_Spirit_Beasts_Ancient_Ruins/BB08-06_Thousand_Year_Sacred_Spirit_Tree.png", "rel_3x": "03_FullHD_1920x1080/08_Spirit_Beasts_Ancient_Ruins/BB08-06_Thousand_Year_Sacred_Spirit_Tree.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB08-06_Thousand_Year_Sacred_Spirit_Tree.png"}, {"id": "BB08-07", "biome_index": 8, "biome_dir": "08_Spirit_Beasts_Ancient_Ruins", "name_en": "Mist-Veiled Dragon Sovereign Marsh", "lighting_mood": "moody-swamp", "time_of_day": "day", "palette_family": "sage-umber-teal", "is_boss_arena": false, "tags": "xianxia,marsh,swamp,dragon,mist", "filename": "BB08-07_Mist_Veiled_Dragon_Sovereign_Marsh.png", "rel_native": "../01_Native_640x360/08_Spirit_Beasts_Ancient_Ruins/BB08-07_Mist_Veiled_Dragon_Sovereign_Marsh.png", "rel_2x": "02_HD_1280x720/08_Spirit_Beasts_Ancient_Ruins/BB08-07_Mist_Veiled_Dragon_Sovereign_Marsh.png", "rel_3x": "03_FullHD_1920x1080/08_Spirit_Beasts_Ancient_Ruins/BB08-07_Mist_Veiled_Dragon_Sovereign_Marsh.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB08-07_Mist_Veiled_Dragon_Sovereign_Marsh.png"}, {"id": "BB08-08", "biome_index": 8, "biome_dir": "08_Spirit_Beasts_Ancient_Ruins", "name_en": "Leviathan Ribcage Fossil Canyon", "lighting_mood": "arid-epic", "time_of_day": "afternoon", "palette_family": "ochre-ivory-terracotta", "is_boss_arena": false, "tags": "xianxia,fossil,canyon,shanhaijing,beast", "filename": "BB08-08_Leviathan_Ribcage_Fossil_Canyon.png", "rel_native": "../01_Native_640x360/08_Spirit_Beasts_Ancient_Ruins/BB08-08_Leviathan_Ribcage_Fossil_Canyon.png", "rel_2x": "02_HD_1280x720/08_Spirit_Beasts_Ancient_Ruins/BB08-08_Leviathan_Ribcage_Fossil_Canyon.png", "rel_3x": "03_FullHD_1920x1080/08_Spirit_Beasts_Ancient_Ruins/BB08-08_Leviathan_Ribcage_Fossil_Canyon.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB08-08_Leviathan_Ribcage_Fossil_Canyon.png"}, {"id": "BB08-09", "biome_index": 8, "biome_dir": "08_Spirit_Beasts_Ancient_Ruins", "name_en": "Prismatic Spirit-Stone Crystal Cave", "lighting_mood": "crystalline-mystic", "time_of_day": "interior", "palette_family": "amethyst-cyan-gold", "is_boss_arena": false, "tags": "xianxia,crystal,cave,spirit-stone,mine", "filename": "BB08-09_Prismatic_Spirit_Stone_Crystal_Cave.png", "rel_native": "../01_Native_640x360/08_Spirit_Beasts_Ancient_Ruins/BB08-09_Prismatic_Spirit_Stone_Crystal_Cave.png", "rel_2x": "02_HD_1280x720/08_Spirit_Beasts_Ancient_Ruins/BB08-09_Prismatic_Spirit_Stone_Crystal_Cave.png", "rel_3x": "03_FullHD_1920x1080/08_Spirit_Beasts_Ancient_Ruins/BB08-09_Prismatic_Spirit_Stone_Crystal_Cave.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB08-09_Prismatic_Spirit_Stone_Crystal_Cave.png"}, {"id": "BB08-10", "biome_index": 8, "biome_dir": "08_Spirit_Beasts_Ancient_Ruins", "name_en": "Primordial Beast Summoning Sanctuary", "lighting_mood": "eclipse-epic", "time_of_day": "eclipse", "palette_family": "gold-indigo-charcoal", "is_boss_arena": true, "tags": "xianxia,sanctuary,eclipse,summoning,boss", "filename": "BB08-10_Primordial_Beast_Summoning_Sanctuary.png", "rel_native": "../01_Native_640x360/08_Spirit_Beasts_Ancient_Ruins/BB08-10_Primordial_Beast_Summoning_Sanctuary.png", "rel_2x": "02_HD_1280x720/08_Spirit_Beasts_Ancient_Ruins/BB08-10_Primordial_Beast_Summoning_Sanctuary.png", "rel_3x": "03_FullHD_1920x1080/08_Spirit_Beasts_Ancient_Ruins/BB08-10_Primordial_Beast_Summoning_Sanctuary.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB08-10_Primordial_Beast_Summoning_Sanctuary.png"}, {"id": "BB09-01", "biome_index": 9, "biome_dir": "09_Silk_Road_Steppe_Snow", "name_en": "Windswept Desert Sandstorm Dunes", "lighting_mood": "hot-desert", "time_of_day": "day", "palette_family": "ochre-amber-cerulean", "is_boss_arena": false, "tags": "wuxia,silk-road,desert,dunes,sandstorm", "filename": "BB09-01_Windswept_Desert_Sandstorm_Dunes.png", "rel_native": "../01_Native_640x360/09_Silk_Road_Steppe_Snow/BB09-01_Windswept_Desert_Sandstorm_Dunes.png", "rel_2x": "02_HD_1280x720/09_Silk_Road_Steppe_Snow/BB09-01_Windswept_Desert_Sandstorm_Dunes.png", "rel_3x": "03_FullHD_1920x1080/09_Silk_Road_Steppe_Snow/BB09-01_Windswept_Desert_Sandstorm_Dunes.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB09-01_Windswept_Desert_Sandstorm_Dunes.png"}, {"id": "BB09-02", "biome_index": 9, "biome_dir": "09_Silk_Road_Steppe_Snow", "name_en": "Crescent Moon Starry Desert Oasis", "lighting_mood": "cool-desert-night", "time_of_day": "night", "palette_family": "sapphire-teal-sand", "is_boss_arena": false, "tags": "wuxia,oasis,desert,night,stars", "filename": "BB09-02_Crescent_Moon_Starry_Desert_Oasis.png", "rel_native": "../01_Native_640x360/09_Silk_Road_Steppe_Snow/BB09-02_Crescent_Moon_Starry_Desert_Oasis.png", "rel_2x": "02_HD_1280x720/09_Silk_Road_Steppe_Snow/BB09-02_Crescent_Moon_Starry_Desert_Oasis.png", "rel_3x": "03_FullHD_1920x1080/09_Silk_Road_Steppe_Snow/BB09-02_Crescent_Moon_Starry_Desert_Oasis.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB09-02_Crescent_Moon_Starry_Desert_Oasis.png"}, {"id": "BB09-03", "biome_index": 9, "biome_dir": "09_Silk_Road_Steppe_Snow", "name_en": "Sunken Loulan Sandstone City Ruins", "lighting_mood": "golden-arid", "time_of_day": "afternoon", "palette_family": "terracotta-sand-slate", "is_boss_arena": false, "tags": "wuxia,loulan,ruins,desert,silk-road", "filename": "BB09-03_Sunken_Loulan_Sandstone_City_Ruins.png", "rel_native": "../01_Native_640x360/09_Silk_Road_Steppe_Snow/BB09-03_Sunken_Loulan_Sandstone_City_Ruins.png", "rel_2x": "02_HD_1280x720/09_Silk_Road_Steppe_Snow/BB09-03_Sunken_Loulan_Sandstone_City_Ruins.png", "rel_3x": "03_FullHD_1920x1080/09_Silk_Road_Steppe_Snow/BB09-03_Sunken_Loulan_Sandstone_City_Ruins.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB09-03_Sunken_Loulan_Sandstone_City_Ruins.png"}, {"id": "BB09-04", "biome_index": 9, "biome_dir": "09_Silk_Road_Steppe_Snow", "name_en": "Dunhuang Painted Cliffside Buddha Grottoes", "lighting_mood": "bright-western", "time_of_day": "day", "palette_family": "ochre-cobalt-vermilion", "is_boss_arena": false, "tags": "wuxia,dunhuang,grotto,silk-road,cliff", "filename": "BB09-04_Dunhuang_Painted_Cliffside_Buddha_Grottoes.png", "rel_native": "../01_Native_640x360/09_Silk_Road_Steppe_Snow/BB09-04_Dunhuang_Painted_Cliffside_Buddha_Grottoes.png", "rel_2x": "02_HD_1280x720/09_Silk_Road_Steppe_Snow/BB09-04_Dunhuang_Painted_Cliffside_Buddha_Grottoes.png", "rel_3x": "03_FullHD_1920x1080/09_Silk_Road_Steppe_Snow/BB09-04_Dunhuang_Painted_Cliffside_Buddha_Grottoes.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB09-04_Dunhuang_Painted_Cliffside_Buddha_Grottoes.png"}, {"id": "BB09-05", "biome_index": 9, "biome_dir": "09_Silk_Road_Steppe_Snow", "name_en": "Northern Steppe Nomadic Yurt Camp", "lighting_mood": "open-steppe", "time_of_day": "day", "palette_family": "sage-cream-azure", "is_boss_arena": false, "tags": "wuxia,steppe,nomad,yurt,grassland", "filename": "BB09-05_Northern_Steppe_Nomadic_Yurt_Camp.png", "rel_native": "../01_Native_640x360/09_Silk_Road_Steppe_Snow/BB09-05_Northern_Steppe_Nomadic_Yurt_Camp.png", "rel_2x": "02_HD_1280x720/09_Silk_Road_Steppe_Snow/BB09-05_Northern_Steppe_Nomadic_Yurt_Camp.png", "rel_3x": "03_FullHD_1920x1080/09_Silk_Road_Steppe_Snow/BB09-05_Northern_Steppe_Nomadic_Yurt_Camp.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB09-05_Northern_Steppe_Nomadic_Yurt_Camp.png"}, {"id": "BB09-06", "biome_index": 9, "biome_dir": "09_Silk_Road_Steppe_Snow", "name_en": "Frozen Tianshan Snowy Summit Ridge", "lighting_mood": "crisp-alpine", "time_of_day": "day", "palette_family": "ice-cobalt-charcoal", "is_boss_arena": false, "tags": "wuxia,xianxia,tianshan,snow,summit", "filename": "BB09-06_Frozen_Tianshan_Snowy_Summit_Ridge.png", "rel_native": "../01_Native_640x360/09_Silk_Road_Steppe_Snow/BB09-06_Frozen_Tianshan_Snowy_Summit_Ridge.png", "rel_2x": "02_HD_1280x720/09_Silk_Road_Steppe_Snow/BB09-06_Frozen_Tianshan_Snowy_Summit_Ridge.png", "rel_3x": "03_FullHD_1920x1080/09_Silk_Road_Steppe_Snow/BB09-06_Frozen_Tianshan_Snowy_Summit_Ridge.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB09-06_Frozen_Tianshan_Snowy_Summit_Ridge.png"}, {"id": "BB09-07", "biome_index": 9, "biome_dir": "09_Silk_Road_Steppe_Snow", "name_en": "Crystal Glacier Gorge Ice Bridge", "lighting_mood": "icy-crisp", "time_of_day": "day", "palette_family": "cyan-white-navy", "is_boss_arena": false, "tags": "xianxia,glacier,ice,bridge,snow", "filename": "BB09-07_Crystal_Glacier_Gorge_Ice_Bridge.png", "rel_native": "../01_Native_640x360/09_Silk_Road_Steppe_Snow/BB09-07_Crystal_Glacier_Gorge_Ice_Bridge.png", "rel_2x": "02_HD_1280x720/09_Silk_Road_Steppe_Snow/BB09-07_Crystal_Glacier_Gorge_Ice_Bridge.png", "rel_3x": "03_FullHD_1920x1080/09_Silk_Road_Steppe_Snow/BB09-07_Crystal_Glacier_Gorge_Ice_Bridge.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB09-07_Crystal_Glacier_Gorge_Ice_Bridge.png"}, {"id": "BB09-08", "biome_index": 9, "biome_dir": "09_Silk_Road_Steppe_Snow", "name_en": "Aurora Borealis Frozen Mirror Lake", "lighting_mood": "aurora-night", "time_of_day": "night", "palette_family": "navy-emerald-violet", "is_boss_arena": false, "tags": "xianxia,aurora,frozen-lake,night,snow", "filename": "BB09-08_Aurora_Borealis_Frozen_Mirror_Lake.png", "rel_native": "../01_Native_640x360/09_Silk_Road_Steppe_Snow/BB09-08_Aurora_Borealis_Frozen_Mirror_Lake.png", "rel_2x": "02_HD_1280x720/09_Silk_Road_Steppe_Snow/BB09-08_Aurora_Borealis_Frozen_Mirror_Lake.png", "rel_3x": "03_FullHD_1920x1080/09_Silk_Road_Steppe_Snow/BB09-08_Aurora_Borealis_Frozen_Mirror_Lake.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB09-08_Aurora_Borealis_Frozen_Mirror_Lake.png"}, {"id": "BB09-09", "biome_index": 9, "biome_dir": "09_Silk_Road_Steppe_Snow", "name_en": "Snowbound Frontier Watchtower Camp", "lighting_mood": "frontier-dusk", "time_of_day": "dusk", "palette_family": "steel-snow-ember", "is_boss_arena": false, "tags": "wuxia,frontier,watchtower,snow,camp", "filename": "BB09-09_Snowbound_Frontier_Watchtower_Camp.png", "rel_native": "../01_Native_640x360/09_Silk_Road_Steppe_Snow/BB09-09_Snowbound_Frontier_Watchtower_Camp.png", "rel_2x": "02_HD_1280x720/09_Silk_Road_Steppe_Snow/BB09-09_Snowbound_Frontier_Watchtower_Camp.png", "rel_3x": "03_FullHD_1920x1080/09_Silk_Road_Steppe_Snow/BB09-09_Snowbound_Frontier_Watchtower_Camp.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB09-09_Snowbound_Frontier_Watchtower_Camp.png"}, {"id": "BB09-10", "biome_index": 9, "biome_dir": "09_Silk_Road_Steppe_Snow", "name_en": "Cliffside Ice-Carved Frontier Bastion", "lighting_mood": "stormy-alpine", "time_of_day": "dusk", "palette_family": "slate-ice-indigo", "is_boss_arena": true, "tags": "wuxia,bastion,snow,fortress,boss", "filename": "BB09-10_Cliffside_Ice_Carved_Frontier_Bastion.png", "rel_native": "../01_Native_640x360/09_Silk_Road_Steppe_Snow/BB09-10_Cliffside_Ice_Carved_Frontier_Bastion.png", "rel_2x": "02_HD_1280x720/09_Silk_Road_Steppe_Snow/BB09-10_Cliffside_Ice_Carved_Frontier_Bastion.png", "rel_3x": "03_FullHD_1920x1080/09_Silk_Road_Steppe_Snow/BB09-10_Cliffside_Ice_Carved_Frontier_Bastion.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB09-10_Cliffside_Ice_Carved_Frontier_Bastion.png"}, {"id": "BB10-01", "biome_index": 10, "biome_dir": "10_Battlefields_Boss_Arenas", "name_en": "Smoke-Filled Torn-Banner Ancient Battlefield", "lighting_mood": "war-sunset", "time_of_day": "sunset", "palette_family": "umber-crimson-amber", "is_boss_arena": true, "tags": "wuxia,battlefield,war,banners,boss", "filename": "BB10-01_Smoke_Filled_Torn_Banner_Ancient_Battlefield.png", "rel_native": "../01_Native_640x360/10_Battlefields_Boss_Arenas/BB10-01_Smoke_Filled_Torn_Banner_Ancient_Battlefield.png", "rel_2x": "02_HD_1280x720/10_Battlefields_Boss_Arenas/BB10-01_Smoke_Filled_Torn_Banner_Ancient_Battlefield.png", "rel_3x": "03_FullHD_1920x1080/10_Battlefields_Boss_Arenas/BB10-01_Smoke_Filled_Torn_Banner_Ancient_Battlefield.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB10-01_Smoke_Filled_Torn_Banner_Ancient_Battlefield.png"}, {"id": "BB10-02", "biome_index": 10, "biome_dir": "10_Battlefields_Boss_Arenas", "name_en": "Storm-Tossed War Junk Wooden Deck", "lighting_mood": "ocean-storm", "time_of_day": "storm", "palette_family": "navy-teak-slate", "is_boss_arena": true, "tags": "wuxia,naval,ship,storm,boss", "filename": "BB10-02_Storm_Tossed_War_Junk_Wooden_Deck.png", "rel_native": "../01_Native_640x360/10_Battlefields_Boss_Arenas/BB10-02_Storm_Tossed_War_Junk_Wooden_Deck.png", "rel_2x": "02_HD_1280x720/10_Battlefields_Boss_Arenas/BB10-02_Storm_Tossed_War_Junk_Wooden_Deck.png", "rel_3x": "03_FullHD_1920x1080/10_Battlefields_Boss_Arenas/BB10-02_Storm_Tossed_War_Junk_Wooden_Deck.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB10-02_Storm_Tossed_War_Junk_Wooden_Deck.png"}, {"id": "BB10-03", "biome_index": 10, "biome_dir": "10_Battlefields_Boss_Arenas", "name_en": "East Sea Crashing-Wave Reef Island", "lighting_mood": "coastal-dramatic", "time_of_day": "day", "palette_family": "basalt-teal-foam", "is_boss_arena": true, "tags": "wuxia,xianxia,sea,reef,waves,boss", "filename": "BB10-03_East_Sea_Crashing_Wave_Reef_Island.png", "rel_native": "../01_Native_640x360/10_Battlefields_Boss_Arenas/BB10-03_East_Sea_Crashing_Wave_Reef_Island.png", "rel_2x": "02_HD_1280x720/10_Battlefields_Boss_Arenas/BB10-03_East_Sea_Crashing_Wave_Reef_Island.png", "rel_3x": "03_FullHD_1920x1080/10_Battlefields_Boss_Arenas/BB10-03_East_Sea_Crashing_Wave_Reef_Island.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB10-03_East_Sea_Crashing_Wave_Reef_Island.png"}, {"id": "BB10-04", "biome_index": 10, "biome_dir": "10_Battlefields_Boss_Arenas", "name_en": "Heavenly Tribulation Lightning Peak", "lighting_mood": "final-boss-tempest", "time_of_day": "storm", "palette_family": "indigo-violet-gold", "is_boss_arena": true, "tags": "xianxia,final-boss,lightning,peak,boss", "filename": "BB10-04_Heavenly_Tribulation_Lightning_Peak.png", "rel_native": "../01_Native_640x360/10_Battlefields_Boss_Arenas/BB10-04_Heavenly_Tribulation_Lightning_Peak.png", "rel_2x": "02_HD_1280x720/10_Battlefields_Boss_Arenas/BB10-04_Heavenly_Tribulation_Lightning_Peak.png", "rel_3x": "03_FullHD_1920x1080/10_Battlefields_Boss_Arenas/BB10-04_Heavenly_Tribulation_Lightning_Peak.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB10-04_Heavenly_Tribulation_Lightning_Peak.png"}, {"id": "BB10-05", "biome_index": 10, "biome_dir": "10_Battlefields_Boss_Arenas", "name_en": "Myriad-Swords Returning Formation Array", "lighting_mood": "heroic-xianxia", "time_of_day": "dawn", "palette_family": "azure-ivory-gold", "is_boss_arena": true, "tags": "xianxia,sword-array,formation,boss", "filename": "BB10-05_Myriad_Swords_Returning_Formation_Array.png", "rel_native": "../01_Native_640x360/10_Battlefields_Boss_Arenas/BB10-05_Myriad_Swords_Returning_Formation_Array.png", "rel_2x": "02_HD_1280x720/10_Battlefields_Boss_Arenas/BB10-05_Myriad_Swords_Returning_Formation_Array.png", "rel_3x": "03_FullHD_1920x1080/10_Battlefields_Boss_Arenas/BB10-05_Myriad_Swords_Returning_Formation_Array.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB10-05_Myriad_Swords_Returning_Formation_Array.png"}, {"id": "BB10-06", "biome_index": 10, "biome_dir": "10_Battlefields_Boss_Arenas", "name_en": "Coral-Pillared Dragon King Abyssal Palace", "lighting_mood": "underwater-royal", "time_of_day": "interior", "palette_family": "aqua-cobalt-coral", "is_boss_arena": true, "tags": "xianxia,underwater,dragon-king,palace,boss", "filename": "BB10-06_Coral_Pillared_Dragon_King_Abyssal_Palace.png", "rel_native": "../01_Native_640x360/10_Battlefields_Boss_Arenas/BB10-06_Coral_Pillared_Dragon_King_Abyssal_Palace.png", "rel_2x": "02_HD_1280x720/10_Battlefields_Boss_Arenas/BB10-06_Coral_Pillared_Dragon_King_Abyssal_Palace.png", "rel_3x": "03_FullHD_1920x1080/10_Battlefields_Boss_Arenas/BB10-06_Coral_Pillared_Dragon_King_Abyssal_Palace.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB10-06_Coral_Pillared_Dragon_King_Abyssal_Palace.png"}, {"id": "BB10-07", "biome_index": 10, "biome_dir": "10_Battlefields_Boss_Arenas", "name_en": "Burning Siege-Night City Battlements", "lighting_mood": "siege-firelight", "time_of_day": "night", "palette_family": "charcoal-orange-crimson", "is_boss_arena": true, "tags": "wuxia,siege,city-wall,fire,night,boss", "filename": "BB10-07_Burning_Siege_Night_City_Battlements.png", "rel_native": "../01_Native_640x360/10_Battlefields_Boss_Arenas/BB10-07_Burning_Siege_Night_City_Battlements.png", "rel_2x": "02_HD_1280x720/10_Battlefields_Boss_Arenas/BB10-07_Burning_Siege_Night_City_Battlements.png", "rel_3x": "03_FullHD_1920x1080/10_Battlefields_Boss_Arenas/BB10-07_Burning_Siege_Night_City_Battlements.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB10-07_Burning_Siege_Night_City_Battlements.png"}, {"id": "BB10-08", "biome_index": 10, "biome_dir": "10_Battlefields_Boss_Arenas", "name_en": "Shattered Celestial Void Rift Platform", "lighting_mood": "astral-void", "time_of_day": "interior", "palette_family": "black-violet-cyan", "is_boss_arena": true, "tags": "xianxia,void,rift,dimensional,boss", "filename": "BB10-08_Shattered_Celestial_Void_Rift_Platform.png", "rel_native": "../01_Native_640x360/10_Battlefields_Boss_Arenas/BB10-08_Shattered_Celestial_Void_Rift_Platform.png", "rel_2x": "02_HD_1280x720/10_Battlefields_Boss_Arenas/BB10-08_Shattered_Celestial_Void_Rift_Platform.png", "rel_3x": "03_FullHD_1920x1080/10_Battlefields_Boss_Arenas/BB10-08_Shattered_Celestial_Void_Rift_Platform.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB10-08_Shattered_Celestial_Void_Rift_Platform.png"}, {"id": "BB10-09", "biome_index": 10, "biome_dir": "10_Battlefields_Boss_Arenas", "name_en": "Summit of the Demon-Suppressing Pagoda", "lighting_mood": "high-altitude-night", "time_of_day": "night", "palette_family": "indigo-bronze-silver", "is_boss_arena": true, "tags": "xianxia,pagoda,rooftop,demon-tower,boss", "filename": "BB10-09_Summit_of_the_Demon_Suppressing_Pagoda.png", "rel_native": "../01_Native_640x360/10_Battlefields_Boss_Arenas/BB10-09_Summit_of_the_Demon_Suppressing_Pagoda.png", "rel_2x": "02_HD_1280x720/10_Battlefields_Boss_Arenas/BB10-09_Summit_of_the_Demon_Suppressing_Pagoda.png", "rel_3x": "03_FullHD_1920x1080/10_Battlefields_Boss_Arenas/BB10-09_Summit_of_the_Demon_Suppressing_Pagoda.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB10-09_Summit_of_the_Demon_Suppressing_Pagoda.png"}, {"id": "BB10-10", "biome_index": 10, "biome_dir": "10_Battlefields_Boss_Arenas", "name_en": "Sunset Life-or-Death Duel Cliff Edge", "lighting_mood": "iconic-duel-sunset", "time_of_day": "sunset", "palette_family": "crimson-gold-indigo", "is_boss_arena": true, "tags": "wuxia,cliff,sunset,duel,finale,boss", "filename": "BB10-10_Sunset_Life_or_Death_Duel_Cliff_Edge.png", "rel_native": "../01_Native_640x360/10_Battlefields_Boss_Arenas/BB10-10_Sunset_Life_or_Death_Duel_Cliff_Edge.png", "rel_2x": "02_HD_1280x720/10_Battlefields_Boss_Arenas/BB10-10_Sunset_Life_or_Death_Duel_Cliff_Edge.png", "rel_3x": "03_FullHD_1920x1080/10_Battlefields_Boss_Arenas/BB10-10_Sunset_Life_or_Death_Duel_Cliff_Edge.png", "rel_rm": "04_RPGMaker_MV_MZ_1000x740/img/battlebacks1/BB10-10_Sunset_Life_or_Death_Duel_Cliff_Edge.png"}];
+const BIOME_LABELS = {"1": "01 · Jianghu Towns & Inns", "2": "02 · Bamboo Forests & Wilds", "3": "03 · Orthodox Sects & Temples", "4": "04 · Immortal Realms & Clouds", "5": "05 · Imperial Court & Palaces", "6": "06 · Demonic Cult & Blood Lands", "7": "07 · Underworld & Tombs", "8": "08 · Spirit Beasts & Ruins", "9": "09 · Silk Road, Steppe & Snow", "10": "10 · Battlefields & Boss Arenas"};
+
+const state = {
+  biome: "all",
+  time: "all",
+  bossOnly: false,
+  search: "",
+  filtered: [],
+  activeIdx: -1,
+  zoom: "fit",
+  guides: false,
+  dummies: false,
+  sprites: [],
+  selectedUid: null,
+  nextUid: 1
+};
+
+const gridEl = document.getElementById("grid");
+const emptyEl = document.getElementById("emptyMsg");
+const countPill = document.getElementById("countPill");
+const biomeTabsEl = document.getElementById("biomeTabs");
+const timeSelect = document.getElementById("timeSelect");
+const searchInput = document.getElementById("searchInput");
+const bossToggle = document.getElementById("bossToggle");
+
+const modalBackdrop = document.getElementById("modalBackdrop");
+const modalTitle = document.getElementById("modalTitle");
+const modalMeta = document.getElementById("modalMeta");
+const modalPaths = document.getElementById("modalPaths");
+const stageBox = document.getElementById("stageBox");
+const stageBg = document.getElementById("stageBg");
+const guidesOverlay = document.getElementById("guidesOverlay");
+const spriteLayer = document.getElementById("spriteLayer");
+const selControls = document.getElementById("selControls");
+const scaleSlider = document.getElementById("scaleSlider");
+const scaleReadout = document.getElementById("scaleReadout");
+const clearSpritesBtn = document.getElementById("clearSpritesBtn");
+
+function initFilters() {
+  const counts = {};
+  const times = new Set();
+  for (const s of SCENES) {
+    counts[s.biome_index] = (counts[s.biome_index] || 0) + 1;
+    times.add(s.time_of_day);
+  }
+  const allBtn = document.createElement("button");
+  allBtn.className = "tab active";
+  allBtn.textContent = `All (${SCENES.length})`;
+  allBtn.dataset.biome = "all";
+  biomeTabsEl.appendChild(allBtn);
+
+  for (const key of Object.keys(BIOME_LABELS).sort((a, b) => Number(a) - Number(b))) {
+    const cnt = counts[key] || 0;
+    if (cnt === 0) continue;
+    const btn = document.createElement("button");
+    btn.className = "tab";
+    btn.dataset.biome = key;
+    btn.textContent = `${BIOME_LABELS[key]} (${cnt})`;
+    biomeTabsEl.appendChild(btn);
+  }
+  biomeTabsEl.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-biome]");
+    if (!btn) return;
+    state.biome = btn.dataset.biome;
+    for (const el of biomeTabsEl.querySelectorAll("button")) el.classList.toggle("active", el === btn);
+    renderGrid();
+  });
+
+  for (const t of Array.from(times).sort()) {
+    const opt = document.createElement("option");
+    opt.value = t;
+    opt.textContent = `Time: ${t}`;
+    timeSelect.appendChild(opt);
+  }
+  timeSelect.addEventListener("change", () => { state.time = timeSelect.value; renderGrid(); });
+  searchInput.addEventListener("input", () => { state.search = searchInput.value.trim().toLowerCase(); renderGrid(); });
+  bossToggle.addEventListener("click", () => {
+    state.bossOnly = !state.bossOnly;
+    bossToggle.classList.toggle("active", state.bossOnly);
+    renderGrid();
+  });
+}
+
+function renderGrid() {
+  state.filtered = SCENES.filter((s) => {
+    if (state.biome !== "all" && String(s.biome_index) !== state.biome) return false;
+    if (state.time !== "all" && s.time_of_day !== state.time) return false;
+    if (state.bossOnly && !s.is_boss_arena) return false;
+    if (state.search) {
+      const hay = `${s.id} ${s.name_en} ${s.biome_dir} ${s.lighting_mood} ${s.tags}`.toLowerCase();
+      if (!hay.includes(state.search)) return false;
+    }
+    return true;
+  });
+
+  countPill.textContent = `${state.filtered.length} / ${SCENES.length}`;
+  gridEl.innerHTML = "";
+  emptyEl.style.display = state.filtered.length ? "none" : "block";
+
+  const frag = document.createDocumentFragment();
+  state.filtered.forEach((s, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="thumb-wrap">
+        <img src="${s.rel_native}" loading="lazy" alt="${s.name_en}">
+        <span class="badge-id">${s.id}</span>
+        ${s.is_boss_arena ? '<span class="badge-boss">BOSS</span>' : ""}
+      </div>
+      <div class="card-body">
+        <div class="card-title">${s.name_en}</div>
+        <div class="card-meta"><span>${BIOME_LABELS[s.biome_index] || s.biome_dir}</span><span>${s.lighting_mood}</span></div>
+      </div>
+    `;
+    card.addEventListener("click", () => openModal(idx));
+    frag.appendChild(card);
+  });
+  gridEl.appendChild(frag);
+}
+
+function openModal(idx) {
+  state.activeIdx = idx;
+  const s = state.filtered[idx];
+  if (!s) return;
+  modalTitle.textContent = `${s.id} · ${s.name_en}${s.is_boss_arena ? " [BOSS ARENA]" : ""}`;
+  stageBg.src = s.rel_native;
+  modalMeta.textContent = `${BIOME_LABELS[s.biome_index] || s.biome_dir} · Mood: ${s.lighting_mood} (${s.time_of_day}) · Palette: ${s.palette_family}`;
+  modalPaths.innerHTML = [s.rel_native, s.rel_2x, s.rel_3x, s.rel_rm]
+    .map((p) => `<span class="path-chip">${p}</span>`)
+    .join("");
+  modalBackdrop.classList.add("open");
+}
+
+function closeModal() { modalBackdrop.classList.remove("open"); }
+
+function makeDummySvg(color, label) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="128" viewBox="0 0 96 128" shape-rendering="crispEdges">
+    <rect x="34" y="16" width="28" height="24" fill="${color}" stroke="#0b0f1c" stroke-width="3"/>
+    <rect x="26" y="42" width="44" height="46" fill="${color}" stroke="#0b0f1c" stroke-width="3"/>
+    <rect x="30" y="90" width="14" height="32" fill="${color}" stroke="#0b0f1c" stroke-width="3"/>
+    <rect x="52" y="90" width="14" height="32" fill="${color}" stroke="#0b0f1c" stroke-width="3"/>
+    <text x="48" y="68" font-family="monospace" font-size="11" font-weight="bold" fill="#0b0f1c" text-anchor="middle">${label}</text>
+  </svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+function renderSprites() {
+  spriteLayer.innerHTML = "";
+  const activeItems = [...state.sprites];
+  if (state.dummies) {
+    activeItems.unshift(
+      { uid: "d1", src: makeDummySvg("#9fd3c7", "HERO"), xPct: 24, yPct: 86, scale: 1.0, flip: false, shadow: true, dummy: true },
+      { uid: "d2", src: makeDummySvg("#6cc4ff", "ALLY"), xPct: 33, yPct: 91, scale: 0.95, flip: false, shadow: true, dummy: true },
+      { uid: "d3", src: makeDummySvg("#e06c75", "FOE"), xPct: 68, yPct: 86, scale: 1.0, flip: true, shadow: true, dummy: true },
+      { uid: "d4", src: makeDummySvg("#e5b858", "BOSS"), xPct: 78, yPct: 92, scale: 1.15, flip: true, shadow: true, dummy: true }
+    );
+  }
+  const sel = state.sprites.find((sp) => sp.uid === state.selectedUid) || null;
+  selControls.style.display = sel ? "inline-flex" : "none";
+  clearSpritesBtn.style.display = state.sprites.length ? "inline-block" : "none";
+  if (sel) {
+    scaleSlider.value = String(sel.scale);
+    scaleReadout.textContent = `${sel.scale.toFixed(2)}x`;
+  }
+
+  for (const sp of activeItems) {
+    const wrap = document.createElement("div");
+    wrap.className = "sprite-item" + (sp.uid === state.selectedUid ? " selected" : "");
+    wrap.style.left = `${sp.xPct}%`;
+    wrap.style.top = `${sp.yPct}%`;
+    wrap.style.transform = `translate(-50%, -100%) scale(${sp.scale})`;
+
+    if (sp.shadow) {
+      const sh = document.createElement("div");
+      sh.className = "sprite-shadow";
+      wrap.appendChild(sh);
+    }
+    const img = document.createElement("img");
+    img.src = sp.src;
+    if (sp.flip) img.style.transform = "scaleX(-1)";
+    wrap.appendChild(img);
+
+    if (!sp.dummy) {
+      wrap.addEventListener("mousedown", (ev) => {
+        ev.preventDefault();
+        state.selectedUid = sp.uid;
+        renderSprites();
+        const rect = stageBox.getBoundingClientRect();
+        const onMove = (mv) => {
+          sp.xPct = Math.max(4, Math.min(96, ((mv.clientX - rect.left) / rect.width) * 100));
+          sp.yPct = Math.max(15, Math.min(99, ((mv.clientY - rect.top) / rect.height) * 100));
+          const el = spriteLayer.querySelector(`[data-uid="${sp.uid}"]`);
+          if (el) { el.style.left = `${sp.xPct}%`; el.style.top = `${sp.yPct}%`; }
+        };
+        const onUp = () => {
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("mouseup", onUp);
+        };
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+      });
+    }
+    wrap.dataset.uid = String(sp.uid);
+    spriteLayer.appendChild(wrap);
+  }
+}
+
+function addSpriteFiles(fileList) {
+  Array.from(fileList).forEach((file, i) => {
+    if (!file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const uid = `u${state.nextUid++}`;
+      state.sprites.push({
+        uid,
+        src: e.target.result,
+        xPct: 26 + ((state.sprites.length + i) % 5) * 12,
+        yPct: 88,
+        scale: 0.45,
+        flip: false,
+        shadow: true,
+        dummy: false
+      });
+      state.selectedUid = uid;
+      renderSprites();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (!state.filtered.length) return;
+  openModal((state.activeIdx - 1 + state.filtered.length) % state.filtered.length);
+});
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (!state.filtered.length) return;
+  openModal((state.activeIdx + 1) % state.filtered.length);
+});
+document.getElementById("closeBtn").addEventListener("click", closeModal);
+modalBackdrop.addEventListener("click", (ev) => { if (ev.target === modalBackdrop) closeModal(); });
+window.addEventListener("keydown", (ev) => {
+  if (!modalBackdrop.classList.contains("open")) return;
+  if (ev.key === "Escape") closeModal();
+  if (ev.key === "ArrowLeft") document.getElementById("prevBtn").click();
+  if (ev.key === "ArrowRight") document.getElementById("nextBtn").click();
+});
+
+for (const btn of document.querySelectorAll(".zoom-btn")) {
+  btn.addEventListener("click", () => {
+    state.zoom = btn.dataset.zoom;
+    stageBox.className = `stage-box ${state.zoom}`;
+    for (const b of document.querySelectorAll(".zoom-btn")) b.classList.toggle("active", b === btn);
+  });
+}
+document.getElementById("guidesBtn").addEventListener("click", (ev) => {
+  state.guides = !state.guides;
+  ev.target.classList.toggle("active", state.guides);
+  guidesOverlay.classList.toggle("on", state.guides);
+});
+document.getElementById("dummyBtn").addEventListener("click", (ev) => {
+  state.dummies = !state.dummies;
+  ev.target.classList.toggle("active", state.dummies);
+  renderSprites();
+});
+document.getElementById("spriteUpload").addEventListener("change", (ev) => {
+  addSpriteFiles(ev.target.files);
+  ev.target.value = "";
+});
+stageBox.addEventListener("dragover", (ev) => ev.preventDefault());
+stageBox.addEventListener("drop", (ev) => {
+  ev.preventDefault();
+  if (ev.dataTransfer && ev.dataTransfer.files) addSpriteFiles(ev.dataTransfer.files);
+});
+scaleSlider.addEventListener("input", () => {
+  const sel = state.sprites.find((sp) => sp.uid === state.selectedUid);
+  if (!sel) return;
+  sel.scale = Number(scaleSlider.value);
+  renderSprites();
+});
+document.getElementById("flipBtn").addEventListener("click", () => {
+  const sel = state.sprites.find((sp) => sp.uid === state.selectedUid);
+  if (!sel) return;
+  sel.flip = !sel.flip;
+  renderSprites();
+});
+document.getElementById("shadowBtn").addEventListener("click", () => {
+  const sel = state.sprites.find((sp) => sp.uid === state.selectedUid);
+  if (!sel) return;
+  sel.shadow = !sel.shadow;
+  renderSprites();
+});
+document.getElementById("removeSelBtn").addEventListener("click", () => {
+  state.sprites = state.sprites.filter((sp) => sp.uid !== state.selectedUid);
+  state.selectedUid = state.sprites.length ? state.sprites[state.sprites.length - 1].uid : null;
+  renderSprites();
+});
+clearSpritesBtn.addEventListener("click", () => {
+  state.sprites = [];
+  state.selectedUid = null;
+  renderSprites();
+});
+
+initFilters();
+renderGrid();
+</script>
+</body>
+</html>

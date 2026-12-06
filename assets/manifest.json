@@ -1,0 +1,6291 @@
+{
+  "title": "Azure Sword Chronicles — Complete Xianxia Asset Kit",
+  "style": "Chinese Gongbi Ink-Wash & Mineral Watercolor",
+  "totalImageFiles": 539,
+  "folders": {
+    "keyArt": "01_key_art/",
+    "protagonists": "02_protagonists/",
+    "coreTilesets": "03_tilesets/core_zones/",
+    "dominionTilesets": "03_tilesets/dominions/",
+    "propsAndArchitecture": "04_props_and_architecture/",
+    "battleBackgrounds": "05_battle_backgrounds/",
+    "characters": "06_characters/<realm>/<class>/"
+  },
+  "realms": [
+    {
+      "id": "cultivator",
+      "label": "Human Cultivators",
+      "range": "C001–C160",
+      "summary": "Sword sects, Daoists, alchemists, monks, and sect masters"
+    },
+    {
+      "id": "jianghu",
+      "label": "Mortal & Jianghu",
+      "range": "C161–C256",
+      "summary": "Royalty, scholars, generals, merchants, and martial sects"
+    },
+    {
+      "id": "yao",
+      "label": "Yao Beast-Kin",
+      "range": "C257–C336",
+      "summary": "Fox, wolf, tiger, serpent, crane, and mountain spirit kin"
+    },
+    {
+      "id": "demon",
+      "label": "Demon & Miao-Gu",
+      "range": "C337–C384",
+      "summary": "Horned demon generals, blood/shadow clans, and puppeteers"
+    },
+    {
+      "id": "dragon",
+      "label": "Dragon & Ocean-Folk",
+      "range": "C385–C416",
+      "summary": "Azure Dragon-Kin, Dragon Maidens, and Jiaoren sea guards"
+    },
+    {
+      "id": "celestial",
+      "label": "Celestials & Gods",
+      "range": "C417–C448",
+      "summary": "Heavenly generals, star/moon deities, and primordial gods"
+    },
+    {
+      "id": "underworld",
+      "label": "Underworld & Ghost",
+      "range": "C449–C480",
+      "summary": "Nether envoys, hell judges, ghost kings, and jiangshi"
+    },
+    {
+      "id": "flora",
+      "label": "Flora & Frontier",
+      "range": "C481–C512",
+      "summary": "Wood & flower spirits, ginseng elders, desert & ice tribes"
+    }
+  ],
+  "playerProtagonists": [
+    {
+      "id": "P001",
+      "name": "Lin Qingxuan",
+      "epithet": "Azure Sword Heir (Male Player)",
+      "gender": "Male",
+      "weapon": "Azure Dragon Spirit Jian",
+      "signatureSkill": "Azure Sword Qi",
+      "portraitZipPath": "02_protagonists/male_lin_qingxuan/portrait.jpg",
+      "actionSheetZipPath": "02_protagonists/male_lin_qingxuan/action_sheet.jpg"
+    },
+    {
+      "id": "P002",
+      "name": "Su Lanqing",
+      "epithet": "Azure Lotus Swordmaiden (Female Player)",
+      "gender": "Female",
+      "weapon": "Azure Lotus Spirit Jian",
+      "signatureSkill": "Lotus Sword Qi",
+      "portraitZipPath": "02_protagonists/female_su_lanqing/portrait.jpg",
+      "actionSheetZipPath": "02_protagonists/female_su_lanqing/action_sheet.jpg"
+    }
+  ],
+  "assets": [
+    {
+      "id": "azure-key-art",
+      "title": "Azure Sword Spirit Peak Diorama",
+      "category": "Key Art",
+      "zone": "Bamboo Grove & Demon Crypt",
+      "aspectRatio": "16:9",
+      "recommendedGrid": "Full Frame",
+      "cellLabels": null,
+      "zipPath": "01_key_art/azure_sword_spirit_peak_diorama.jpg",
+      "contents": [
+        "Lotus Jian Sword Shrine",
+        "Daoist Paifang & Pavilions",
+        "Bagua Formation Seals",
+        "Dragon-Relief Crypt Gate"
+      ],
+      "palette": [
+        {
+          "name": "Sword Qi Cyan",
+          "hex": "#5EEAD4"
+        },
+        {
+          "name": "Celadon Bamboo",
+          "hex": "#5E8C6A"
+        },
+        {
+          "name": "Ink Slate",
+          "hex": "#374151"
+        },
+        {
+          "name": "Cinnabar Brazier",
+          "hex": "#D97706"
+        }
+      ]
+    },
+    {
+      "id": "tianxu-settlement",
+      "title": "Sect Settlement & Landmarks",
+      "category": "Props",
+      "zone": "Sect & Shrine",
+      "aspectRatio": "4:3",
+      "recommendedGrid": "3x3",
+      "cellLabels": [
+        "Azure Sect Hall Pavilion",
+        "Mossy Stone Paifang Gate",
+        "Lotus Jian Sword Shrine",
+        "Dragon Bagua Portal",
+        "Bagua Daoist Stele",
+        "Sect Quest Notice Board",
+        "Pagoda Beacon Tower",
+        "Herb & Pill Stall",
+        "Arched Cedar Bridge"
+      ],
+      "zipPath": "04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "contents": [
+        "Azure Sect Hall Pavilion",
+        "Mossy Stone Paifang Gate",
+        "Lotus Jian Sword Shrine",
+        "Dragon Bagua Portal & Daoist Stele",
+        "Sect Quest Notice Board",
+        "Pagoda Beacon, Pill Stall & Cedar Bridge"
+      ],
+      "palette": [
+        {
+          "name": "Celadon Tile",
+          "hex": "#5E8C7F"
+        },
+        {
+          "name": "Lacquer Timber",
+          "hex": "#9A543A"
+        },
+        {
+          "name": "Sword Qi Cyan",
+          "hex": "#5EEAD4"
+        },
+        {
+          "name": "Gongbi Ink",
+          "hex": "#26292E"
+        }
+      ]
+    },
+    {
+      "id": "tianxu-flora",
+      "title": "Biome Flora & Grove Props",
+      "category": "Props",
+      "zone": "Forest Zone",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Bamboo Clump",
+        "Tall Bamboo Grove",
+        "Gnarled Spirit Pine",
+        "Peach Blossom Tree",
+        "Weeping Spirit Willow",
+        "Fern & Spirit Shrub",
+        "Wildflower Clump",
+        "Stream Reeds & Cattails",
+        "Mossy Boulder",
+        "Stone Courtyard Lantern",
+        "Sect Trail Signpost",
+        "Bronze Incense Censer",
+        "Pink Spirit Lotus",
+        "Spirit Jade Crystal",
+        "Mossy Fallen Pine",
+        "Bamboo Railing"
+      ],
+      "zipPath": "04_props_and_architecture/biome_flora_grove_props.jpg",
+      "contents": [
+        "Bamboo Clump & Tall Bamboo Grove",
+        "Gnarled Spirit Pine, Peach & Willow",
+        "Fern Shrub, Wildflowers & Reeds",
+        "Mossy Boulder, Lantern & Signpost",
+        "Bronze Incense Censer & Pink Lotus",
+        "Spirit Jade Crystal, Log & Bamboo Rail"
+      ],
+      "palette": [
+        {
+          "name": "Bamboo Jade",
+          "hex": "#5A8759"
+        },
+        {
+          "name": "Peach Petal",
+          "hex": "#E9AEB6"
+        },
+        {
+          "name": "Spirit Crystal",
+          "hex": "#4FD1C5"
+        },
+        {
+          "name": "Weathered Stone",
+          "hex": "#8E948C"
+        }
+      ]
+    },
+    {
+      "id": "tianxu-hollow-maw",
+      "title": "Hollow Maw & Crypt Props",
+      "category": "Props",
+      "zone": "Dungeon Zone",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Bagua Cultivation Dais",
+        "Dark Abyssal Maw",
+        "Withered Grass & Bones",
+        "Withered Demon Roots",
+        "Crimson Blood Crystal",
+        "Magma Ore Rock",
+        "Mossy Ruined Pillar",
+        "Giant Beast Ribcage",
+        "Dusty Crypt Bookcase",
+        "Fallen Stone Column",
+        "Obsidian Spirit Crystal",
+        "Crimson Demon Throne",
+        "Dragon Relief Pillar",
+        "Iron-Bound Tomb Chest",
+        "Celadon Spirit Urns",
+        "Jade Guardian Seal"
+      ],
+      "zipPath": "04_props_and_architecture/hollow_maw_crypt_props.jpg",
+      "contents": [
+        "Bagua Cultivation Dais & Abyssal Maw",
+        "Withered Bones & Demon Roots",
+        "Blood Crystal, Magma & Obsidian",
+        "Dragon Pillar, Ruined Column & Ribcage",
+        "Crypt Bookcase & Crimson Demon Throne",
+        "Iron Chest, Celadon Urns & Jade Seal"
+      ],
+      "palette": [
+        {
+          "name": "Abyss Violet",
+          "hex": "#7E4E9E"
+        },
+        {
+          "name": "Blood Crystal",
+          "hex": "#B93855"
+        },
+        {
+          "name": "Tomb Granite",
+          "hex": "#596168"
+        },
+        {
+          "name": "Jade Seal",
+          "hex": "#4D9E7E"
+        }
+      ]
+    },
+    {
+      "id": "tianxu-field-loot",
+      "title": "Field Arts, Obstacles & Loot",
+      "category": "Props",
+      "zone": "Exploration",
+      "aspectRatio": "4:3",
+      "recommendedGrid": "4x3",
+      "cellLabels": [
+        "Thorny Bramble Barrier",
+        "Movable Seal Boulder",
+        "Talisman Tomb Door",
+        "Cracked Cliff Rocks",
+        "Thunder Qi Spire",
+        "Jade Qi Spirit Bridge",
+        "Lingzhi & Spirit Ginseng",
+        "Jade Crystal Vein",
+        "Spirit Spring Vortex",
+        "Gold-Ingot Coffer",
+        "Carved Spirit Chest",
+        "Quest Marker Set"
+      ],
+      "zipPath": "04_props_and_architecture/field_arts_obstacles_loot.jpg",
+      "contents": [
+        "Bramble Barrier & Movable Seal Boulder",
+        "Talisman Tomb Door & Cracked Cliff Rocks",
+        "Thunder Qi Spire & Jade Qi Bridge",
+        "Lingzhi Ginseng & Jade Crystal Vein",
+        "Spirit Spring Vortex",
+        "Gold-Ingot Coffer & Carved Spirit Chest"
+      ],
+      "palette": [
+        {
+          "name": "Lingzhi Red",
+          "hex": "#9E473C"
+        },
+        {
+          "name": "Jade Vein",
+          "hex": "#48BB94"
+        },
+        {
+          "name": "Sycee Gold",
+          "hex": "#EAB308"
+        },
+        {
+          "name": "Talisman Ember",
+          "hex": "#EA580C"
+        }
+      ]
+    },
+    {
+      "id": "tianxu-interiors",
+      "title": "Sect Interiors & Seal Walls",
+      "category": "Props",
+      "zone": "Sect & Sanctum",
+      "aspectRatio": "4:3",
+      "recommendedGrid": "3x3",
+      "cellLabels": [
+        "Yin-Yang Alchemy Tripod",
+        "Mat & Tea Scroll Table",
+        "Sect Scripture Rack",
+        "Apothecary Cabinet",
+        "Carved Rosewood Bed",
+        "Martial Dummy & Weapons",
+        "Talisman Pillar Lantern",
+        "Cinnabar Array Seal",
+        "Mountain Ink Screen"
+      ],
+      "zipPath": "04_props_and_architecture/sect_interiors_seal_walls.jpg",
+      "contents": [
+        "Yin-Yang Alchemy Tripod & Tea Tatami",
+        "Sect Scripture Rack & Apothecary Cabinet",
+        "Carved Rosewood Bed & Martial Training Post",
+        "Talisman Pillar Lantern",
+        "Cinnabar Array Seal Barrier",
+        "Mountain Ink-Wash Folding Screen"
+      ],
+      "palette": [
+        {
+          "name": "Rosewood",
+          "hex": "#7C4F38"
+        },
+        {
+          "name": "Cinnabar Seal",
+          "hex": "#D97706"
+        },
+        {
+          "name": "Celadon Silk",
+          "hex": "#8EB3A0"
+        },
+        {
+          "name": "Bronze Tripod",
+          "hex": "#8A7456"
+        }
+      ]
+    },
+    {
+      "id": "tianxu-dominions",
+      "title": "Cultivation Dominions & Biomes",
+      "category": "Key Art",
+      "zone": "12 World Realms",
+      "aspectRatio": "16:9",
+      "recommendedGrid": "6x2",
+      "cellLabels": [
+        "Blade Dominion · Dao",
+        "Spear Dominion · Qiang",
+        "Sword Dominion · Jian",
+        "Fist Dominion · Quan",
+        "Palm Dominion · Zhang",
+        "Finger Dominion · Zhi",
+        "Fire Realm · Huo",
+        "Water Realm · Shui",
+        "Thunder Realm · Lei",
+        "Wind Realm · Feng",
+        "Earth Realm · Tu",
+        "Wood Realm · Mu"
+      ],
+      "zipPath": "01_key_art/cultivation_dominions_biomes.jpg",
+      "contents": [
+        "Martial Peaks: Blade, Spear & Moon Jian Sword",
+        "Fist Crags, Lotus Palm & Karst Finger Spires",
+        "Elemental: Fire Caldera & Water Jade Crystal",
+        "Daoist Thunder Bagua Stele & Wind-Bell Pavilion",
+        "Spirit-Stone Earth Grotto & Ancient Wood Heart"
+      ],
+      "palette": [
+        {
+          "name": "Sword Frost",
+          "hex": "#CBD5E1"
+        },
+        {
+          "name": "Lotus Celadon",
+          "hex": "#7FA99B"
+        },
+        {
+          "name": "Thunder Ochre",
+          "hex": "#B46945"
+        },
+        {
+          "name": "Wood Emerald",
+          "hex": "#4B7A47"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-tileset",
+      "title": "Ancient Tomb & Crypt Tileset",
+      "category": "Tileset",
+      "zone": "Dungeon Zone",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "6x6",
+      "cellLabels": null,
+      "zipPath": "03_tilesets/core_zones/ancient_tomb_crypt_tileset.jpg",
+      "contents": [
+        "Granite & Mossy Tomb Flagstones",
+        "Cloud-Scroll & Talisman Walls",
+        "Cyan Bagua Floor Formation",
+        "Dragon-Carved Pillars & Urns",
+        "Bronze Brazier & Floor Spikes",
+        "Jade Lion Seal & Stone Stele"
+      ],
+      "palette": [
+        {
+          "name": "Tomb Granite",
+          "hex": "#4B5257"
+        },
+        {
+          "name": "Bagua Qi",
+          "hex": "#38BDF8"
+        },
+        {
+          "name": "Talisman Red",
+          "hex": "#B94A3E"
+        },
+        {
+          "name": "Bronze Ember",
+          "hex": "#D97706"
+        }
+      ]
+    },
+    {
+      "id": "forest-tileset",
+      "title": "Spirit Bamboo Grove Tileset",
+      "category": "Tileset",
+      "zone": "Forest Zone",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "6x6",
+      "cellLabels": null,
+      "zipPath": "03_tilesets/core_zones/spirit_bamboo_grove_tileset.jpg",
+      "contents": [
+        "Jade Grass, Clover & Wildflowers",
+        "Mountain Dirt & Temple Flagstone",
+        "Celadon Stream & Arched Bridge",
+        "Bamboo Clumps, Pine & Peach Blossom",
+        "Stone Lantern, Censer & Signpost",
+        "Lotus Lilypads & Bamboo Fencing"
+      ],
+      "palette": [
+        {
+          "name": "Jade Turf",
+          "hex": "#638C63"
+        },
+        {
+          "name": "Bamboo Leaf",
+          "hex": "#4B7447"
+        },
+        {
+          "name": "Ochre Path",
+          "hex": "#C29B61"
+        },
+        {
+          "name": "Stream Celadon",
+          "hex": "#6BA8A9"
+        }
+      ]
+    },
+    {
+      "id": "battle-bg-forest",
+      "title": "Spirit Bamboo Forest Battle Backdrop",
+      "category": "Battle Background",
+      "zone": "Forest Zone",
+      "aspectRatio": "16:9",
+      "recommendedGrid": "Full Frame",
+      "cellLabels": null,
+      "zipPath": "05_battle_backgrounds/spirit_bamboo_forest_battle_backdrop.jpg",
+      "contents": [
+        "Emerald Bamboo & Gnarled Pines",
+        "Peach Blossom Spirit Branches",
+        "Misty Karst Peaks & Cliff Pavilion",
+        "Flat Stone-and-Earth Combat Floor"
+      ],
+      "palette": [
+        {
+          "name": "Morning Mist",
+          "hex": "#E5E7D9"
+        },
+        {
+          "name": "Bamboo Wash",
+          "hex": "#587E5B"
+        },
+        {
+          "name": "Trail Earth",
+          "hex": "#A99272"
+        },
+        {
+          "name": "Blossom Pink",
+          "hex": "#E4B4B4"
+        }
+      ]
+    },
+    {
+      "id": "battle-bg-dungeon",
+      "title": "Ancient Cultivation Crypt Battle Backdrop",
+      "category": "Battle Background",
+      "zone": "Dungeon Zone",
+      "aspectRatio": "16:9",
+      "recommendedGrid": "Full Frame",
+      "cellLabels": null,
+      "zipPath": "05_battle_backgrounds/ancient_cultivation_crypt_battle_backdrop.jpg",
+      "contents": [
+        "Dragon-Carved Stone Columns",
+        "Glowing Bagua & Yellow Talismans",
+        "Bronze Tripod Braziers",
+        "Cracked Jade-Slate Arena Floor"
+      ],
+      "palette": [
+        {
+          "name": "Crypt Slate",
+          "hex": "#1F2A30"
+        },
+        {
+          "name": "Talisman Ochre",
+          "hex": "#D4B254"
+        },
+        {
+          "name": "Spirit Mist",
+          "hex": "#38BDF8"
+        },
+        {
+          "name": "Brazier Amber",
+          "hex": "#F59E0B"
+        }
+      ]
+    },
+    {
+      "id": "dominion-blade",
+      "title": "01 · Blade Dominion",
+      "category": "Tileset",
+      "zone": "Blade · Dao",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Red Cliff NW",
+        "Red Cliff North",
+        "Cobble Trail N",
+        "Ochre Cliff NE",
+        "Ochre Cliff West",
+        "Cracked Earth Floor",
+        "Cobble Trail Mid",
+        "Ochre Cliff East",
+        "Ochre Cliff SW",
+        "Sandstone Ground",
+        "Cobble Trail S",
+        "Blade Stone Shrine E",
+        "Bamboo Edge SW",
+        "Blade Stone Shrine S",
+        "Cobble Trail Bend",
+        "Red Sandstone Boulders"
+      ],
+      "zipPath": "03_tilesets/dominions/01_blade_dominion.jpg",
+      "contents": [
+        "Red & Ochre Sandstone Cliffs",
+        "Cracked Earth & Cobble Mountain Path",
+        "Carved Blade-in-Stone Shrines",
+        "Bamboo Grove Corner & Sandstone Boulders"
+      ],
+      "palette": [
+        {
+          "name": "Red Sandstone",
+          "hex": "#D38B64"
+        },
+        {
+          "name": "Ochre Crag",
+          "hex": "#D8A262"
+        },
+        {
+          "name": "Trail Slate",
+          "hex": "#BFB7A4"
+        },
+        {
+          "name": "Bamboo Wash",
+          "hex": "#6D9361"
+        }
+      ]
+    },
+    {
+      "id": "dominion-spear",
+      "title": "02 · Spear Dominion",
+      "category": "Tileset",
+      "zone": "Spear · Qiang",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Terraced Ridge NW",
+        "Terraced Ridge N",
+        "Stone Stairway",
+        "Terraced Ridge NE",
+        "Terraced Slope W",
+        "Terraced Slope Mid",
+        "Highland Dirt Trail",
+        "Terraced Bank E",
+        "Pine Canopy W",
+        "Pine Clearing",
+        "Saber Stone Pedestal",
+        "Cleaver Stone Pedestal",
+        "Pine Canopy SW",
+        "Daoist Obelisk Stele",
+        "Red-Tasseled Spear Rack",
+        "Halberd & Spear Rack"
+      ],
+      "zipPath": "03_tilesets/dominions/02_spear_dominion.jpg",
+      "contents": [
+        "Terraced Mountain Ridges & Stone Stairs",
+        "Highland Dirt Trail & Pine Canopies",
+        "Blade Pedestals & Daoist Obelisk Stele",
+        "Red-Tasseled Martial Spear Racks"
+      ],
+      "palette": [
+        {
+          "name": "Terrace Jade",
+          "hex": "#7FA168"
+        },
+        {
+          "name": "Highland Ochre",
+          "hex": "#D4BEA1"
+        },
+        {
+          "name": "Tassel Crimson",
+          "hex": "#9E3830"
+        },
+        {
+          "name": "Pine Wash",
+          "hex": "#547B5B"
+        }
+      ]
+    },
+    {
+      "id": "dominion-sword",
+      "title": "03 · Sword Dominion",
+      "category": "Tileset",
+      "zone": "Sword · Jian",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Frost Slate Floor",
+        "Frozen Cliff Bank",
+        "Snow Gorge Streamhead",
+        "Snow Cliff East",
+        "Snow Ridge West",
+        "Frost Sword Shrine NW",
+        "Frozen Spirit Stream",
+        "Winter Reeds East",
+        "Frozen Gorge West",
+        "Frozen Stream Bend",
+        "Frost Sword Shrine Mid",
+        "Cyan Spirit Crystal",
+        "Ice Stream Exit",
+        "Winter Reeds SW",
+        "Cyan Jade Crystal",
+        "Frost Sword Shrine SE"
+      ],
+      "zipPath": "03_tilesets/dominions/03_sword_dominion.jpg",
+      "contents": [
+        "Frost Slate Paving & Frozen Stream",
+        "Snow-Dusted Gorge Cliffs & Winter Reeds",
+        "Frosted Jian Sword-in-Stone Shrines",
+        "Glowing Cyan Jade Spirit Crystals"
+      ],
+      "palette": [
+        {
+          "name": "Frost Mist",
+          "hex": "#DCE8F0"
+        },
+        {
+          "name": "Glacier Slate",
+          "hex": "#889FB0"
+        },
+        {
+          "name": "Jian Qi Cyan",
+          "hex": "#7FE6D8"
+        },
+        {
+          "name": "Ink Shadow",
+          "hex": "#394652"
+        }
+      ]
+    },
+    {
+      "id": "dominion-fist",
+      "title": "04 · Fist Dominion",
+      "category": "Tileset",
+      "zone": "Fist · Quan",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Dark Slate Paving",
+        "Slate Arena Floor",
+        "Snow-Dusted Cliff",
+        "Cracked Gorge Wall",
+        "Slate Border West",
+        "Sparring Dais NW",
+        "Sparring Dais NE",
+        "Snow Cliff East",
+        "Snow Boulder West",
+        "Sparring Dais SW",
+        "Sparring Dais SE",
+        "Inscribed Martial Stele",
+        "Bronze Ember Brazier",
+        "Snow Crag South",
+        "Cracked Martial Stele",
+        "Twin Ember Brazier"
+      ],
+      "zipPath": "03_tilesets/dominions/04_fist_dominion.jpg",
+      "contents": [
+        "Dark Granite Paving & 2×2 Sparring Dais",
+        "Snow-Dusted Cliffs & Crag Outcrops",
+        "Inscribed Martial Cultivation Steles",
+        "Smoldering Bronze Tripod Braziers"
+      ],
+      "palette": [
+        {
+          "name": "Arena Granite",
+          "hex": "#434648"
+        },
+        {
+          "name": "Dais Stone",
+          "hex": "#716D68"
+        },
+        {
+          "name": "Peak Snow",
+          "hex": "#DDE3E6"
+        },
+        {
+          "name": "Brazier Ember",
+          "hex": "#D97B38"
+        }
+      ]
+    },
+    {
+      "id": "dominion-palm",
+      "title": "05 · Palm Dominion",
+      "category": "Tileset",
+      "zone": "Palm · Zhang",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Clover Meadow Turf",
+        "Wildflower Meadow",
+        "Stone-Embanked Stream",
+        "Curved Pond Bank",
+        "Blossom Meadow W",
+        "Pond Curve Bank",
+        "Spirit Pond Ripples",
+        "Timber Dock East",
+        "Timber Dock West",
+        "Blooming Lotus Pad",
+        "Weeping Willow Crown",
+        "Floating Spirit Lotus",
+        "Lotus Bank SW",
+        "Pond Lotus Reflection",
+        "Weeping Willow Trunk",
+        "Bamboo Garden Fence"
+      ],
+      "zipPath": "03_tilesets/dominions/05_palm_dominion.jpg",
+      "contents": [
+        "Clover & Wildflower Celadon Turf",
+        "Curved Stone-Embanked Lotus Pond",
+        "Cedar Water Docks & Pink Spirit Lotuses",
+        "Weeping Willow & Bamboo Garden Fence"
+      ],
+      "palette": [
+        {
+          "name": "Lotus Celadon",
+          "hex": "#A5C7BF"
+        },
+        {
+          "name": "Willow Meadow",
+          "hex": "#8DB88E"
+        },
+        {
+          "name": "Lotus Petal",
+          "hex": "#E69CA8"
+        },
+        {
+          "name": "Cedar Dock",
+          "hex": "#B48863"
+        }
+      ]
+    },
+    {
+      "id": "dominion-finger",
+      "title": "06 · Finger Dominion",
+      "category": "Tileset",
+      "zone": "Finger · Zhi",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Pale Ash-Stone Floor",
+        "Weathered Limestone",
+        "Misty Karst Peaks NW",
+        "Towering Karst Spire",
+        "Pale Stone Dust",
+        "3×3 Karst Flagstone",
+        "Misty Karst Valley",
+        "Karst Cliff Face",
+        "Distant Karst Peaks",
+        "Vertical Limestone Pillar",
+        "Daoist Finger-Seal Stele",
+        "Swirling Peak Clouds",
+        "Daoist Finger Stele S",
+        "Karst Cliff Base",
+        "Cloud-Wreathed Ledge",
+        "Misty Peak Sea"
+      ],
+      "zipPath": "03_tilesets/dominions/06_finger_dominion.jpg",
+      "contents": [
+        "Ash-Limestone Ground & 3×3 Flagstones",
+        "Misty Karst Peak Spires & Pillars",
+        "Daoist Cloud-Carved Finger-Seal Steles",
+        "Swirling Mountain Sea-of-Clouds"
+      ],
+      "palette": [
+        {
+          "name": "Ash Limestone",
+          "hex": "#DED8CE"
+        },
+        {
+          "name": "Karst Slate",
+          "hex": "#A8B1AE"
+        },
+        {
+          "name": "Cloud Mist",
+          "hex": "#CFD6D6"
+        },
+        {
+          "name": "Ink Contour",
+          "hex": "#3B3F3E"
+        }
+      ]
+    },
+    {
+      "id": "dominion-fire",
+      "title": "07 · Fire Realm",
+      "category": "Tileset",
+      "zone": "Fire · Huo",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Basalt Paving",
+        "Magma River North",
+        "Obsidian Cliff Rim",
+        "Obsidian Chasm Corner",
+        "Magma River West",
+        "Magma Crossroad",
+        "Glowing Lava Fissures",
+        "Basalt Gorge Wall",
+        "Obsidian Cliff West",
+        "Magma River South",
+        "Charred Magma Boulder",
+        "Glowing Lava Vent",
+        "Obsidian Cliff SW",
+        "Basalt Floor South",
+        "Bronze Fire Brazier",
+        "Twin Fire Brazier"
+      ],
+      "zipPath": "03_tilesets/dominions/07_fire_realm.jpg",
+      "contents": [
+        "Basalt Paving & Obsidian Chasm Cliffs",
+        "Molten Magma River Crossroad & Fissures",
+        "Charred Magma Boulder & Lava Crater",
+        "Blazing Bronze Tripod Braziers"
+      ],
+      "palette": [
+        {
+          "name": "Volcanic Basalt",
+          "hex": "#5D524E"
+        },
+        {
+          "name": "Magma Amber",
+          "hex": "#F97316"
+        },
+        {
+          "name": "Core Flame",
+          "hex": "#FDE047"
+        },
+        {
+          "name": "Obsidian Ink",
+          "hex": "#292524"
+        }
+      ]
+    },
+    {
+      "id": "dominion-water",
+      "title": "08 · Water Realm",
+      "category": "Tileset",
+      "zone": "Water · Shui",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Deep Spirit Pool",
+        "Turquoise Ripples",
+        "Jade Reef Edge",
+        "Calm Spirit Water",
+        "Shoreline Bank West",
+        "3×3 Jade Flagstones",
+        "Spirit Reef Islet",
+        "Jade Cliff Bank",
+        "Jade Coastline SW",
+        "Stepping Stones North",
+        "Cyan Water Crystal",
+        "Spirit Vortex SW",
+        "Cyan Spirit Crystal",
+        "Stepping Stones South",
+        "Spirit Vortex Mid",
+        "Spirit Vortex SE"
+      ],
+      "zipPath": "03_tilesets/dominions/08_water_realm.jpg",
+      "contents": [
+        "Turquoise Spirit Water & Jade Reefs",
+        "3×3 Jade Flagstones & Stepping Stones",
+        "Glowing Cyan Water-Spirit Crystals",
+        "Swirling Spirit Water Vortices"
+      ],
+      "palette": [
+        {
+          "name": "Spirit Turquoise",
+          "hex": "#79C4C0"
+        },
+        {
+          "name": "Jade Flagstone",
+          "hex": "#94BAA9"
+        },
+        {
+          "name": "Aqua Crystal",
+          "hex": "#4EE2EC"
+        },
+        {
+          "name": "Deep Current",
+          "hex": "#4B8E92"
+        }
+      ]
+    },
+    {
+      "id": "dominion-thunder",
+      "title": "09 · Thunder Realm",
+      "category": "Tileset",
+      "zone": "Thunder · Lei",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Cracked Thunder Earth",
+        "Storm-Fissure Ground",
+        "Storm-Slate Road N",
+        "Ochre Cracked Soil",
+        "Thunder Chasm Floor",
+        "Fractured Ochre Plain",
+        "Storm-Slate Road S",
+        "Jagged Gorge Cliff",
+        "Plateau Cliff West",
+        "Bagua Thunder Array",
+        "Bagua Spirit Array",
+        "Thunder-Talisman Stele",
+        "Thunder Stele SW",
+        "Daoist Lightning Stele",
+        "Lightning-Struck Boulder",
+        "Arcing Storm Rock"
+      ],
+      "zipPath": "03_tilesets/dominions/09_thunder_realm.jpg",
+      "contents": [
+        "Fractured Ochre Plains & Storm-Slate Road",
+        "Jagged Plateau Gorge Cliffs",
+        "Glowing Cyan Bagua Thunder Array Plates",
+        "Daoist Thunder Steles & Arcing Rocks"
+      ],
+      "palette": [
+        {
+          "name": "Thunder Ochre",
+          "hex": "#D69D5E"
+        },
+        {
+          "name": "Storm Slate",
+          "hex": "#526270"
+        },
+        {
+          "name": "Bagua Lightning",
+          "hex": "#6CE5E8"
+        },
+        {
+          "name": "Charred Rock",
+          "hex": "#635C56"
+        }
+      ]
+    },
+    {
+      "id": "dominion-wind",
+      "title": "10 · Wind Realm",
+      "category": "Tileset",
+      "zone": "Wind · Feng",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Golden Reed Grass",
+        "Swaying Autumn Reeds",
+        "Windswept Dirt Trail",
+        "Plateau Cliff NE",
+        "Autumn Meadow West",
+        "Wind-Swept Path",
+        "Plateau Rim East",
+        "Sheer Cliff Edge",
+        "Daoist Wind Banner",
+        "Fluttering Wind Banner",
+        "Wind-Bell Lantern A",
+        "Bronze Bell Pavilion",
+        "Wind-Bell Lantern B",
+        "Stone Wind Lantern",
+        "Tall Autumn Reeds",
+        "Wind-Bent Grass"
+      ],
+      "zipPath": "03_tilesets/dominions/10_wind_realm.jpg",
+      "contents": [
+        "Golden Autumn Reeds & Windswept Trail",
+        "Highland Plateau Cliff Edges",
+        "Calligraphy Daoist Wind Banners (風靈)",
+        "Hanging Bronze Wind-Bell Stone Lanterns"
+      ],
+      "palette": [
+        {
+          "name": "Autumn Reed",
+          "hex": "#D6B86C"
+        },
+        {
+          "name": "Windswept Sand",
+          "hex": "#DFC58D"
+        },
+        {
+          "name": "Banner Jade",
+          "hex": "#B4C9B8"
+        },
+        {
+          "name": "Bell Granite",
+          "hex": "#8F8B82"
+        }
+      ]
+    },
+    {
+      "id": "dominion-earth",
+      "title": "11 · Earth Realm",
+      "category": "Tileset",
+      "zone": "Earth · Tu",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Cracked Sandstone Floor",
+        "Sandstone Paving",
+        "Cavern Mouth Rock",
+        "Amber Spirit-Ore Vein",
+        "Cliffside Terrace W",
+        "Stepped Stone Stairway",
+        "Winding Gorge Steps",
+        "Mossy Cliff Terrace E",
+        "Canyon Cave Wall",
+        "Carved Cavern Portal",
+        "Broad Stone Staircase",
+        "Deep Grotto Cavern",
+        "Canyon Floor SW",
+        "Glowing Amber Crystal",
+        "Stone Grotto Lantern A",
+        "Stone Grotto Lantern B"
+      ],
+      "zipPath": "03_tilesets/dominions/11_earth_realm.jpg",
+      "contents": [
+        "Cracked Sandstone & Stepped Cliff Stairs",
+        "Carved Cloud-Scroll Grotto Portal",
+        "Glowing Amber Earth-Spirit Ore & Crystals",
+        "Stone Courtyard Grotto Lanterns"
+      ],
+      "palette": [
+        {
+          "name": "Canyon Clay",
+          "hex": "#C6B69C"
+        },
+        {
+          "name": "Amber Spirit Ore",
+          "hex": "#F59E0B"
+        },
+        {
+          "name": "Terrace Moss",
+          "hex": "#7C945C"
+        },
+        {
+          "name": "Grotto Shadow",
+          "hex": "#544B43"
+        }
+      ]
+    },
+    {
+      "id": "dominion-wood",
+      "title": "12 · Wood Realm",
+      "category": "Tileset",
+      "zone": "Wood · Mu",
+      "aspectRatio": "1:1",
+      "recommendedGrid": "4x4",
+      "cellLabels": [
+        "Deep Emerald Turf",
+        "Forest Fern Corner",
+        "Woodland Dirt Trail",
+        "Ancient Tree Roots N",
+        "Gnarled Spirit Trunk",
+        "Ancient Canopy Heart",
+        "Pink Spirit Blossoms",
+        "Winding Woodland Path",
+        "Twisted Root Bridge",
+        "Emerald Wood-Heart Shrine",
+        "Tangled Spirit Roots",
+        "Forest Trail Mid",
+        "Mossy Forest Floor",
+        "Woodland Fern Trail",
+        "Lush Jungle Ferns",
+        "Pink Blossom Glade"
+      ],
+      "zipPath": "03_tilesets/dominions/12_wood_realm.jpg",
+      "contents": [
+        "Deep Emerald Forest Turf & Fern Clusters",
+        "Winding Woodland Paths & Pink Blossoms",
+        "Ancient Tangled Spirit Tree Roots",
+        "Glowing Emerald Wood-Heart Shrine"
+      ],
+      "palette": [
+        {
+          "name": "Canopy Emerald",
+          "hex": "#486E42"
+        },
+        {
+          "name": "Woodland Path",
+          "hex": "#88745B"
+        },
+        {
+          "name": "Heart Spirit Jade",
+          "hex": "#34D399"
+        },
+        {
+          "name": "Blossom Pink",
+          "hex": "#E59BB0"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "C001",
+      "num": 1,
+      "realm": "cultivator",
+      "classKey": "kiem_tu",
+      "title": "Sword Disciple",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/sword_disciple/C001_male_youth.png"
+    },
+    {
+      "id": "C002",
+      "num": 2,
+      "realm": "cultivator",
+      "classKey": "kiem_tu",
+      "title": "Sword Disciple",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/sword_disciple/C002_male_young_adult.png"
+    },
+    {
+      "id": "C003",
+      "num": 3,
+      "realm": "cultivator",
+      "classKey": "kiem_tu",
+      "title": "Sword Disciple",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/sword_disciple/C003_male_middle_aged.png"
+    },
+    {
+      "id": "C004",
+      "num": 4,
+      "realm": "cultivator",
+      "classKey": "kiem_tu",
+      "title": "Sword Disciple",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/sword_disciple/C004_male_elder.png"
+    },
+    {
+      "id": "C005",
+      "num": 5,
+      "realm": "cultivator",
+      "classKey": "kiem_tu",
+      "title": "Sword Disciple",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/sword_disciple/C005_female_youth.png"
+    },
+    {
+      "id": "C006",
+      "num": 6,
+      "realm": "cultivator",
+      "classKey": "kiem_tu",
+      "title": "Sword Disciple",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/sword_disciple/C006_female_young_adult.png"
+    },
+    {
+      "id": "C007",
+      "num": 7,
+      "realm": "cultivator",
+      "classKey": "kiem_tu",
+      "title": "Sword Disciple",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/sword_disciple/C007_female_middle_aged.png"
+    },
+    {
+      "id": "C008",
+      "num": 8,
+      "realm": "cultivator",
+      "classKey": "kiem_tu",
+      "title": "Sword Disciple",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/sword_disciple/C008_female_elder.png"
+    },
+    {
+      "id": "C009",
+      "num": 9,
+      "realm": "cultivator",
+      "classKey": "thuong_dan",
+      "title": "Commoner",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/commoner/C009_male_youth.png"
+    },
+    {
+      "id": "C010",
+      "num": 10,
+      "realm": "cultivator",
+      "classKey": "thuong_dan",
+      "title": "Commoner",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/commoner/C010_male_young_adult.png"
+    },
+    {
+      "id": "C011",
+      "num": 11,
+      "realm": "cultivator",
+      "classKey": "thuong_dan",
+      "title": "Commoner",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/commoner/C011_male_middle_aged.png"
+    },
+    {
+      "id": "C012",
+      "num": 12,
+      "realm": "cultivator",
+      "classKey": "thuong_dan",
+      "title": "Commoner",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/commoner/C012_male_elder.png"
+    },
+    {
+      "id": "C013",
+      "num": 13,
+      "realm": "cultivator",
+      "classKey": "thuong_dan",
+      "title": "Commoner",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/commoner/C013_female_youth.png"
+    },
+    {
+      "id": "C014",
+      "num": 14,
+      "realm": "cultivator",
+      "classKey": "thuong_dan",
+      "title": "Commoner",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/commoner/C014_female_young_adult.png"
+    },
+    {
+      "id": "C015",
+      "num": 15,
+      "realm": "cultivator",
+      "classKey": "thuong_dan",
+      "title": "Commoner",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/commoner/C015_female_middle_aged.png"
+    },
+    {
+      "id": "C016",
+      "num": 16,
+      "realm": "cultivator",
+      "classKey": "thuong_dan",
+      "title": "Commoner",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/commoner/C016_female_elder.png"
+    },
+    {
+      "id": "C017",
+      "num": 17,
+      "realm": "cultivator",
+      "classKey": "thanh_van_kiem",
+      "title": "Azure Cloud Sword",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/azure_cloud_sword/C017_male_youth.png"
+    },
+    {
+      "id": "C018",
+      "num": 18,
+      "realm": "cultivator",
+      "classKey": "thanh_van_kiem",
+      "title": "Azure Cloud Sword",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/azure_cloud_sword/C018_male_young_adult.png"
+    },
+    {
+      "id": "C019",
+      "num": 19,
+      "realm": "cultivator",
+      "classKey": "thanh_van_kiem",
+      "title": "Azure Cloud Sword",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/azure_cloud_sword/C019_male_middle_aged.png"
+    },
+    {
+      "id": "C020",
+      "num": 20,
+      "realm": "cultivator",
+      "classKey": "thanh_van_kiem",
+      "title": "Azure Cloud Sword",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/azure_cloud_sword/C020_male_elder.png"
+    },
+    {
+      "id": "C021",
+      "num": 21,
+      "realm": "cultivator",
+      "classKey": "thanh_van_kiem",
+      "title": "Azure Cloud Sword",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/azure_cloud_sword/C021_female_youth.png"
+    },
+    {
+      "id": "C022",
+      "num": 22,
+      "realm": "cultivator",
+      "classKey": "thanh_van_kiem",
+      "title": "Azure Cloud Sword",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/azure_cloud_sword/C022_female_young_adult.png"
+    },
+    {
+      "id": "C023",
+      "num": 23,
+      "realm": "cultivator",
+      "classKey": "thanh_van_kiem",
+      "title": "Azure Cloud Sword",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/azure_cloud_sword/C023_female_middle_aged.png"
+    },
+    {
+      "id": "C024",
+      "num": 24,
+      "realm": "cultivator",
+      "classKey": "thanh_van_kiem",
+      "title": "Azure Cloud Sword",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/azure_cloud_sword/C024_female_elder.png"
+    },
+    {
+      "id": "C025",
+      "num": 25,
+      "realm": "cultivator",
+      "classKey": "tuyet_son_kiem",
+      "title": "Snow Peak Sword",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/snow_peak_sword/C025_male_youth.png"
+    },
+    {
+      "id": "C026",
+      "num": 26,
+      "realm": "cultivator",
+      "classKey": "tuyet_son_kiem",
+      "title": "Snow Peak Sword",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/snow_peak_sword/C026_male_young_adult.png"
+    },
+    {
+      "id": "C027",
+      "num": 27,
+      "realm": "cultivator",
+      "classKey": "tuyet_son_kiem",
+      "title": "Snow Peak Sword",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/snow_peak_sword/C027_male_middle_aged.png"
+    },
+    {
+      "id": "C028",
+      "num": 28,
+      "realm": "cultivator",
+      "classKey": "tuyet_son_kiem",
+      "title": "Snow Peak Sword",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/snow_peak_sword/C028_male_elder.png"
+    },
+    {
+      "id": "C029",
+      "num": 29,
+      "realm": "cultivator",
+      "classKey": "tuyet_son_kiem",
+      "title": "Snow Peak Sword",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/snow_peak_sword/C029_female_youth.png"
+    },
+    {
+      "id": "C030",
+      "num": 30,
+      "realm": "cultivator",
+      "classKey": "tuyet_son_kiem",
+      "title": "Snow Peak Sword",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/snow_peak_sword/C030_female_young_adult.png"
+    },
+    {
+      "id": "C031",
+      "num": 31,
+      "realm": "cultivator",
+      "classKey": "tuyet_son_kiem",
+      "title": "Snow Peak Sword",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/snow_peak_sword/C031_female_middle_aged.png"
+    },
+    {
+      "id": "C032",
+      "num": 32,
+      "realm": "cultivator",
+      "classKey": "tuyet_son_kiem",
+      "title": "Snow Peak Sword",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/snow_peak_sword/C032_female_elder.png"
+    },
+    {
+      "id": "C033",
+      "num": 33,
+      "realm": "cultivator",
+      "classKey": "dan_duoc_su",
+      "title": "Elixir Alchemist",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/elixir_alchemist/C033_male_youth.png"
+    },
+    {
+      "id": "C034",
+      "num": 34,
+      "realm": "cultivator",
+      "classKey": "dan_duoc_su",
+      "title": "Elixir Alchemist",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/elixir_alchemist/C034_male_young_adult.png"
+    },
+    {
+      "id": "C035",
+      "num": 35,
+      "realm": "cultivator",
+      "classKey": "dan_duoc_su",
+      "title": "Elixir Alchemist",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/elixir_alchemist/C035_male_middle_aged.png"
+    },
+    {
+      "id": "C036",
+      "num": 36,
+      "realm": "cultivator",
+      "classKey": "dan_duoc_su",
+      "title": "Elixir Alchemist",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/elixir_alchemist/C036_male_elder.png"
+    },
+    {
+      "id": "C037",
+      "num": 37,
+      "realm": "cultivator",
+      "classKey": "dan_duoc_su",
+      "title": "Elixir Alchemist",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/elixir_alchemist/C037_female_youth.png"
+    },
+    {
+      "id": "C038",
+      "num": 38,
+      "realm": "cultivator",
+      "classKey": "dan_duoc_su",
+      "title": "Elixir Alchemist",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/elixir_alchemist/C038_female_young_adult.png"
+    },
+    {
+      "id": "C039",
+      "num": 39,
+      "realm": "cultivator",
+      "classKey": "dan_duoc_su",
+      "title": "Elixir Alchemist",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/elixir_alchemist/C039_female_middle_aged.png"
+    },
+    {
+      "id": "C040",
+      "num": 40,
+      "realm": "cultivator",
+      "classKey": "dan_duoc_su",
+      "title": "Elixir Alchemist",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/elixir_alchemist/C040_female_elder.png"
+    },
+    {
+      "id": "C041",
+      "num": 41,
+      "realm": "cultivator",
+      "classKey": "luyen_khi_su",
+      "title": "Spirit Artificer",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/spirit_artificer/C041_male_youth.png"
+    },
+    {
+      "id": "C042",
+      "num": 42,
+      "realm": "cultivator",
+      "classKey": "luyen_khi_su",
+      "title": "Spirit Artificer",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/spirit_artificer/C042_male_young_adult.png"
+    },
+    {
+      "id": "C043",
+      "num": 43,
+      "realm": "cultivator",
+      "classKey": "luyen_khi_su",
+      "title": "Spirit Artificer",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/spirit_artificer/C043_male_middle_aged.png"
+    },
+    {
+      "id": "C044",
+      "num": 44,
+      "realm": "cultivator",
+      "classKey": "luyen_khi_su",
+      "title": "Spirit Artificer",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/spirit_artificer/C044_male_elder.png"
+    },
+    {
+      "id": "C045",
+      "num": 45,
+      "realm": "cultivator",
+      "classKey": "luyen_khi_su",
+      "title": "Spirit Artificer",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/spirit_artificer/C045_female_youth.png"
+    },
+    {
+      "id": "C046",
+      "num": 46,
+      "realm": "cultivator",
+      "classKey": "luyen_khi_su",
+      "title": "Spirit Artificer",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/spirit_artificer/C046_female_young_adult.png"
+    },
+    {
+      "id": "C047",
+      "num": 47,
+      "realm": "cultivator",
+      "classKey": "luyen_khi_su",
+      "title": "Spirit Artificer",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/spirit_artificer/C047_female_middle_aged.png"
+    },
+    {
+      "id": "C048",
+      "num": 48,
+      "realm": "cultivator",
+      "classKey": "luyen_khi_su",
+      "title": "Spirit Artificer",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/spirit_artificer/C048_female_elder.png"
+    },
+    {
+      "id": "C049",
+      "num": 49,
+      "realm": "cultivator",
+      "classKey": "dao_si",
+      "title": "Daoist Priest",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/daoist_priest/C049_male_youth.png"
+    },
+    {
+      "id": "C050",
+      "num": 50,
+      "realm": "cultivator",
+      "classKey": "dao_si",
+      "title": "Daoist Priest",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/daoist_priest/C050_male_young_adult.png"
+    },
+    {
+      "id": "C051",
+      "num": 51,
+      "realm": "cultivator",
+      "classKey": "dao_si",
+      "title": "Daoist Priest",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/daoist_priest/C051_male_middle_aged.png"
+    },
+    {
+      "id": "C052",
+      "num": 52,
+      "realm": "cultivator",
+      "classKey": "dao_si",
+      "title": "Daoist Priest",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/daoist_priest/C052_male_elder.png"
+    },
+    {
+      "id": "C053",
+      "num": 53,
+      "realm": "cultivator",
+      "classKey": "dao_co",
+      "title": "Daoist Priestess",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/daoist_priestess/C053_female_youth.png"
+    },
+    {
+      "id": "C054",
+      "num": 54,
+      "realm": "cultivator",
+      "classKey": "dao_co",
+      "title": "Daoist Priestess",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/daoist_priestess/C054_female_young_adult.png"
+    },
+    {
+      "id": "C055",
+      "num": 55,
+      "realm": "cultivator",
+      "classKey": "dao_co",
+      "title": "Daoist Priestess",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/daoist_priestess/C055_female_middle_aged.png"
+    },
+    {
+      "id": "C056",
+      "num": 56,
+      "realm": "cultivator",
+      "classKey": "dao_co",
+      "title": "Daoist Priestess",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/daoist_priestess/C056_female_elder.png"
+    },
+    {
+      "id": "C057",
+      "num": 57,
+      "realm": "cultivator",
+      "classKey": "phu_tran_su",
+      "title": "Talisman Master",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/talisman_master/C057_male_youth.png"
+    },
+    {
+      "id": "C058",
+      "num": 58,
+      "realm": "cultivator",
+      "classKey": "phu_tran_su",
+      "title": "Talisman Master",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/talisman_master/C058_male_young_adult.png"
+    },
+    {
+      "id": "C059",
+      "num": 59,
+      "realm": "cultivator",
+      "classKey": "phu_tran_su",
+      "title": "Talisman Master",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/talisman_master/C059_male_middle_aged.png"
+    },
+    {
+      "id": "C060",
+      "num": 60,
+      "realm": "cultivator",
+      "classKey": "phu_tran_su",
+      "title": "Talisman Master",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/talisman_master/C060_male_elder.png"
+    },
+    {
+      "id": "C061",
+      "num": 61,
+      "realm": "cultivator",
+      "classKey": "phu_tran_su",
+      "title": "Talisman Master",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/talisman_master/C061_female_youth.png"
+    },
+    {
+      "id": "C062",
+      "num": 62,
+      "realm": "cultivator",
+      "classKey": "phu_tran_su",
+      "title": "Talisman Master",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/talisman_master/C062_female_young_adult.png"
+    },
+    {
+      "id": "C063",
+      "num": 63,
+      "realm": "cultivator",
+      "classKey": "phu_tran_su",
+      "title": "Talisman Master",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/talisman_master/C063_female_middle_aged.png"
+    },
+    {
+      "id": "C064",
+      "num": 64,
+      "realm": "cultivator",
+      "classKey": "phu_tran_su",
+      "title": "Talisman Master",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/talisman_master/C064_female_elder.png"
+    },
+    {
+      "id": "C065",
+      "num": 65,
+      "realm": "cultivator",
+      "classKey": "phat_tu",
+      "title": "Buddhist Monk",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/buddhist_monk/C065_male_youth.png"
+    },
+    {
+      "id": "C066",
+      "num": 66,
+      "realm": "cultivator",
+      "classKey": "phat_tu",
+      "title": "Buddhist Monk",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/buddhist_monk/C066_male_young_adult.png"
+    },
+    {
+      "id": "C067",
+      "num": 67,
+      "realm": "cultivator",
+      "classKey": "phat_tu",
+      "title": "Buddhist Monk",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/buddhist_monk/C067_male_middle_aged.png"
+    },
+    {
+      "id": "C068",
+      "num": 68,
+      "realm": "cultivator",
+      "classKey": "phat_tu",
+      "title": "Buddhist Monk",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/buddhist_monk/C068_male_elder.png"
+    },
+    {
+      "id": "C069",
+      "num": 69,
+      "realm": "cultivator",
+      "classKey": "vo_tang",
+      "title": "Martial Monk",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/martial_monk/C069_male_youth.png"
+    },
+    {
+      "id": "C070",
+      "num": 70,
+      "realm": "cultivator",
+      "classKey": "vo_tang",
+      "title": "Martial Monk",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/martial_monk/C070_male_young_adult.png"
+    },
+    {
+      "id": "C071",
+      "num": 71,
+      "realm": "cultivator",
+      "classKey": "vo_tang",
+      "title": "Martial Monk",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/martial_monk/C071_male_middle_aged.png"
+    },
+    {
+      "id": "C072",
+      "num": 72,
+      "realm": "cultivator",
+      "classKey": "vo_tang",
+      "title": "Martial Monk",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/martial_monk/C072_male_elder.png"
+    },
+    {
+      "id": "C073",
+      "num": 73,
+      "realm": "cultivator",
+      "classKey": "ni_co",
+      "title": "Buddhist Nun",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/buddhist_nun/C073_female_youth.png"
+    },
+    {
+      "id": "C074",
+      "num": 74,
+      "realm": "cultivator",
+      "classKey": "ni_co",
+      "title": "Buddhist Nun",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/buddhist_nun/C074_female_young_adult.png"
+    },
+    {
+      "id": "C075",
+      "num": 75,
+      "realm": "cultivator",
+      "classKey": "ni_co",
+      "title": "Buddhist Nun",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/buddhist_nun/C075_female_middle_aged.png"
+    },
+    {
+      "id": "C076",
+      "num": 76,
+      "realm": "cultivator",
+      "classKey": "ni_co",
+      "title": "Buddhist Nun",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/buddhist_nun/C076_female_elder.png"
+    },
+    {
+      "id": "C077",
+      "num": 77,
+      "realm": "cultivator",
+      "classKey": "cu_si_ni",
+      "title": "Lay Devotee",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/lay_devotee/C077_female_youth.png"
+    },
+    {
+      "id": "C078",
+      "num": 78,
+      "realm": "cultivator",
+      "classKey": "cu_si_ni",
+      "title": "Lay Devotee",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/lay_devotee/C078_female_young_adult.png"
+    },
+    {
+      "id": "C079",
+      "num": 79,
+      "realm": "cultivator",
+      "classKey": "cu_si_ni",
+      "title": "Lay Devotee",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/lay_devotee/C079_female_middle_aged.png"
+    },
+    {
+      "id": "C080",
+      "num": 80,
+      "realm": "cultivator",
+      "classKey": "cu_si_ni",
+      "title": "Lay Devotee",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/lay_devotee/C080_female_elder.png"
+    },
+    {
+      "id": "C081",
+      "num": 81,
+      "realm": "cultivator",
+      "classKey": "the_tu",
+      "title": "Body Cultivator",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/body_cultivator/C081_male_youth.png"
+    },
+    {
+      "id": "C082",
+      "num": 82,
+      "realm": "cultivator",
+      "classKey": "the_tu",
+      "title": "Body Cultivator",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/body_cultivator/C082_male_young_adult.png"
+    },
+    {
+      "id": "C083",
+      "num": 83,
+      "realm": "cultivator",
+      "classKey": "the_tu",
+      "title": "Body Cultivator",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/body_cultivator/C083_male_middle_aged.png"
+    },
+    {
+      "id": "C084",
+      "num": 84,
+      "realm": "cultivator",
+      "classKey": "the_tu",
+      "title": "Body Cultivator",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/body_cultivator/C084_male_elder.png"
+    },
+    {
+      "id": "C085",
+      "num": 85,
+      "realm": "cultivator",
+      "classKey": "the_tu",
+      "title": "Body Cultivator",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/body_cultivator/C085_female_youth.png"
+    },
+    {
+      "id": "C086",
+      "num": 86,
+      "realm": "cultivator",
+      "classKey": "the_tu",
+      "title": "Body Cultivator",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/body_cultivator/C086_female_young_adult.png"
+    },
+    {
+      "id": "C087",
+      "num": 87,
+      "realm": "cultivator",
+      "classKey": "the_tu",
+      "title": "Body Cultivator",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/body_cultivator/C087_female_middle_aged.png"
+    },
+    {
+      "id": "C088",
+      "num": 88,
+      "realm": "cultivator",
+      "classKey": "the_tu",
+      "title": "Body Cultivator",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/body_cultivator/C088_female_elder.png"
+    },
+    {
+      "id": "C089",
+      "num": 89,
+      "realm": "cultivator",
+      "classKey": "tieu_su",
+      "title": "Xiao Disciple",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/xiao_disciple/C089_male_youth.png"
+    },
+    {
+      "id": "C090",
+      "num": 90,
+      "realm": "cultivator",
+      "classKey": "tieu_su",
+      "title": "Xiao Disciple",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/xiao_disciple/C090_male_young_adult.png"
+    },
+    {
+      "id": "C091",
+      "num": 91,
+      "realm": "cultivator",
+      "classKey": "tieu_su",
+      "title": "Xiao Disciple",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/xiao_disciple/C091_male_middle_aged.png"
+    },
+    {
+      "id": "C092",
+      "num": 92,
+      "realm": "cultivator",
+      "classKey": "tieu_su",
+      "title": "Xiao Disciple",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/xiao_disciple/C092_male_elder.png"
+    },
+    {
+      "id": "C093",
+      "num": 93,
+      "realm": "cultivator",
+      "classKey": "tieu_su",
+      "title": "Xiao Disciple",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/xiao_disciple/C093_female_youth.png"
+    },
+    {
+      "id": "C094",
+      "num": 94,
+      "realm": "cultivator",
+      "classKey": "tieu_su",
+      "title": "Xiao Disciple",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/xiao_disciple/C094_female_young_adult.png"
+    },
+    {
+      "id": "C095",
+      "num": 95,
+      "realm": "cultivator",
+      "classKey": "tieu_su",
+      "title": "Xiao Disciple",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/xiao_disciple/C095_female_middle_aged.png"
+    },
+    {
+      "id": "C096",
+      "num": 96,
+      "realm": "cultivator",
+      "classKey": "tieu_su",
+      "title": "Xiao Disciple",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/xiao_disciple/C096_female_elder.png"
+    },
+    {
+      "id": "C097",
+      "num": 97,
+      "realm": "cultivator",
+      "classKey": "tan_tu",
+      "title": "Rogue Cultivator",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/rogue_cultivator/C097_male_youth.png"
+    },
+    {
+      "id": "C098",
+      "num": 98,
+      "realm": "cultivator",
+      "classKey": "tan_tu",
+      "title": "Rogue Cultivator",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/rogue_cultivator/C098_male_young_adult.png"
+    },
+    {
+      "id": "C099",
+      "num": 99,
+      "realm": "cultivator",
+      "classKey": "tan_tu",
+      "title": "Rogue Cultivator",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/rogue_cultivator/C099_male_middle_aged.png"
+    },
+    {
+      "id": "C100",
+      "num": 100,
+      "realm": "cultivator",
+      "classKey": "tan_tu",
+      "title": "Rogue Cultivator",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/rogue_cultivator/C100_male_elder.png"
+    },
+    {
+      "id": "C101",
+      "num": 101,
+      "realm": "cultivator",
+      "classKey": "tan_tu",
+      "title": "Rogue Cultivator",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/rogue_cultivator/C101_female_youth.png"
+    },
+    {
+      "id": "C102",
+      "num": 102,
+      "realm": "cultivator",
+      "classKey": "tan_tu",
+      "title": "Rogue Cultivator",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/rogue_cultivator/C102_female_young_adult.png"
+    },
+    {
+      "id": "C103",
+      "num": 103,
+      "realm": "cultivator",
+      "classKey": "tan_tu",
+      "title": "Rogue Cultivator",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/rogue_cultivator/C103_female_middle_aged.png"
+    },
+    {
+      "id": "C104",
+      "num": 104,
+      "realm": "cultivator",
+      "classKey": "tan_tu",
+      "title": "Rogue Cultivator",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/rogue_cultivator/C104_female_elder.png"
+    },
+    {
+      "id": "C105",
+      "num": 105,
+      "realm": "cultivator",
+      "classKey": "tho_san_yeu",
+      "title": "Yao Hunter",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/yao_hunter/C105_male_youth.png"
+    },
+    {
+      "id": "C106",
+      "num": 106,
+      "realm": "cultivator",
+      "classKey": "tho_san_yeu",
+      "title": "Yao Hunter",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/yao_hunter/C106_male_young_adult.png"
+    },
+    {
+      "id": "C107",
+      "num": 107,
+      "realm": "cultivator",
+      "classKey": "tho_san_yeu",
+      "title": "Yao Hunter",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/yao_hunter/C107_male_middle_aged.png"
+    },
+    {
+      "id": "C108",
+      "num": 108,
+      "realm": "cultivator",
+      "classKey": "tho_san_yeu",
+      "title": "Yao Hunter",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/yao_hunter/C108_male_elder.png"
+    },
+    {
+      "id": "C109",
+      "num": 109,
+      "realm": "cultivator",
+      "classKey": "tho_san_yeu",
+      "title": "Yao Hunter",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/yao_hunter/C109_female_youth.png"
+    },
+    {
+      "id": "C110",
+      "num": 110,
+      "realm": "cultivator",
+      "classKey": "tho_san_yeu",
+      "title": "Yao Hunter",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/yao_hunter/C110_female_young_adult.png"
+    },
+    {
+      "id": "C111",
+      "num": 111,
+      "realm": "cultivator",
+      "classKey": "tho_san_yeu",
+      "title": "Yao Hunter",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/yao_hunter/C111_female_middle_aged.png"
+    },
+    {
+      "id": "C112",
+      "num": 112,
+      "realm": "cultivator",
+      "classKey": "tho_san_yeu",
+      "title": "Yao Hunter",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/yao_hunter/C112_female_elder.png"
+    },
+    {
+      "id": "C113",
+      "num": 113,
+      "realm": "cultivator",
+      "classKey": "thu_sinh",
+      "title": "Scholar",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/scholar/C113_male_youth.png"
+    },
+    {
+      "id": "C114",
+      "num": 114,
+      "realm": "cultivator",
+      "classKey": "thu_sinh",
+      "title": "Scholar",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/scholar/C114_male_young_adult.png"
+    },
+    {
+      "id": "C115",
+      "num": 115,
+      "realm": "cultivator",
+      "classKey": "thu_sinh",
+      "title": "Scholar",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/scholar/C115_male_middle_aged.png"
+    },
+    {
+      "id": "C116",
+      "num": 116,
+      "realm": "cultivator",
+      "classKey": "thu_sinh",
+      "title": "Scholar",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/scholar/C116_male_elder.png"
+    },
+    {
+      "id": "C117",
+      "num": 117,
+      "realm": "cultivator",
+      "classKey": "thu_sinh",
+      "title": "Scholar",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/scholar/C117_female_youth.png"
+    },
+    {
+      "id": "C118",
+      "num": 118,
+      "realm": "cultivator",
+      "classKey": "thu_sinh",
+      "title": "Scholar",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/scholar/C118_female_young_adult.png"
+    },
+    {
+      "id": "C119",
+      "num": 119,
+      "realm": "cultivator",
+      "classKey": "thu_sinh",
+      "title": "Scholar",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/scholar/C119_female_middle_aged.png"
+    },
+    {
+      "id": "C120",
+      "num": 120,
+      "realm": "cultivator",
+      "classKey": "thu_sinh",
+      "title": "Scholar",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/scholar/C120_female_elder.png"
+    },
+    {
+      "id": "C121",
+      "num": 121,
+      "realm": "cultivator",
+      "classKey": "cam_su",
+      "title": "Guqin Musician",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/guqin_musician/C121_male_youth.png"
+    },
+    {
+      "id": "C122",
+      "num": 122,
+      "realm": "cultivator",
+      "classKey": "cam_su",
+      "title": "Guqin Musician",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/guqin_musician/C122_male_young_adult.png"
+    },
+    {
+      "id": "C123",
+      "num": 123,
+      "realm": "cultivator",
+      "classKey": "cam_su",
+      "title": "Guqin Musician",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/guqin_musician/C123_male_middle_aged.png"
+    },
+    {
+      "id": "C124",
+      "num": 124,
+      "realm": "cultivator",
+      "classKey": "cam_su",
+      "title": "Guqin Musician",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/guqin_musician/C124_male_elder.png"
+    },
+    {
+      "id": "C125",
+      "num": 125,
+      "realm": "cultivator",
+      "classKey": "cam_su",
+      "title": "Guqin Musician",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/guqin_musician/C125_female_youth.png"
+    },
+    {
+      "id": "C126",
+      "num": 126,
+      "realm": "cultivator",
+      "classKey": "cam_su",
+      "title": "Guqin Musician",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/guqin_musician/C126_female_young_adult.png"
+    },
+    {
+      "id": "C127",
+      "num": 127,
+      "realm": "cultivator",
+      "classKey": "cam_su",
+      "title": "Guqin Musician",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/guqin_musician/C127_female_middle_aged.png"
+    },
+    {
+      "id": "C128",
+      "num": 128,
+      "realm": "cultivator",
+      "classKey": "cam_su",
+      "title": "Guqin Musician",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/guqin_musician/C128_female_elder.png"
+    },
+    {
+      "id": "C129",
+      "num": 129,
+      "realm": "cultivator",
+      "classKey": "sat_thu",
+      "title": "Shadow Assassin",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/shadow_assassin/C129_male_youth.png"
+    },
+    {
+      "id": "C130",
+      "num": 130,
+      "realm": "cultivator",
+      "classKey": "sat_thu",
+      "title": "Shadow Assassin",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/shadow_assassin/C130_male_young_adult.png"
+    },
+    {
+      "id": "C131",
+      "num": 131,
+      "realm": "cultivator",
+      "classKey": "sat_thu",
+      "title": "Shadow Assassin",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/shadow_assassin/C131_male_middle_aged.png"
+    },
+    {
+      "id": "C132",
+      "num": 132,
+      "realm": "cultivator",
+      "classKey": "sat_thu",
+      "title": "Shadow Assassin",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/shadow_assassin/C132_male_elder.png"
+    },
+    {
+      "id": "C133",
+      "num": 133,
+      "realm": "cultivator",
+      "classKey": "sat_thu",
+      "title": "Shadow Assassin",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/shadow_assassin/C133_female_youth.png"
+    },
+    {
+      "id": "C134",
+      "num": 134,
+      "realm": "cultivator",
+      "classKey": "sat_thu",
+      "title": "Shadow Assassin",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/shadow_assassin/C134_female_young_adult.png"
+    },
+    {
+      "id": "C135",
+      "num": 135,
+      "realm": "cultivator",
+      "classKey": "sat_thu",
+      "title": "Shadow Assassin",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/shadow_assassin/C135_female_middle_aged.png"
+    },
+    {
+      "id": "C136",
+      "num": 136,
+      "realm": "cultivator",
+      "classKey": "sat_thu",
+      "title": "Shadow Assassin",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/shadow_assassin/C136_female_elder.png"
+    },
+    {
+      "id": "C137",
+      "num": 137,
+      "realm": "cultivator",
+      "classKey": "doc_su",
+      "title": "Poison Master",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/poison_master/C137_male_youth.png"
+    },
+    {
+      "id": "C138",
+      "num": 138,
+      "realm": "cultivator",
+      "classKey": "doc_su",
+      "title": "Poison Master",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/poison_master/C138_male_young_adult.png"
+    },
+    {
+      "id": "C139",
+      "num": 139,
+      "realm": "cultivator",
+      "classKey": "doc_su",
+      "title": "Poison Master",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/poison_master/C139_male_middle_aged.png"
+    },
+    {
+      "id": "C140",
+      "num": 140,
+      "realm": "cultivator",
+      "classKey": "doc_su",
+      "title": "Poison Master",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/poison_master/C140_male_elder.png"
+    },
+    {
+      "id": "C141",
+      "num": 141,
+      "realm": "cultivator",
+      "classKey": "doc_su",
+      "title": "Poison Master",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/poison_master/C141_female_youth.png"
+    },
+    {
+      "id": "C142",
+      "num": 142,
+      "realm": "cultivator",
+      "classKey": "doc_su",
+      "title": "Poison Master",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/poison_master/C142_female_young_adult.png"
+    },
+    {
+      "id": "C143",
+      "num": 143,
+      "realm": "cultivator",
+      "classKey": "doc_su",
+      "title": "Poison Master",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/poison_master/C143_female_middle_aged.png"
+    },
+    {
+      "id": "C144",
+      "num": 144,
+      "realm": "cultivator",
+      "classKey": "doc_su",
+      "title": "Poison Master",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/poison_master/C144_female_elder.png"
+    },
+    {
+      "id": "C145",
+      "num": 145,
+      "realm": "cultivator",
+      "classKey": "thanh_tu",
+      "title": "Sacred Son",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/sacred_son/C145_male_youth.png"
+    },
+    {
+      "id": "C146",
+      "num": 146,
+      "realm": "cultivator",
+      "classKey": "thanh_tu",
+      "title": "Sacred Son",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/sacred_son/C146_male_young_adult.png"
+    },
+    {
+      "id": "C147",
+      "num": 147,
+      "realm": "cultivator",
+      "classKey": "thanh_tu",
+      "title": "Sacred Son",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/sacred_son/C147_male_middle_aged.png"
+    },
+    {
+      "id": "C148",
+      "num": 148,
+      "realm": "cultivator",
+      "classKey": "thanh_tu",
+      "title": "Sacred Son",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/sacred_son/C148_male_elder.png"
+    },
+    {
+      "id": "C149",
+      "num": 149,
+      "realm": "cultivator",
+      "classKey": "thanh_nu",
+      "title": "Holy Maiden",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/holy_maiden/C149_female_youth.png"
+    },
+    {
+      "id": "C150",
+      "num": 150,
+      "realm": "cultivator",
+      "classKey": "thanh_nu",
+      "title": "Holy Maiden",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/holy_maiden/C150_female_young_adult.png"
+    },
+    {
+      "id": "C151",
+      "num": 151,
+      "realm": "cultivator",
+      "classKey": "thanh_nu",
+      "title": "Holy Maiden",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/holy_maiden/C151_female_middle_aged.png"
+    },
+    {
+      "id": "C152",
+      "num": 152,
+      "realm": "cultivator",
+      "classKey": "thanh_nu",
+      "title": "Holy Maiden",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/holy_maiden/C152_female_elder.png"
+    },
+    {
+      "id": "C153",
+      "num": 153,
+      "realm": "cultivator",
+      "classKey": "chuong_mon",
+      "title": "Sect Master",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/sect_master/C153_male_youth.png"
+    },
+    {
+      "id": "C154",
+      "num": 154,
+      "realm": "cultivator",
+      "classKey": "chuong_mon",
+      "title": "Sect Master",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/sect_master/C154_male_young_adult.png"
+    },
+    {
+      "id": "C155",
+      "num": 155,
+      "realm": "cultivator",
+      "classKey": "chuong_mon",
+      "title": "Sect Master",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/sect_master/C155_male_middle_aged.png"
+    },
+    {
+      "id": "C156",
+      "num": 156,
+      "realm": "cultivator",
+      "classKey": "chuong_mon",
+      "title": "Sect Master",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/sect_master/C156_male_elder.png"
+    },
+    {
+      "id": "C157",
+      "num": 157,
+      "realm": "cultivator",
+      "classKey": "chuong_mon",
+      "title": "Sect Master",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/01_human_cultivators/sect_master/C157_female_youth.png"
+    },
+    {
+      "id": "C158",
+      "num": 158,
+      "realm": "cultivator",
+      "classKey": "chuong_mon",
+      "title": "Sect Master",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/01_human_cultivators/sect_master/C158_female_young_adult.png"
+    },
+    {
+      "id": "C159",
+      "num": 159,
+      "realm": "cultivator",
+      "classKey": "chuong_mon",
+      "title": "Sect Master",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/01_human_cultivators/sect_master/C159_female_middle_aged.png"
+    },
+    {
+      "id": "C160",
+      "num": 160,
+      "realm": "cultivator",
+      "classKey": "chuong_mon",
+      "title": "Sect Master",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/01_human_cultivators/sect_master/C160_female_elder.png"
+    },
+    {
+      "id": "C161",
+      "num": 161,
+      "realm": "jianghu",
+      "classKey": "hoang_toc",
+      "title": "Imperial Royal",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/imperial_royal/C161_male_youth.png"
+    },
+    {
+      "id": "C162",
+      "num": 162,
+      "realm": "jianghu",
+      "classKey": "hoang_toc",
+      "title": "Imperial Royal",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/imperial_royal/C162_male_young_adult.png"
+    },
+    {
+      "id": "C163",
+      "num": 163,
+      "realm": "jianghu",
+      "classKey": "hoang_toc",
+      "title": "Imperial Royal",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/imperial_royal/C163_male_middle_aged.png"
+    },
+    {
+      "id": "C164",
+      "num": 164,
+      "realm": "jianghu",
+      "classKey": "hoang_toc",
+      "title": "Imperial Royal",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/imperial_royal/C164_male_elder.png"
+    },
+    {
+      "id": "C165",
+      "num": 165,
+      "realm": "jianghu",
+      "classKey": "hoang_toc",
+      "title": "Imperial Royal",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/imperial_royal/C165_female_youth.png"
+    },
+    {
+      "id": "C166",
+      "num": 166,
+      "realm": "jianghu",
+      "classKey": "hoang_toc",
+      "title": "Imperial Royal",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/imperial_royal/C166_female_young_adult.png"
+    },
+    {
+      "id": "C167",
+      "num": 167,
+      "realm": "jianghu",
+      "classKey": "hoang_toc",
+      "title": "Imperial Royal",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/imperial_royal/C167_female_middle_aged.png"
+    },
+    {
+      "id": "C168",
+      "num": 168,
+      "realm": "jianghu",
+      "classKey": "hoang_toc",
+      "title": "Imperial Royal",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/imperial_royal/C168_female_elder.png"
+    },
+    {
+      "id": "C169",
+      "num": 169,
+      "realm": "jianghu",
+      "classKey": "quy_toc",
+      "title": "Noble Aristocrat",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/noble_aristocrat/C169_male_youth.png"
+    },
+    {
+      "id": "C170",
+      "num": 170,
+      "realm": "jianghu",
+      "classKey": "quy_toc",
+      "title": "Noble Aristocrat",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/noble_aristocrat/C170_male_young_adult.png"
+    },
+    {
+      "id": "C171",
+      "num": 171,
+      "realm": "jianghu",
+      "classKey": "quy_toc",
+      "title": "Noble Aristocrat",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/noble_aristocrat/C171_male_middle_aged.png"
+    },
+    {
+      "id": "C172",
+      "num": 172,
+      "realm": "jianghu",
+      "classKey": "quy_toc",
+      "title": "Noble Aristocrat",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/noble_aristocrat/C172_male_elder.png"
+    },
+    {
+      "id": "C173",
+      "num": 173,
+      "realm": "jianghu",
+      "classKey": "quy_toc",
+      "title": "Noble Aristocrat",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/noble_aristocrat/C173_female_youth.png"
+    },
+    {
+      "id": "C174",
+      "num": 174,
+      "realm": "jianghu",
+      "classKey": "quy_toc",
+      "title": "Noble Aristocrat",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/noble_aristocrat/C174_female_young_adult.png"
+    },
+    {
+      "id": "C175",
+      "num": 175,
+      "realm": "jianghu",
+      "classKey": "quy_toc",
+      "title": "Noble Aristocrat",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/noble_aristocrat/C175_female_middle_aged.png"
+    },
+    {
+      "id": "C176",
+      "num": 176,
+      "realm": "jianghu",
+      "classKey": "quy_toc",
+      "title": "Noble Aristocrat",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/noble_aristocrat/C176_female_elder.png"
+    },
+    {
+      "id": "C177",
+      "num": 177,
+      "realm": "jianghu",
+      "classKey": "quan_van",
+      "title": "Civil Official",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/civil_official/C177_male_youth.png"
+    },
+    {
+      "id": "C178",
+      "num": 178,
+      "realm": "jianghu",
+      "classKey": "quan_van",
+      "title": "Civil Official",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/civil_official/C178_male_young_adult.png"
+    },
+    {
+      "id": "C179",
+      "num": 179,
+      "realm": "jianghu",
+      "classKey": "quan_van",
+      "title": "Civil Official",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/civil_official/C179_male_middle_aged.png"
+    },
+    {
+      "id": "C180",
+      "num": 180,
+      "realm": "jianghu",
+      "classKey": "quan_van",
+      "title": "Civil Official",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/civil_official/C180_male_elder.png"
+    },
+    {
+      "id": "C181",
+      "num": 181,
+      "realm": "jianghu",
+      "classKey": "quan_vo",
+      "title": "Military Officer",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/military_officer/C181_male_youth.png"
+    },
+    {
+      "id": "C182",
+      "num": 182,
+      "realm": "jianghu",
+      "classKey": "quan_vo",
+      "title": "Military Officer",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/military_officer/C182_male_young_adult.png"
+    },
+    {
+      "id": "C183",
+      "num": 183,
+      "realm": "jianghu",
+      "classKey": "quan_vo",
+      "title": "Military Officer",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/military_officer/C183_male_middle_aged.png"
+    },
+    {
+      "id": "C184",
+      "num": 184,
+      "realm": "jianghu",
+      "classKey": "quan_vo",
+      "title": "Military Officer",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/military_officer/C184_male_elder.png"
+    },
+    {
+      "id": "C185",
+      "num": 185,
+      "realm": "jianghu",
+      "classKey": "nu_quan",
+      "title": "Lady Official",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/lady_official/C185_female_youth.png"
+    },
+    {
+      "id": "C186",
+      "num": 186,
+      "realm": "jianghu",
+      "classKey": "nu_quan",
+      "title": "Lady Official",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/lady_official/C186_female_young_adult.png"
+    },
+    {
+      "id": "C187",
+      "num": 187,
+      "realm": "jianghu",
+      "classKey": "nu_quan",
+      "title": "Lady Official",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/lady_official/C187_female_middle_aged.png"
+    },
+    {
+      "id": "C188",
+      "num": 188,
+      "realm": "jianghu",
+      "classKey": "nu_quan",
+      "title": "Lady Official",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/lady_official/C188_female_elder.png"
+    },
+    {
+      "id": "C189",
+      "num": 189,
+      "realm": "jianghu",
+      "classKey": "nu_tuong",
+      "title": "Valkyrie General",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/valkyrie_general/C189_female_youth.png"
+    },
+    {
+      "id": "C190",
+      "num": 190,
+      "realm": "jianghu",
+      "classKey": "nu_tuong",
+      "title": "Valkyrie General",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/valkyrie_general/C190_female_young_adult.png"
+    },
+    {
+      "id": "C191",
+      "num": 191,
+      "realm": "jianghu",
+      "classKey": "nu_tuong",
+      "title": "Valkyrie General",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/valkyrie_general/C191_female_middle_aged.png"
+    },
+    {
+      "id": "C192",
+      "num": 192,
+      "realm": "jianghu",
+      "classKey": "nu_tuong",
+      "title": "Valkyrie General",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/valkyrie_general/C192_female_elder.png"
+    },
+    {
+      "id": "C193",
+      "num": 193,
+      "realm": "jianghu",
+      "classKey": "thuong_nhan",
+      "title": "Merchant",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/merchant/C193_male_youth.png"
+    },
+    {
+      "id": "C194",
+      "num": 194,
+      "realm": "jianghu",
+      "classKey": "thuong_nhan",
+      "title": "Merchant",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/merchant/C194_male_young_adult.png"
+    },
+    {
+      "id": "C195",
+      "num": 195,
+      "realm": "jianghu",
+      "classKey": "thuong_nhan",
+      "title": "Merchant",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/merchant/C195_male_middle_aged.png"
+    },
+    {
+      "id": "C196",
+      "num": 196,
+      "realm": "jianghu",
+      "classKey": "thuong_nhan",
+      "title": "Merchant",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/merchant/C196_male_elder.png"
+    },
+    {
+      "id": "C197",
+      "num": 197,
+      "realm": "jianghu",
+      "classKey": "thuong_nhan",
+      "title": "Merchant",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/merchant/C197_female_youth.png"
+    },
+    {
+      "id": "C198",
+      "num": 198,
+      "realm": "jianghu",
+      "classKey": "thuong_nhan",
+      "title": "Merchant",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/merchant/C198_female_young_adult.png"
+    },
+    {
+      "id": "C199",
+      "num": 199,
+      "realm": "jianghu",
+      "classKey": "thuong_nhan",
+      "title": "Merchant",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/merchant/C199_female_middle_aged.png"
+    },
+    {
+      "id": "C200",
+      "num": 200,
+      "realm": "jianghu",
+      "classKey": "thuong_nhan",
+      "title": "Merchant",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/merchant/C200_female_elder.png"
+    },
+    {
+      "id": "C201",
+      "num": 201,
+      "realm": "jianghu",
+      "classKey": "tho_thu_cong",
+      "title": "Artisan",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/artisan/C201_male_youth.png"
+    },
+    {
+      "id": "C202",
+      "num": 202,
+      "realm": "jianghu",
+      "classKey": "tho_thu_cong",
+      "title": "Artisan",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/artisan/C202_male_young_adult.png"
+    },
+    {
+      "id": "C203",
+      "num": 203,
+      "realm": "jianghu",
+      "classKey": "tho_thu_cong",
+      "title": "Artisan",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/artisan/C203_male_middle_aged.png"
+    },
+    {
+      "id": "C204",
+      "num": 204,
+      "realm": "jianghu",
+      "classKey": "tho_thu_cong",
+      "title": "Artisan",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/artisan/C204_male_elder.png"
+    },
+    {
+      "id": "C205",
+      "num": 205,
+      "realm": "jianghu",
+      "classKey": "tho_thu_cong",
+      "title": "Artisan",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/artisan/C205_female_youth.png"
+    },
+    {
+      "id": "C206",
+      "num": 206,
+      "realm": "jianghu",
+      "classKey": "tho_thu_cong",
+      "title": "Artisan",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/artisan/C206_female_young_adult.png"
+    },
+    {
+      "id": "C207",
+      "num": 207,
+      "realm": "jianghu",
+      "classKey": "tho_thu_cong",
+      "title": "Artisan",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/artisan/C207_female_middle_aged.png"
+    },
+    {
+      "id": "C208",
+      "num": 208,
+      "realm": "jianghu",
+      "classKey": "tho_thu_cong",
+      "title": "Artisan",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/artisan/C208_female_elder.png"
+    },
+    {
+      "id": "C209",
+      "num": 209,
+      "realm": "jianghu",
+      "classKey": "nong_dan",
+      "title": "Farmer",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/farmer/C209_male_youth.png"
+    },
+    {
+      "id": "C210",
+      "num": 210,
+      "realm": "jianghu",
+      "classKey": "nong_dan",
+      "title": "Farmer",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/farmer/C210_male_young_adult.png"
+    },
+    {
+      "id": "C211",
+      "num": 211,
+      "realm": "jianghu",
+      "classKey": "nong_dan",
+      "title": "Farmer",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/farmer/C211_male_middle_aged.png"
+    },
+    {
+      "id": "C212",
+      "num": 212,
+      "realm": "jianghu",
+      "classKey": "nong_dan",
+      "title": "Farmer",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/farmer/C212_male_elder.png"
+    },
+    {
+      "id": "C213",
+      "num": 213,
+      "realm": "jianghu",
+      "classKey": "nong_dan",
+      "title": "Farmer",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/farmer/C213_female_youth.png"
+    },
+    {
+      "id": "C214",
+      "num": 214,
+      "realm": "jianghu",
+      "classKey": "nong_dan",
+      "title": "Farmer",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/farmer/C214_female_young_adult.png"
+    },
+    {
+      "id": "C215",
+      "num": 215,
+      "realm": "jianghu",
+      "classKey": "nong_dan",
+      "title": "Farmer",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/farmer/C215_female_middle_aged.png"
+    },
+    {
+      "id": "C216",
+      "num": 216,
+      "realm": "jianghu",
+      "classKey": "nong_dan",
+      "title": "Farmer",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/farmer/C216_female_elder.png"
+    },
+    {
+      "id": "C217",
+      "num": 217,
+      "realm": "jianghu",
+      "classKey": "ngu_ong",
+      "title": "Fisher",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/fisher/C217_male_youth.png"
+    },
+    {
+      "id": "C218",
+      "num": 218,
+      "realm": "jianghu",
+      "classKey": "ngu_ong",
+      "title": "Fisher",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/fisher/C218_male_young_adult.png"
+    },
+    {
+      "id": "C219",
+      "num": 219,
+      "realm": "jianghu",
+      "classKey": "ngu_ong",
+      "title": "Fisher",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/fisher/C219_male_middle_aged.png"
+    },
+    {
+      "id": "C220",
+      "num": 220,
+      "realm": "jianghu",
+      "classKey": "ngu_ong",
+      "title": "Fisher",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/fisher/C220_male_elder.png"
+    },
+    {
+      "id": "C221",
+      "num": 221,
+      "realm": "jianghu",
+      "classKey": "ngu_ong",
+      "title": "Fisher",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/fisher/C221_female_youth.png"
+    },
+    {
+      "id": "C222",
+      "num": 222,
+      "realm": "jianghu",
+      "classKey": "ngu_ong",
+      "title": "Fisher",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/fisher/C222_female_young_adult.png"
+    },
+    {
+      "id": "C223",
+      "num": 223,
+      "realm": "jianghu",
+      "classKey": "ngu_ong",
+      "title": "Fisher",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/fisher/C223_female_middle_aged.png"
+    },
+    {
+      "id": "C224",
+      "num": 224,
+      "realm": "jianghu",
+      "classKey": "ngu_ong",
+      "title": "Fisher",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/fisher/C224_female_elder.png"
+    },
+    {
+      "id": "C225",
+      "num": 225,
+      "realm": "jianghu",
+      "classKey": "nghe_nhan",
+      "title": "Craftsman",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/craftsman/C225_male_youth.png"
+    },
+    {
+      "id": "C226",
+      "num": 226,
+      "realm": "jianghu",
+      "classKey": "nghe_nhan",
+      "title": "Craftsman",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/craftsman/C226_male_young_adult.png"
+    },
+    {
+      "id": "C227",
+      "num": 227,
+      "realm": "jianghu",
+      "classKey": "nghe_nhan",
+      "title": "Craftsman",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/craftsman/C227_male_middle_aged.png"
+    },
+    {
+      "id": "C228",
+      "num": 228,
+      "realm": "jianghu",
+      "classKey": "nghe_nhan",
+      "title": "Craftsman",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/craftsman/C228_male_elder.png"
+    },
+    {
+      "id": "C229",
+      "num": 229,
+      "realm": "jianghu",
+      "classKey": "vu_nu",
+      "title": "Dancer",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/dancer/C229_female_youth.png"
+    },
+    {
+      "id": "C230",
+      "num": 230,
+      "realm": "jianghu",
+      "classKey": "vu_nu",
+      "title": "Dancer",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/dancer/C230_female_young_adult.png"
+    },
+    {
+      "id": "C231",
+      "num": 231,
+      "realm": "jianghu",
+      "classKey": "vu_nu",
+      "title": "Dancer",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/dancer/C231_female_middle_aged.png"
+    },
+    {
+      "id": "C232",
+      "num": 232,
+      "realm": "jianghu",
+      "classKey": "vu_nu",
+      "title": "Dancer",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/dancer/C232_female_elder.png"
+    },
+    {
+      "id": "C233",
+      "num": 233,
+      "realm": "jianghu",
+      "classKey": "dao_hat",
+      "title": "Opera Performer",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/opera_performer/C233_male_youth.png"
+    },
+    {
+      "id": "C234",
+      "num": 234,
+      "realm": "jianghu",
+      "classKey": "dao_hat",
+      "title": "Opera Performer",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/opera_performer/C234_male_young_adult.png"
+    },
+    {
+      "id": "C235",
+      "num": 235,
+      "realm": "jianghu",
+      "classKey": "dao_hat",
+      "title": "Opera Performer",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/opera_performer/C235_male_middle_aged.png"
+    },
+    {
+      "id": "C236",
+      "num": 236,
+      "realm": "jianghu",
+      "classKey": "dao_hat",
+      "title": "Opera Performer",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/opera_performer/C236_male_elder.png"
+    },
+    {
+      "id": "C237",
+      "num": 237,
+      "realm": "jianghu",
+      "classKey": "dao_hat",
+      "title": "Opera Performer",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/opera_performer/C237_female_youth.png"
+    },
+    {
+      "id": "C238",
+      "num": 238,
+      "realm": "jianghu",
+      "classKey": "dao_hat",
+      "title": "Opera Performer",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/opera_performer/C238_female_young_adult.png"
+    },
+    {
+      "id": "C239",
+      "num": 239,
+      "realm": "jianghu",
+      "classKey": "dao_hat",
+      "title": "Opera Performer",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/opera_performer/C239_female_middle_aged.png"
+    },
+    {
+      "id": "C240",
+      "num": 240,
+      "realm": "jianghu",
+      "classKey": "dao_hat",
+      "title": "Opera Performer",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/opera_performer/C240_female_elder.png"
+    },
+    {
+      "id": "C241",
+      "num": 241,
+      "realm": "jianghu",
+      "classKey": "cai_bang",
+      "title": "Beggar Sect",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/beggar_sect/C241_male_youth.png"
+    },
+    {
+      "id": "C242",
+      "num": 242,
+      "realm": "jianghu",
+      "classKey": "cai_bang",
+      "title": "Beggar Sect",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/beggar_sect/C242_male_young_adult.png"
+    },
+    {
+      "id": "C243",
+      "num": 243,
+      "realm": "jianghu",
+      "classKey": "cai_bang",
+      "title": "Beggar Sect",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/beggar_sect/C243_male_middle_aged.png"
+    },
+    {
+      "id": "C244",
+      "num": 244,
+      "realm": "jianghu",
+      "classKey": "cai_bang",
+      "title": "Beggar Sect",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/beggar_sect/C244_male_elder.png"
+    },
+    {
+      "id": "C245",
+      "num": 245,
+      "realm": "jianghu",
+      "classKey": "cai_bang",
+      "title": "Beggar Sect",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/beggar_sect/C245_female_youth.png"
+    },
+    {
+      "id": "C246",
+      "num": 246,
+      "realm": "jianghu",
+      "classKey": "cai_bang",
+      "title": "Beggar Sect",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/beggar_sect/C246_female_young_adult.png"
+    },
+    {
+      "id": "C247",
+      "num": 247,
+      "realm": "jianghu",
+      "classKey": "cai_bang",
+      "title": "Beggar Sect",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/beggar_sect/C247_female_middle_aged.png"
+    },
+    {
+      "id": "C248",
+      "num": 248,
+      "realm": "jianghu",
+      "classKey": "cai_bang",
+      "title": "Beggar Sect",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/beggar_sect/C248_female_elder.png"
+    },
+    {
+      "id": "C249",
+      "num": 249,
+      "realm": "jianghu",
+      "classKey": "son_tac",
+      "title": "Mountain Bandit",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/mountain_bandit/C249_male_youth.png"
+    },
+    {
+      "id": "C250",
+      "num": 250,
+      "realm": "jianghu",
+      "classKey": "son_tac",
+      "title": "Mountain Bandit",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/mountain_bandit/C250_male_young_adult.png"
+    },
+    {
+      "id": "C251",
+      "num": 251,
+      "realm": "jianghu",
+      "classKey": "son_tac",
+      "title": "Mountain Bandit",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/mountain_bandit/C251_male_middle_aged.png"
+    },
+    {
+      "id": "C252",
+      "num": 252,
+      "realm": "jianghu",
+      "classKey": "son_tac",
+      "title": "Mountain Bandit",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/mountain_bandit/C252_male_elder.png"
+    },
+    {
+      "id": "C253",
+      "num": 253,
+      "realm": "jianghu",
+      "classKey": "son_tac",
+      "title": "Mountain Bandit",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/02_mortal_and_jianghu/mountain_bandit/C253_female_youth.png"
+    },
+    {
+      "id": "C254",
+      "num": 254,
+      "realm": "jianghu",
+      "classKey": "son_tac",
+      "title": "Mountain Bandit",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/02_mortal_and_jianghu/mountain_bandit/C254_female_young_adult.png"
+    },
+    {
+      "id": "C255",
+      "num": 255,
+      "realm": "jianghu",
+      "classKey": "son_tac",
+      "title": "Mountain Bandit",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/02_mortal_and_jianghu/mountain_bandit/C255_female_middle_aged.png"
+    },
+    {
+      "id": "C256",
+      "num": 256,
+      "realm": "jianghu",
+      "classKey": "son_tac",
+      "title": "Mountain Bandit",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/02_mortal_and_jianghu/mountain_bandit/C256_female_elder.png"
+    },
+    {
+      "id": "C257",
+      "num": 257,
+      "realm": "yao",
+      "classKey": "ho_yeu_quy",
+      "title": "Fox Yao Noble",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao_noble/C257_male_youth.png"
+    },
+    {
+      "id": "C258",
+      "num": 258,
+      "realm": "yao",
+      "classKey": "ho_yeu_quy",
+      "title": "Fox Yao Noble",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao_noble/C258_male_young_adult.png"
+    },
+    {
+      "id": "C259",
+      "num": 259,
+      "realm": "yao",
+      "classKey": "ho_yeu_quy",
+      "title": "Fox Yao Noble",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao_noble/C259_male_middle_aged.png"
+    },
+    {
+      "id": "C260",
+      "num": 260,
+      "realm": "yao",
+      "classKey": "ho_yeu_quy",
+      "title": "Fox Yao Noble",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao_noble/C260_male_elder.png"
+    },
+    {
+      "id": "C261",
+      "num": 261,
+      "realm": "yao",
+      "classKey": "ho_yeu_quy",
+      "title": "Fox Yao Noble",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao_noble/C261_female_youth.png"
+    },
+    {
+      "id": "C262",
+      "num": 262,
+      "realm": "yao",
+      "classKey": "ho_yeu_quy",
+      "title": "Fox Yao Noble",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao_noble/C262_female_young_adult.png"
+    },
+    {
+      "id": "C263",
+      "num": 263,
+      "realm": "yao",
+      "classKey": "ho_yeu_quy",
+      "title": "Fox Yao Noble",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao_noble/C263_female_middle_aged.png"
+    },
+    {
+      "id": "C264",
+      "num": 264,
+      "realm": "yao",
+      "classKey": "ho_yeu_quy",
+      "title": "Fox Yao Noble",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao_noble/C264_female_elder.png"
+    },
+    {
+      "id": "C265",
+      "num": 265,
+      "realm": "yao",
+      "classKey": "ho_yeu_dan",
+      "title": "Fox Yao",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao/C265_male_youth.png"
+    },
+    {
+      "id": "C266",
+      "num": 266,
+      "realm": "yao",
+      "classKey": "ho_yeu_dan",
+      "title": "Fox Yao",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao/C266_male_young_adult.png"
+    },
+    {
+      "id": "C267",
+      "num": 267,
+      "realm": "yao",
+      "classKey": "ho_yeu_dan",
+      "title": "Fox Yao",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao/C267_male_middle_aged.png"
+    },
+    {
+      "id": "C268",
+      "num": 268,
+      "realm": "yao",
+      "classKey": "ho_yeu_dan",
+      "title": "Fox Yao",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao/C268_male_elder.png"
+    },
+    {
+      "id": "C269",
+      "num": 269,
+      "realm": "yao",
+      "classKey": "ho_yeu_dan",
+      "title": "Fox Yao",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao/C269_female_youth.png"
+    },
+    {
+      "id": "C270",
+      "num": 270,
+      "realm": "yao",
+      "classKey": "ho_yeu_dan",
+      "title": "Fox Yao",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao/C270_female_young_adult.png"
+    },
+    {
+      "id": "C271",
+      "num": 271,
+      "realm": "yao",
+      "classKey": "ho_yeu_dan",
+      "title": "Fox Yao",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao/C271_female_middle_aged.png"
+    },
+    {
+      "id": "C272",
+      "num": 272,
+      "realm": "yao",
+      "classKey": "ho_yeu_dan",
+      "title": "Fox Yao",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/fox_yao/C272_female_elder.png"
+    },
+    {
+      "id": "C273",
+      "num": 273,
+      "realm": "yao",
+      "classKey": "lang_yeu",
+      "title": "Wolf Yao",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/wolf_yao/C273_male_youth.png"
+    },
+    {
+      "id": "C274",
+      "num": 274,
+      "realm": "yao",
+      "classKey": "lang_yeu",
+      "title": "Wolf Yao",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/wolf_yao/C274_male_young_adult.png"
+    },
+    {
+      "id": "C275",
+      "num": 275,
+      "realm": "yao",
+      "classKey": "lang_yeu",
+      "title": "Wolf Yao",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/wolf_yao/C275_male_middle_aged.png"
+    },
+    {
+      "id": "C276",
+      "num": 276,
+      "realm": "yao",
+      "classKey": "lang_yeu",
+      "title": "Wolf Yao",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/wolf_yao/C276_male_elder.png"
+    },
+    {
+      "id": "C277",
+      "num": 277,
+      "realm": "yao",
+      "classKey": "lang_yeu",
+      "title": "Wolf Yao",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/wolf_yao/C277_female_youth.png"
+    },
+    {
+      "id": "C278",
+      "num": 278,
+      "realm": "yao",
+      "classKey": "lang_yeu",
+      "title": "Wolf Yao",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/wolf_yao/C278_female_young_adult.png"
+    },
+    {
+      "id": "C279",
+      "num": 279,
+      "realm": "yao",
+      "classKey": "lang_yeu",
+      "title": "Wolf Yao",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/wolf_yao/C279_female_middle_aged.png"
+    },
+    {
+      "id": "C280",
+      "num": 280,
+      "realm": "yao",
+      "classKey": "lang_yeu",
+      "title": "Wolf Yao",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/wolf_yao/C280_female_elder.png"
+    },
+    {
+      "id": "C281",
+      "num": 281,
+      "realm": "yao",
+      "classKey": "ho_yeu_chien",
+      "title": "Tiger Yao Warrior",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/tiger_yao_warrior/C281_male_youth.png"
+    },
+    {
+      "id": "C282",
+      "num": 282,
+      "realm": "yao",
+      "classKey": "ho_yeu_chien",
+      "title": "Tiger Yao Warrior",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/tiger_yao_warrior/C282_male_young_adult.png"
+    },
+    {
+      "id": "C283",
+      "num": 283,
+      "realm": "yao",
+      "classKey": "ho_yeu_chien",
+      "title": "Tiger Yao Warrior",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/tiger_yao_warrior/C283_male_middle_aged.png"
+    },
+    {
+      "id": "C284",
+      "num": 284,
+      "realm": "yao",
+      "classKey": "ho_yeu_chien",
+      "title": "Tiger Yao Warrior",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/tiger_yao_warrior/C284_male_elder.png"
+    },
+    {
+      "id": "C285",
+      "num": 285,
+      "realm": "yao",
+      "classKey": "ho_yeu_chien",
+      "title": "Tiger Yao Warrior",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/tiger_yao_warrior/C285_female_youth.png"
+    },
+    {
+      "id": "C286",
+      "num": 286,
+      "realm": "yao",
+      "classKey": "ho_yeu_chien",
+      "title": "Tiger Yao Warrior",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/tiger_yao_warrior/C286_female_young_adult.png"
+    },
+    {
+      "id": "C287",
+      "num": 287,
+      "realm": "yao",
+      "classKey": "ho_yeu_chien",
+      "title": "Tiger Yao Warrior",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/tiger_yao_warrior/C287_female_middle_aged.png"
+    },
+    {
+      "id": "C288",
+      "num": 288,
+      "realm": "yao",
+      "classKey": "ho_yeu_chien",
+      "title": "Tiger Yao Warrior",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/tiger_yao_warrior/C288_female_elder.png"
+    },
+    {
+      "id": "C289",
+      "num": 289,
+      "realm": "yao",
+      "classKey": "xa_yeu",
+      "title": "Serpent Yao",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/serpent_yao/C289_male_youth.png"
+    },
+    {
+      "id": "C290",
+      "num": 290,
+      "realm": "yao",
+      "classKey": "xa_yeu",
+      "title": "Serpent Yao",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/serpent_yao/C290_male_young_adult.png"
+    },
+    {
+      "id": "C291",
+      "num": 291,
+      "realm": "yao",
+      "classKey": "xa_yeu",
+      "title": "Serpent Yao",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/serpent_yao/C291_male_middle_aged.png"
+    },
+    {
+      "id": "C292",
+      "num": 292,
+      "realm": "yao",
+      "classKey": "xa_yeu",
+      "title": "Serpent Yao",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/serpent_yao/C292_male_elder.png"
+    },
+    {
+      "id": "C293",
+      "num": 293,
+      "realm": "yao",
+      "classKey": "xa_yeu",
+      "title": "Serpent Yao",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/serpent_yao/C293_female_youth.png"
+    },
+    {
+      "id": "C294",
+      "num": 294,
+      "realm": "yao",
+      "classKey": "xa_yeu",
+      "title": "Serpent Yao",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/serpent_yao/C294_female_young_adult.png"
+    },
+    {
+      "id": "C295",
+      "num": 295,
+      "realm": "yao",
+      "classKey": "xa_yeu",
+      "title": "Serpent Yao",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/serpent_yao/C295_female_middle_aged.png"
+    },
+    {
+      "id": "C296",
+      "num": 296,
+      "realm": "yao",
+      "classKey": "xa_yeu",
+      "title": "Serpent Yao",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/serpent_yao/C296_female_elder.png"
+    },
+    {
+      "id": "C297",
+      "num": 297,
+      "realm": "yao",
+      "classKey": "ung_hac_yeu",
+      "title": "Hawk & Crane Yao",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/hawk_crane_yao/C297_male_youth.png"
+    },
+    {
+      "id": "C298",
+      "num": 298,
+      "realm": "yao",
+      "classKey": "ung_hac_yeu",
+      "title": "Hawk & Crane Yao",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/hawk_crane_yao/C298_male_young_adult.png"
+    },
+    {
+      "id": "C299",
+      "num": 299,
+      "realm": "yao",
+      "classKey": "ung_hac_yeu",
+      "title": "Hawk & Crane Yao",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/hawk_crane_yao/C299_male_middle_aged.png"
+    },
+    {
+      "id": "C300",
+      "num": 300,
+      "realm": "yao",
+      "classKey": "ung_hac_yeu",
+      "title": "Hawk & Crane Yao",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/hawk_crane_yao/C300_male_elder.png"
+    },
+    {
+      "id": "C301",
+      "num": 301,
+      "realm": "yao",
+      "classKey": "ung_hac_yeu",
+      "title": "Hawk & Crane Yao",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/hawk_crane_yao/C301_female_youth.png"
+    },
+    {
+      "id": "C302",
+      "num": 302,
+      "realm": "yao",
+      "classKey": "ung_hac_yeu",
+      "title": "Hawk & Crane Yao",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/hawk_crane_yao/C302_female_young_adult.png"
+    },
+    {
+      "id": "C303",
+      "num": 303,
+      "realm": "yao",
+      "classKey": "ung_hac_yeu",
+      "title": "Hawk & Crane Yao",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/hawk_crane_yao/C303_female_middle_aged.png"
+    },
+    {
+      "id": "C304",
+      "num": 304,
+      "realm": "yao",
+      "classKey": "ung_hac_yeu",
+      "title": "Hawk & Crane Yao",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/hawk_crane_yao/C304_female_elder.png"
+    },
+    {
+      "id": "C305",
+      "num": 305,
+      "realm": "yao",
+      "classKey": "tho_yeu",
+      "title": "Rabbit Yao",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/rabbit_yao/C305_male_youth.png"
+    },
+    {
+      "id": "C306",
+      "num": 306,
+      "realm": "yao",
+      "classKey": "tho_yeu",
+      "title": "Rabbit Yao",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/rabbit_yao/C306_male_young_adult.png"
+    },
+    {
+      "id": "C307",
+      "num": 307,
+      "realm": "yao",
+      "classKey": "tho_yeu",
+      "title": "Rabbit Yao",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/rabbit_yao/C307_male_middle_aged.png"
+    },
+    {
+      "id": "C308",
+      "num": 308,
+      "realm": "yao",
+      "classKey": "tho_yeu",
+      "title": "Rabbit Yao",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/rabbit_yao/C308_male_elder.png"
+    },
+    {
+      "id": "C309",
+      "num": 309,
+      "realm": "yao",
+      "classKey": "tho_yeu_lao",
+      "title": "Rabbit Yao Elder",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/rabbit_yao_elder/C309_female_youth.png"
+    },
+    {
+      "id": "C310",
+      "num": 310,
+      "realm": "yao",
+      "classKey": "tho_yeu_lao",
+      "title": "Rabbit Yao Elder",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/rabbit_yao_elder/C310_female_young_adult.png"
+    },
+    {
+      "id": "C311",
+      "num": 311,
+      "realm": "yao",
+      "classKey": "tho_yeu_lao",
+      "title": "Rabbit Yao Elder",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/rabbit_yao_elder/C311_female_middle_aged.png"
+    },
+    {
+      "id": "C312",
+      "num": 312,
+      "realm": "yao",
+      "classKey": "tho_yeu_lao",
+      "title": "Rabbit Yao Elder",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/rabbit_yao_elder/C312_female_elder.png"
+    },
+    {
+      "id": "C313",
+      "num": 313,
+      "realm": "yao",
+      "classKey": "loc_yeu",
+      "title": "Deer Yao",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/deer_yao/C313_male_youth.png"
+    },
+    {
+      "id": "C314",
+      "num": 314,
+      "realm": "yao",
+      "classKey": "loc_yeu",
+      "title": "Deer Yao",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/deer_yao/C314_male_young_adult.png"
+    },
+    {
+      "id": "C315",
+      "num": 315,
+      "realm": "yao",
+      "classKey": "loc_yeu",
+      "title": "Deer Yao",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/deer_yao/C315_male_middle_aged.png"
+    },
+    {
+      "id": "C316",
+      "num": 316,
+      "realm": "yao",
+      "classKey": "loc_yeu",
+      "title": "Deer Yao",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/deer_yao/C316_male_elder.png"
+    },
+    {
+      "id": "C317",
+      "num": 317,
+      "realm": "yao",
+      "classKey": "mieu_yeu",
+      "title": "Cat Yao",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/cat_yao/C317_female_youth.png"
+    },
+    {
+      "id": "C318",
+      "num": 318,
+      "realm": "yao",
+      "classKey": "mieu_yeu",
+      "title": "Cat Yao",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/cat_yao/C318_female_young_adult.png"
+    },
+    {
+      "id": "C319",
+      "num": 319,
+      "realm": "yao",
+      "classKey": "mieu_yeu",
+      "title": "Cat Yao",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/cat_yao/C319_female_middle_aged.png"
+    },
+    {
+      "id": "C320",
+      "num": 320,
+      "realm": "yao",
+      "classKey": "mieu_yeu",
+      "title": "Cat Yao",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/cat_yao/C320_female_elder.png"
+    },
+    {
+      "id": "C321",
+      "num": 321,
+      "realm": "yao",
+      "classKey": "hung_yeu",
+      "title": "Bear Yao",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/bear_yao/C321_male_youth.png"
+    },
+    {
+      "id": "C322",
+      "num": 322,
+      "realm": "yao",
+      "classKey": "hung_yeu",
+      "title": "Bear Yao",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/bear_yao/C322_male_young_adult.png"
+    },
+    {
+      "id": "C323",
+      "num": 323,
+      "realm": "yao",
+      "classKey": "hung_yeu",
+      "title": "Bear Yao",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/bear_yao/C323_male_middle_aged.png"
+    },
+    {
+      "id": "C324",
+      "num": 324,
+      "realm": "yao",
+      "classKey": "hung_yeu",
+      "title": "Bear Yao",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/bear_yao/C324_male_elder.png"
+    },
+    {
+      "id": "C325",
+      "num": 325,
+      "realm": "yao",
+      "classKey": "nguu_yeu",
+      "title": "Ox Yao",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/ox_yao/C325_male_youth.png"
+    },
+    {
+      "id": "C326",
+      "num": 326,
+      "realm": "yao",
+      "classKey": "nguu_yeu",
+      "title": "Ox Yao",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/ox_yao/C326_male_young_adult.png"
+    },
+    {
+      "id": "C327",
+      "num": 327,
+      "realm": "yao",
+      "classKey": "nguu_yeu",
+      "title": "Ox Yao",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/ox_yao/C327_male_middle_aged.png"
+    },
+    {
+      "id": "C328",
+      "num": 328,
+      "realm": "yao",
+      "classKey": "nguu_yeu",
+      "title": "Ox Yao",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/ox_yao/C328_male_elder.png"
+    },
+    {
+      "id": "C329",
+      "num": 329,
+      "realm": "yao",
+      "classKey": "nguu_yeu",
+      "title": "Ox Yao",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/ox_yao/C329_female_youth.png"
+    },
+    {
+      "id": "C330",
+      "num": 330,
+      "realm": "yao",
+      "classKey": "nguu_yeu",
+      "title": "Ox Yao",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/ox_yao/C330_female_young_adult.png"
+    },
+    {
+      "id": "C331",
+      "num": 331,
+      "realm": "yao",
+      "classKey": "nguu_yeu",
+      "title": "Ox Yao",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/ox_yao/C331_female_middle_aged.png"
+    },
+    {
+      "id": "C332",
+      "num": 332,
+      "realm": "yao",
+      "classKey": "nguu_yeu",
+      "title": "Ox Yao",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/ox_yao/C332_female_elder.png"
+    },
+    {
+      "id": "C333",
+      "num": 333,
+      "realm": "yao",
+      "classKey": "vien_yeu",
+      "title": "Ape Yao",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/03_yao_beast_kin/ape_yao/C333_male_youth.png"
+    },
+    {
+      "id": "C334",
+      "num": 334,
+      "realm": "yao",
+      "classKey": "vien_yeu",
+      "title": "Ape Yao",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/03_yao_beast_kin/ape_yao/C334_male_young_adult.png"
+    },
+    {
+      "id": "C335",
+      "num": 335,
+      "realm": "yao",
+      "classKey": "vien_yeu",
+      "title": "Ape Yao",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/03_yao_beast_kin/ape_yao/C335_male_middle_aged.png"
+    },
+    {
+      "id": "C336",
+      "num": 336,
+      "realm": "yao",
+      "classKey": "vien_yeu",
+      "title": "Ape Yao",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/03_yao_beast_kin/ape_yao/C336_male_elder.png"
+    },
+    {
+      "id": "C337",
+      "num": 337,
+      "realm": "demon",
+      "classKey": "ma_tuong",
+      "title": "Demon General",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_general/C337_male_youth.png"
+    },
+    {
+      "id": "C338",
+      "num": 338,
+      "realm": "demon",
+      "classKey": "ma_tuong",
+      "title": "Demon General",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_general/C338_male_young_adult.png"
+    },
+    {
+      "id": "C339",
+      "num": 339,
+      "realm": "demon",
+      "classKey": "ma_tuong",
+      "title": "Demon General",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_general/C339_male_middle_aged.png"
+    },
+    {
+      "id": "C340",
+      "num": 340,
+      "realm": "demon",
+      "classKey": "ma_tuong",
+      "title": "Demon General",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_general/C340_male_elder.png"
+    },
+    {
+      "id": "C341",
+      "num": 341,
+      "realm": "demon",
+      "classKey": "ma_tuong",
+      "title": "Demon General",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_general/C341_female_youth.png"
+    },
+    {
+      "id": "C342",
+      "num": 342,
+      "realm": "demon",
+      "classKey": "ma_tuong",
+      "title": "Demon General",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_general/C342_female_young_adult.png"
+    },
+    {
+      "id": "C343",
+      "num": 343,
+      "realm": "demon",
+      "classKey": "ma_tuong",
+      "title": "Demon General",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_general/C343_female_middle_aged.png"
+    },
+    {
+      "id": "C344",
+      "num": 344,
+      "realm": "demon",
+      "classKey": "ma_tuong",
+      "title": "Demon General",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_general/C344_female_elder.png"
+    },
+    {
+      "id": "C345",
+      "num": 345,
+      "realm": "demon",
+      "classKey": "ma_dan",
+      "title": "Demon Soldier",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_soldier/C345_male_youth.png"
+    },
+    {
+      "id": "C346",
+      "num": 346,
+      "realm": "demon",
+      "classKey": "ma_dan",
+      "title": "Demon Soldier",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_soldier/C346_male_young_adult.png"
+    },
+    {
+      "id": "C347",
+      "num": 347,
+      "realm": "demon",
+      "classKey": "ma_dan",
+      "title": "Demon Soldier",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_soldier/C347_male_middle_aged.png"
+    },
+    {
+      "id": "C348",
+      "num": 348,
+      "realm": "demon",
+      "classKey": "ma_dan",
+      "title": "Demon Soldier",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_soldier/C348_male_elder.png"
+    },
+    {
+      "id": "C349",
+      "num": 349,
+      "realm": "demon",
+      "classKey": "ma_dan",
+      "title": "Demon Soldier",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_soldier/C349_female_youth.png"
+    },
+    {
+      "id": "C350",
+      "num": 350,
+      "realm": "demon",
+      "classKey": "ma_dan",
+      "title": "Demon Soldier",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_soldier/C350_female_young_adult.png"
+    },
+    {
+      "id": "C351",
+      "num": 351,
+      "realm": "demon",
+      "classKey": "ma_dan",
+      "title": "Demon Soldier",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_soldier/C351_female_middle_aged.png"
+    },
+    {
+      "id": "C352",
+      "num": 352,
+      "realm": "demon",
+      "classKey": "ma_dan",
+      "title": "Demon Soldier",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/demon_soldier/C352_female_elder.png"
+    },
+    {
+      "id": "C353",
+      "num": 353,
+      "realm": "demon",
+      "classKey": "huyet_ma",
+      "title": "Blood Demon",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/blood_demon/C353_male_youth.png"
+    },
+    {
+      "id": "C354",
+      "num": 354,
+      "realm": "demon",
+      "classKey": "huyet_ma",
+      "title": "Blood Demon",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/blood_demon/C354_male_young_adult.png"
+    },
+    {
+      "id": "C355",
+      "num": 355,
+      "realm": "demon",
+      "classKey": "huyet_ma",
+      "title": "Blood Demon",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/blood_demon/C355_male_middle_aged.png"
+    },
+    {
+      "id": "C356",
+      "num": 356,
+      "realm": "demon",
+      "classKey": "huyet_ma",
+      "title": "Blood Demon",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/blood_demon/C356_male_elder.png"
+    },
+    {
+      "id": "C357",
+      "num": 357,
+      "realm": "demon",
+      "classKey": "huyet_ma",
+      "title": "Blood Demon",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/blood_demon/C357_female_youth.png"
+    },
+    {
+      "id": "C358",
+      "num": 358,
+      "realm": "demon",
+      "classKey": "huyet_ma",
+      "title": "Blood Demon",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/blood_demon/C358_female_young_adult.png"
+    },
+    {
+      "id": "C359",
+      "num": 359,
+      "realm": "demon",
+      "classKey": "huyet_ma",
+      "title": "Blood Demon",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/blood_demon/C359_female_middle_aged.png"
+    },
+    {
+      "id": "C360",
+      "num": 360,
+      "realm": "demon",
+      "classKey": "huyet_ma",
+      "title": "Blood Demon",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/blood_demon/C360_female_elder.png"
+    },
+    {
+      "id": "C361",
+      "num": 361,
+      "realm": "demon",
+      "classKey": "anh_ma",
+      "title": "Shadow Demon",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/shadow_demon/C361_male_youth.png"
+    },
+    {
+      "id": "C362",
+      "num": 362,
+      "realm": "demon",
+      "classKey": "anh_ma",
+      "title": "Shadow Demon",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/shadow_demon/C362_male_young_adult.png"
+    },
+    {
+      "id": "C363",
+      "num": 363,
+      "realm": "demon",
+      "classKey": "anh_ma",
+      "title": "Shadow Demon",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/shadow_demon/C363_male_middle_aged.png"
+    },
+    {
+      "id": "C364",
+      "num": 364,
+      "realm": "demon",
+      "classKey": "anh_ma",
+      "title": "Shadow Demon",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/shadow_demon/C364_male_elder.png"
+    },
+    {
+      "id": "C365",
+      "num": 365,
+      "realm": "demon",
+      "classKey": "anh_ma",
+      "title": "Shadow Demon",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/shadow_demon/C365_female_youth.png"
+    },
+    {
+      "id": "C366",
+      "num": 366,
+      "realm": "demon",
+      "classKey": "anh_ma",
+      "title": "Shadow Demon",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/shadow_demon/C366_female_young_adult.png"
+    },
+    {
+      "id": "C367",
+      "num": 367,
+      "realm": "demon",
+      "classKey": "anh_ma",
+      "title": "Shadow Demon",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/shadow_demon/C367_female_middle_aged.png"
+    },
+    {
+      "id": "C368",
+      "num": 368,
+      "realm": "demon",
+      "classKey": "anh_ma",
+      "title": "Shadow Demon",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/shadow_demon/C368_female_elder.png"
+    },
+    {
+      "id": "C369",
+      "num": 369,
+      "realm": "demon",
+      "classKey": "co_su",
+      "title": "Gu Insect Master",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/gu_insect_master/C369_male_youth.png"
+    },
+    {
+      "id": "C370",
+      "num": 370,
+      "realm": "demon",
+      "classKey": "co_su",
+      "title": "Gu Insect Master",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/gu_insect_master/C370_male_young_adult.png"
+    },
+    {
+      "id": "C371",
+      "num": 371,
+      "realm": "demon",
+      "classKey": "co_su",
+      "title": "Gu Insect Master",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/gu_insect_master/C371_male_middle_aged.png"
+    },
+    {
+      "id": "C372",
+      "num": 372,
+      "realm": "demon",
+      "classKey": "co_su",
+      "title": "Gu Insect Master",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/gu_insect_master/C372_male_elder.png"
+    },
+    {
+      "id": "C373",
+      "num": 373,
+      "realm": "demon",
+      "classKey": "co_su",
+      "title": "Gu Insect Master",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/gu_insect_master/C373_female_youth.png"
+    },
+    {
+      "id": "C374",
+      "num": 374,
+      "realm": "demon",
+      "classKey": "co_su",
+      "title": "Gu Insect Master",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/gu_insect_master/C374_female_young_adult.png"
+    },
+    {
+      "id": "C375",
+      "num": 375,
+      "realm": "demon",
+      "classKey": "co_su",
+      "title": "Gu Insect Master",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/gu_insect_master/C375_female_middle_aged.png"
+    },
+    {
+      "id": "C376",
+      "num": 376,
+      "realm": "demon",
+      "classKey": "co_su",
+      "title": "Gu Insect Master",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/gu_insect_master/C376_female_elder.png"
+    },
+    {
+      "id": "C377",
+      "num": 377,
+      "realm": "demon",
+      "classKey": "khoi_loi_su",
+      "title": "Puppeteer",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/puppeteer/C377_male_youth.png"
+    },
+    {
+      "id": "C378",
+      "num": 378,
+      "realm": "demon",
+      "classKey": "khoi_loi_su",
+      "title": "Puppeteer",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/puppeteer/C378_male_young_adult.png"
+    },
+    {
+      "id": "C379",
+      "num": 379,
+      "realm": "demon",
+      "classKey": "khoi_loi_su",
+      "title": "Puppeteer",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/puppeteer/C379_male_middle_aged.png"
+    },
+    {
+      "id": "C380",
+      "num": 380,
+      "realm": "demon",
+      "classKey": "khoi_loi_su",
+      "title": "Puppeteer",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/puppeteer/C380_male_elder.png"
+    },
+    {
+      "id": "C381",
+      "num": 381,
+      "realm": "demon",
+      "classKey": "khoi_loi_su",
+      "title": "Puppeteer",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/04_demon_and_miao_gu/puppeteer/C381_female_youth.png"
+    },
+    {
+      "id": "C382",
+      "num": 382,
+      "realm": "demon",
+      "classKey": "khoi_loi_su",
+      "title": "Puppeteer",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/04_demon_and_miao_gu/puppeteer/C382_female_young_adult.png"
+    },
+    {
+      "id": "C383",
+      "num": 383,
+      "realm": "demon",
+      "classKey": "khoi_loi_su",
+      "title": "Puppeteer",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/04_demon_and_miao_gu/puppeteer/C383_female_middle_aged.png"
+    },
+    {
+      "id": "C384",
+      "num": 384,
+      "realm": "demon",
+      "classKey": "khoi_loi_su",
+      "title": "Puppeteer",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/04_demon_and_miao_gu/puppeteer/C384_female_elder.png"
+    },
+    {
+      "id": "C385",
+      "num": 385,
+      "realm": "dragon",
+      "classKey": "thanh_long_toc",
+      "title": "Azure Dragon-Kin",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/azure_dragon_kin/C385_male_youth.png"
+    },
+    {
+      "id": "C386",
+      "num": 386,
+      "realm": "dragon",
+      "classKey": "thanh_long_toc",
+      "title": "Azure Dragon-Kin",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/azure_dragon_kin/C386_male_young_adult.png"
+    },
+    {
+      "id": "C387",
+      "num": 387,
+      "realm": "dragon",
+      "classKey": "thanh_long_toc",
+      "title": "Azure Dragon-Kin",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/azure_dragon_kin/C387_male_middle_aged.png"
+    },
+    {
+      "id": "C388",
+      "num": 388,
+      "realm": "dragon",
+      "classKey": "thanh_long_toc",
+      "title": "Azure Dragon-Kin",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/azure_dragon_kin/C388_male_elder.png"
+    },
+    {
+      "id": "C389",
+      "num": 389,
+      "realm": "dragon",
+      "classKey": "long_nu",
+      "title": "Dragon Maiden",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/dragon_maiden/C389_female_youth.png"
+    },
+    {
+      "id": "C390",
+      "num": 390,
+      "realm": "dragon",
+      "classKey": "long_nu",
+      "title": "Dragon Maiden",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/dragon_maiden/C390_female_young_adult.png"
+    },
+    {
+      "id": "C391",
+      "num": 391,
+      "realm": "dragon",
+      "classKey": "long_nu",
+      "title": "Dragon Maiden",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/dragon_maiden/C391_female_middle_aged.png"
+    },
+    {
+      "id": "C392",
+      "num": 392,
+      "realm": "dragon",
+      "classKey": "long_nu",
+      "title": "Dragon Maiden",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/dragon_maiden/C392_female_elder.png"
+    },
+    {
+      "id": "C393",
+      "num": 393,
+      "realm": "dragon",
+      "classKey": "hoa_bang_long",
+      "title": "Fire & Frost Dragon",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/fire_frost_dragon/C393_male_youth.png"
+    },
+    {
+      "id": "C394",
+      "num": 394,
+      "realm": "dragon",
+      "classKey": "hoa_bang_long",
+      "title": "Fire & Frost Dragon",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/fire_frost_dragon/C394_male_young_adult.png"
+    },
+    {
+      "id": "C395",
+      "num": 395,
+      "realm": "dragon",
+      "classKey": "hoa_bang_long",
+      "title": "Fire & Frost Dragon",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/fire_frost_dragon/C395_male_middle_aged.png"
+    },
+    {
+      "id": "C396",
+      "num": 396,
+      "realm": "dragon",
+      "classKey": "hoa_bang_long",
+      "title": "Fire & Frost Dragon",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/fire_frost_dragon/C396_male_elder.png"
+    },
+    {
+      "id": "C397",
+      "num": 397,
+      "realm": "dragon",
+      "classKey": "hoa_bang_long",
+      "title": "Fire & Frost Dragon",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/fire_frost_dragon/C397_female_youth.png"
+    },
+    {
+      "id": "C398",
+      "num": 398,
+      "realm": "dragon",
+      "classKey": "hoa_bang_long",
+      "title": "Fire & Frost Dragon",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/fire_frost_dragon/C398_female_young_adult.png"
+    },
+    {
+      "id": "C399",
+      "num": 399,
+      "realm": "dragon",
+      "classKey": "hoa_bang_long",
+      "title": "Fire & Frost Dragon",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/fire_frost_dragon/C399_female_middle_aged.png"
+    },
+    {
+      "id": "C400",
+      "num": 400,
+      "realm": "dragon",
+      "classKey": "hoa_bang_long",
+      "title": "Fire & Frost Dragon",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/fire_frost_dragon/C400_female_elder.png"
+    },
+    {
+      "id": "C401",
+      "num": 401,
+      "realm": "dragon",
+      "classKey": "giao_nhan",
+      "title": "Jiaoren Merfolk",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/jiaoren_merfolk/C401_male_youth.png"
+    },
+    {
+      "id": "C402",
+      "num": 402,
+      "realm": "dragon",
+      "classKey": "giao_nhan",
+      "title": "Jiaoren Merfolk",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/jiaoren_merfolk/C402_male_young_adult.png"
+    },
+    {
+      "id": "C403",
+      "num": 403,
+      "realm": "dragon",
+      "classKey": "giao_nhan",
+      "title": "Jiaoren Merfolk",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/jiaoren_merfolk/C403_male_middle_aged.png"
+    },
+    {
+      "id": "C404",
+      "num": 404,
+      "realm": "dragon",
+      "classKey": "giao_nhan",
+      "title": "Jiaoren Merfolk",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/jiaoren_merfolk/C404_male_elder.png"
+    },
+    {
+      "id": "C405",
+      "num": 405,
+      "realm": "dragon",
+      "classKey": "giao_nhan",
+      "title": "Jiaoren Merfolk",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/jiaoren_merfolk/C405_female_youth.png"
+    },
+    {
+      "id": "C406",
+      "num": 406,
+      "realm": "dragon",
+      "classKey": "giao_nhan",
+      "title": "Jiaoren Merfolk",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/jiaoren_merfolk/C406_female_young_adult.png"
+    },
+    {
+      "id": "C407",
+      "num": 407,
+      "realm": "dragon",
+      "classKey": "giao_nhan",
+      "title": "Jiaoren Merfolk",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/jiaoren_merfolk/C407_female_middle_aged.png"
+    },
+    {
+      "id": "C408",
+      "num": 408,
+      "realm": "dragon",
+      "classKey": "giao_nhan",
+      "title": "Jiaoren Merfolk",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/jiaoren_merfolk/C408_female_elder.png"
+    },
+    {
+      "id": "C409",
+      "num": 409,
+      "realm": "dragon",
+      "classKey": "hai_toc_ve",
+      "title": "Ocean Guard",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/ocean_guard/C409_male_youth.png"
+    },
+    {
+      "id": "C410",
+      "num": 410,
+      "realm": "dragon",
+      "classKey": "hai_toc_ve",
+      "title": "Ocean Guard",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/ocean_guard/C410_male_young_adult.png"
+    },
+    {
+      "id": "C411",
+      "num": 411,
+      "realm": "dragon",
+      "classKey": "hai_toc_ve",
+      "title": "Ocean Guard",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/ocean_guard/C411_male_middle_aged.png"
+    },
+    {
+      "id": "C412",
+      "num": 412,
+      "realm": "dragon",
+      "classKey": "hai_toc_ve",
+      "title": "Ocean Guard",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/ocean_guard/C412_male_elder.png"
+    },
+    {
+      "id": "C413",
+      "num": 413,
+      "realm": "dragon",
+      "classKey": "hai_toc_ve",
+      "title": "Ocean Guard",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/ocean_guard/C413_female_youth.png"
+    },
+    {
+      "id": "C414",
+      "num": 414,
+      "realm": "dragon",
+      "classKey": "hai_toc_ve",
+      "title": "Ocean Guard",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/ocean_guard/C414_female_young_adult.png"
+    },
+    {
+      "id": "C415",
+      "num": 415,
+      "realm": "dragon",
+      "classKey": "hai_toc_ve",
+      "title": "Ocean Guard",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/ocean_guard/C415_female_middle_aged.png"
+    },
+    {
+      "id": "C416",
+      "num": 416,
+      "realm": "dragon",
+      "classKey": "hai_toc_ve",
+      "title": "Ocean Guard",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/05_dragon_and_ocean_folk/ocean_guard/C416_female_elder.png"
+    },
+    {
+      "id": "C417",
+      "num": 417,
+      "realm": "celestial",
+      "classKey": "tien_quan",
+      "title": "Celestial Immortal",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/06_celestials_and_gods/celestial_immortal/C417_male_youth.png"
+    },
+    {
+      "id": "C418",
+      "num": 418,
+      "realm": "celestial",
+      "classKey": "tien_quan",
+      "title": "Celestial Immortal",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/06_celestials_and_gods/celestial_immortal/C418_male_young_adult.png"
+    },
+    {
+      "id": "C419",
+      "num": 419,
+      "realm": "celestial",
+      "classKey": "tien_quan",
+      "title": "Celestial Immortal",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/06_celestials_and_gods/celestial_immortal/C419_male_middle_aged.png"
+    },
+    {
+      "id": "C420",
+      "num": 420,
+      "realm": "celestial",
+      "classKey": "tien_quan",
+      "title": "Celestial Immortal",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/06_celestials_and_gods/celestial_immortal/C420_male_elder.png"
+    },
+    {
+      "id": "C421",
+      "num": 421,
+      "realm": "celestial",
+      "classKey": "tien_nu",
+      "title": "Celestial Maiden",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/06_celestials_and_gods/celestial_maiden/C421_female_youth.png"
+    },
+    {
+      "id": "C422",
+      "num": 422,
+      "realm": "celestial",
+      "classKey": "tien_nu",
+      "title": "Celestial Maiden",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/06_celestials_and_gods/celestial_maiden/C422_female_young_adult.png"
+    },
+    {
+      "id": "C423",
+      "num": 423,
+      "realm": "celestial",
+      "classKey": "tien_nu",
+      "title": "Celestial Maiden",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/06_celestials_and_gods/celestial_maiden/C423_female_middle_aged.png"
+    },
+    {
+      "id": "C424",
+      "num": 424,
+      "realm": "celestial",
+      "classKey": "tien_nu",
+      "title": "Celestial Maiden",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/06_celestials_and_gods/celestial_maiden/C424_female_elder.png"
+    },
+    {
+      "id": "C425",
+      "num": 425,
+      "realm": "celestial",
+      "classKey": "thien_tuong",
+      "title": "Heavenly General",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/06_celestials_and_gods/heavenly_general/C425_male_youth.png"
+    },
+    {
+      "id": "C426",
+      "num": 426,
+      "realm": "celestial",
+      "classKey": "thien_tuong",
+      "title": "Heavenly General",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/06_celestials_and_gods/heavenly_general/C426_male_young_adult.png"
+    },
+    {
+      "id": "C427",
+      "num": 427,
+      "realm": "celestial",
+      "classKey": "thien_tuong",
+      "title": "Heavenly General",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/06_celestials_and_gods/heavenly_general/C427_male_middle_aged.png"
+    },
+    {
+      "id": "C428",
+      "num": 428,
+      "realm": "celestial",
+      "classKey": "thien_tuong",
+      "title": "Heavenly General",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/06_celestials_and_gods/heavenly_general/C428_male_elder.png"
+    },
+    {
+      "id": "C429",
+      "num": 429,
+      "realm": "celestial",
+      "classKey": "thien_nu_tuong",
+      "title": "Heavenly Valkyrie",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/06_celestials_and_gods/heavenly_valkyrie/C429_female_youth.png"
+    },
+    {
+      "id": "C430",
+      "num": 430,
+      "realm": "celestial",
+      "classKey": "thien_nu_tuong",
+      "title": "Heavenly Valkyrie",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/06_celestials_and_gods/heavenly_valkyrie/C430_female_young_adult.png"
+    },
+    {
+      "id": "C431",
+      "num": 431,
+      "realm": "celestial",
+      "classKey": "thien_nu_tuong",
+      "title": "Heavenly Valkyrie",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/06_celestials_and_gods/heavenly_valkyrie/C431_female_middle_aged.png"
+    },
+    {
+      "id": "C432",
+      "num": 432,
+      "realm": "celestial",
+      "classKey": "thien_nu_tuong",
+      "title": "Heavenly Valkyrie",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/06_celestials_and_gods/heavenly_valkyrie/C432_female_elder.png"
+    },
+    {
+      "id": "C433",
+      "num": 433,
+      "realm": "celestial",
+      "classKey": "tinh_than",
+      "title": "Star Deity",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/06_celestials_and_gods/star_deity/C433_male_youth.png"
+    },
+    {
+      "id": "C434",
+      "num": 434,
+      "realm": "celestial",
+      "classKey": "tinh_than",
+      "title": "Star Deity",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/06_celestials_and_gods/star_deity/C434_male_young_adult.png"
+    },
+    {
+      "id": "C435",
+      "num": 435,
+      "realm": "celestial",
+      "classKey": "tinh_than",
+      "title": "Star Deity",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/06_celestials_and_gods/star_deity/C435_male_middle_aged.png"
+    },
+    {
+      "id": "C436",
+      "num": 436,
+      "realm": "celestial",
+      "classKey": "tinh_than",
+      "title": "Star Deity",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/06_celestials_and_gods/star_deity/C436_male_elder.png"
+    },
+    {
+      "id": "C437",
+      "num": 437,
+      "realm": "celestial",
+      "classKey": "nguyet_than",
+      "title": "Moon Goddess",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/06_celestials_and_gods/moon_goddess/C437_female_youth.png"
+    },
+    {
+      "id": "C438",
+      "num": 438,
+      "realm": "celestial",
+      "classKey": "nguyet_than",
+      "title": "Moon Goddess",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/06_celestials_and_gods/moon_goddess/C438_female_young_adult.png"
+    },
+    {
+      "id": "C439",
+      "num": 439,
+      "realm": "celestial",
+      "classKey": "nguyet_than",
+      "title": "Moon Goddess",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/06_celestials_and_gods/moon_goddess/C439_female_middle_aged.png"
+    },
+    {
+      "id": "C440",
+      "num": 440,
+      "realm": "celestial",
+      "classKey": "nguyet_than",
+      "title": "Moon Goddess",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/06_celestials_and_gods/moon_goddess/C440_female_elder.png"
+    },
+    {
+      "id": "C441",
+      "num": 441,
+      "realm": "celestial",
+      "classKey": "co_than",
+      "title": "Primordial God",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/06_celestials_and_gods/primordial_god/C441_male_youth.png"
+    },
+    {
+      "id": "C442",
+      "num": 442,
+      "realm": "celestial",
+      "classKey": "co_than",
+      "title": "Primordial God",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/06_celestials_and_gods/primordial_god/C442_male_young_adult.png"
+    },
+    {
+      "id": "C443",
+      "num": 443,
+      "realm": "celestial",
+      "classKey": "co_than",
+      "title": "Primordial God",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/06_celestials_and_gods/primordial_god/C443_male_middle_aged.png"
+    },
+    {
+      "id": "C444",
+      "num": 444,
+      "realm": "celestial",
+      "classKey": "co_than",
+      "title": "Primordial God",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/06_celestials_and_gods/primordial_god/C444_male_elder.png"
+    },
+    {
+      "id": "C445",
+      "num": 445,
+      "realm": "celestial",
+      "classKey": "co_nu_than",
+      "title": "Primordial Goddess",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/06_celestials_and_gods/primordial_goddess/C445_female_youth.png"
+    },
+    {
+      "id": "C446",
+      "num": 446,
+      "realm": "celestial",
+      "classKey": "co_nu_than",
+      "title": "Primordial Goddess",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/06_celestials_and_gods/primordial_goddess/C446_female_young_adult.png"
+    },
+    {
+      "id": "C447",
+      "num": 447,
+      "realm": "celestial",
+      "classKey": "co_nu_than",
+      "title": "Primordial Goddess",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/06_celestials_and_gods/primordial_goddess/C447_female_middle_aged.png"
+    },
+    {
+      "id": "C448",
+      "num": 448,
+      "realm": "celestial",
+      "classKey": "co_nu_than",
+      "title": "Primordial Goddess",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/06_celestials_and_gods/primordial_goddess/C448_female_elder.png"
+    },
+    {
+      "id": "C449",
+      "num": 449,
+      "realm": "underworld",
+      "classKey": "am_sai",
+      "title": "Nether Envoy",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/07_underworld_and_ghost/nether_envoy/C449_male_youth.png"
+    },
+    {
+      "id": "C450",
+      "num": 450,
+      "realm": "underworld",
+      "classKey": "am_sai",
+      "title": "Nether Envoy",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/07_underworld_and_ghost/nether_envoy/C450_male_young_adult.png"
+    },
+    {
+      "id": "C451",
+      "num": 451,
+      "realm": "underworld",
+      "classKey": "am_sai",
+      "title": "Nether Envoy",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/07_underworld_and_ghost/nether_envoy/C451_male_middle_aged.png"
+    },
+    {
+      "id": "C452",
+      "num": 452,
+      "realm": "underworld",
+      "classKey": "am_sai",
+      "title": "Nether Envoy",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/07_underworld_and_ghost/nether_envoy/C452_male_elder.png"
+    },
+    {
+      "id": "C453",
+      "num": 453,
+      "realm": "underworld",
+      "classKey": "phan_quan",
+      "title": "Hell Judge",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/07_underworld_and_ghost/hell_judge/C453_male_youth.png"
+    },
+    {
+      "id": "C454",
+      "num": 454,
+      "realm": "underworld",
+      "classKey": "phan_quan",
+      "title": "Hell Judge",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/07_underworld_and_ghost/hell_judge/C454_male_young_adult.png"
+    },
+    {
+      "id": "C455",
+      "num": 455,
+      "realm": "underworld",
+      "classKey": "phan_quan",
+      "title": "Hell Judge",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/07_underworld_and_ghost/hell_judge/C455_male_middle_aged.png"
+    },
+    {
+      "id": "C456",
+      "num": 456,
+      "realm": "underworld",
+      "classKey": "phan_quan",
+      "title": "Hell Judge",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/07_underworld_and_ghost/hell_judge/C456_male_elder.png"
+    },
+    {
+      "id": "C457",
+      "num": 457,
+      "realm": "underworld",
+      "classKey": "nu_am_sai",
+      "title": "Nether Maiden",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/07_underworld_and_ghost/nether_maiden/C457_female_youth.png"
+    },
+    {
+      "id": "C458",
+      "num": 458,
+      "realm": "underworld",
+      "classKey": "nu_am_sai",
+      "title": "Nether Maiden",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/07_underworld_and_ghost/nether_maiden/C458_female_young_adult.png"
+    },
+    {
+      "id": "C459",
+      "num": 459,
+      "realm": "underworld",
+      "classKey": "nu_am_sai",
+      "title": "Nether Maiden",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/07_underworld_and_ghost/nether_maiden/C459_female_middle_aged.png"
+    },
+    {
+      "id": "C460",
+      "num": 460,
+      "realm": "underworld",
+      "classKey": "nu_am_sai",
+      "title": "Nether Maiden",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/07_underworld_and_ghost/nether_maiden/C460_female_elder.png"
+    },
+    {
+      "id": "C461",
+      "num": 461,
+      "realm": "underworld",
+      "classKey": "quy_vuong",
+      "title": "Ghost King",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_king/C461_male_youth.png"
+    },
+    {
+      "id": "C462",
+      "num": 462,
+      "realm": "underworld",
+      "classKey": "quy_vuong",
+      "title": "Ghost King",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_king/C462_male_young_adult.png"
+    },
+    {
+      "id": "C463",
+      "num": 463,
+      "realm": "underworld",
+      "classKey": "quy_vuong",
+      "title": "Ghost King",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_king/C463_male_middle_aged.png"
+    },
+    {
+      "id": "C464",
+      "num": 464,
+      "realm": "underworld",
+      "classKey": "quy_vuong",
+      "title": "Ghost King",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_king/C464_male_elder.png"
+    },
+    {
+      "id": "C465",
+      "num": 465,
+      "realm": "underworld",
+      "classKey": "quy_tu",
+      "title": "Ghost Cultivator",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_cultivator/C465_male_youth.png"
+    },
+    {
+      "id": "C466",
+      "num": 466,
+      "realm": "underworld",
+      "classKey": "quy_tu",
+      "title": "Ghost Cultivator",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_cultivator/C466_male_young_adult.png"
+    },
+    {
+      "id": "C467",
+      "num": 467,
+      "realm": "underworld",
+      "classKey": "quy_tu",
+      "title": "Ghost Cultivator",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_cultivator/C467_male_middle_aged.png"
+    },
+    {
+      "id": "C468",
+      "num": 468,
+      "realm": "underworld",
+      "classKey": "quy_tu",
+      "title": "Ghost Cultivator",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_cultivator/C468_male_elder.png"
+    },
+    {
+      "id": "C469",
+      "num": 469,
+      "realm": "underworld",
+      "classKey": "nu_quy",
+      "title": "Ghost Maiden",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_maiden/C469_female_youth.png"
+    },
+    {
+      "id": "C470",
+      "num": 470,
+      "realm": "underworld",
+      "classKey": "nu_quy",
+      "title": "Ghost Maiden",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_maiden/C470_female_young_adult.png"
+    },
+    {
+      "id": "C471",
+      "num": 471,
+      "realm": "underworld",
+      "classKey": "nu_quy",
+      "title": "Ghost Maiden",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_maiden/C471_female_middle_aged.png"
+    },
+    {
+      "id": "C472",
+      "num": 472,
+      "realm": "underworld",
+      "classKey": "nu_quy",
+      "title": "Ghost Maiden",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/07_underworld_and_ghost/ghost_maiden/C472_female_elder.png"
+    },
+    {
+      "id": "C473",
+      "num": 473,
+      "realm": "underworld",
+      "classKey": "cuong_thi",
+      "title": "Jiangshi",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/07_underworld_and_ghost/jiangshi/C473_male_youth.png"
+    },
+    {
+      "id": "C474",
+      "num": 474,
+      "realm": "underworld",
+      "classKey": "cuong_thi",
+      "title": "Jiangshi",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/07_underworld_and_ghost/jiangshi/C474_male_young_adult.png"
+    },
+    {
+      "id": "C475",
+      "num": 475,
+      "realm": "underworld",
+      "classKey": "cuong_thi",
+      "title": "Jiangshi",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/07_underworld_and_ghost/jiangshi/C475_male_middle_aged.png"
+    },
+    {
+      "id": "C476",
+      "num": 476,
+      "realm": "underworld",
+      "classKey": "cuong_thi",
+      "title": "Jiangshi",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/07_underworld_and_ghost/jiangshi/C476_male_elder.png"
+    },
+    {
+      "id": "C477",
+      "num": 477,
+      "realm": "underworld",
+      "classKey": "cuong_thi",
+      "title": "Jiangshi",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/07_underworld_and_ghost/jiangshi/C477_female_youth.png"
+    },
+    {
+      "id": "C478",
+      "num": 478,
+      "realm": "underworld",
+      "classKey": "cuong_thi",
+      "title": "Jiangshi",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/07_underworld_and_ghost/jiangshi/C478_female_young_adult.png"
+    },
+    {
+      "id": "C479",
+      "num": 479,
+      "realm": "underworld",
+      "classKey": "cuong_thi",
+      "title": "Jiangshi",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/07_underworld_and_ghost/jiangshi/C479_female_middle_aged.png"
+    },
+    {
+      "id": "C480",
+      "num": 480,
+      "realm": "underworld",
+      "classKey": "cuong_thi",
+      "title": "Jiangshi",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/07_underworld_and_ghost/jiangshi/C480_female_elder.png"
+    },
+    {
+      "id": "C481",
+      "num": 481,
+      "realm": "flora",
+      "classKey": "moc_linh",
+      "title": "Wood Spirit",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/08_flora_and_frontier/wood_spirit/C481_male_youth.png"
+    },
+    {
+      "id": "C482",
+      "num": 482,
+      "realm": "flora",
+      "classKey": "moc_linh",
+      "title": "Wood Spirit",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/08_flora_and_frontier/wood_spirit/C482_male_young_adult.png"
+    },
+    {
+      "id": "C483",
+      "num": 483,
+      "realm": "flora",
+      "classKey": "moc_linh",
+      "title": "Wood Spirit",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/08_flora_and_frontier/wood_spirit/C483_male_middle_aged.png"
+    },
+    {
+      "id": "C484",
+      "num": 484,
+      "realm": "flora",
+      "classKey": "moc_linh",
+      "title": "Wood Spirit",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/08_flora_and_frontier/wood_spirit/C484_male_elder.png"
+    },
+    {
+      "id": "C485",
+      "num": 485,
+      "realm": "flora",
+      "classKey": "hoa_tinh",
+      "title": "Flower Spirit",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/08_flora_and_frontier/flower_spirit/C485_female_youth.png"
+    },
+    {
+      "id": "C486",
+      "num": 486,
+      "realm": "flora",
+      "classKey": "hoa_tinh",
+      "title": "Flower Spirit",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/08_flora_and_frontier/flower_spirit/C486_female_young_adult.png"
+    },
+    {
+      "id": "C487",
+      "num": 487,
+      "realm": "flora",
+      "classKey": "hoa_tinh",
+      "title": "Flower Spirit",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/08_flora_and_frontier/flower_spirit/C487_female_middle_aged.png"
+    },
+    {
+      "id": "C488",
+      "num": 488,
+      "realm": "flora",
+      "classKey": "hoa_tinh",
+      "title": "Flower Spirit",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/08_flora_and_frontier/flower_spirit/C488_female_elder.png"
+    },
+    {
+      "id": "C489",
+      "num": 489,
+      "realm": "flora",
+      "classKey": "nam_sam_tinh",
+      "title": "Ginseng Spirit",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/08_flora_and_frontier/ginseng_spirit/C489_male_youth.png"
+    },
+    {
+      "id": "C490",
+      "num": 490,
+      "realm": "flora",
+      "classKey": "nam_sam_tinh",
+      "title": "Ginseng Spirit",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/08_flora_and_frontier/ginseng_spirit/C490_male_young_adult.png"
+    },
+    {
+      "id": "C491",
+      "num": 491,
+      "realm": "flora",
+      "classKey": "nam_sam_tinh",
+      "title": "Ginseng Spirit",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/08_flora_and_frontier/ginseng_spirit/C491_male_middle_aged.png"
+    },
+    {
+      "id": "C492",
+      "num": 492,
+      "realm": "flora",
+      "classKey": "nam_sam_tinh",
+      "title": "Ginseng Spirit",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/08_flora_and_frontier/ginseng_spirit/C492_male_elder.png"
+    },
+    {
+      "id": "C493",
+      "num": 493,
+      "realm": "flora",
+      "classKey": "thao_moc_nu",
+      "title": "Herb Maiden",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/08_flora_and_frontier/herb_maiden/C493_female_youth.png"
+    },
+    {
+      "id": "C494",
+      "num": 494,
+      "realm": "flora",
+      "classKey": "thao_moc_nu",
+      "title": "Herb Maiden",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/08_flora_and_frontier/herb_maiden/C494_female_young_adult.png"
+    },
+    {
+      "id": "C495",
+      "num": 495,
+      "realm": "flora",
+      "classKey": "thao_moc_nu",
+      "title": "Herb Maiden",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/08_flora_and_frontier/herb_maiden/C495_female_middle_aged.png"
+    },
+    {
+      "id": "C496",
+      "num": 496,
+      "realm": "flora",
+      "classKey": "thao_moc_nu",
+      "title": "Herb Maiden",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/08_flora_and_frontier/herb_maiden/C496_female_elder.png"
+    },
+    {
+      "id": "C497",
+      "num": 497,
+      "realm": "flora",
+      "classKey": "tay_vuc",
+      "title": "Western Desert",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/08_flora_and_frontier/western_desert/C497_male_youth.png"
+    },
+    {
+      "id": "C498",
+      "num": 498,
+      "realm": "flora",
+      "classKey": "tay_vuc",
+      "title": "Western Desert",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/08_flora_and_frontier/western_desert/C498_male_young_adult.png"
+    },
+    {
+      "id": "C499",
+      "num": 499,
+      "realm": "flora",
+      "classKey": "tay_vuc",
+      "title": "Western Desert",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/08_flora_and_frontier/western_desert/C499_male_middle_aged.png"
+    },
+    {
+      "id": "C500",
+      "num": 500,
+      "realm": "flora",
+      "classKey": "tay_vuc",
+      "title": "Western Desert",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/08_flora_and_frontier/western_desert/C500_male_elder.png"
+    },
+    {
+      "id": "C501",
+      "num": 501,
+      "realm": "flora",
+      "classKey": "tay_vuc",
+      "title": "Western Desert",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/08_flora_and_frontier/western_desert/C501_female_youth.png"
+    },
+    {
+      "id": "C502",
+      "num": 502,
+      "realm": "flora",
+      "classKey": "tay_vuc",
+      "title": "Western Desert",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/08_flora_and_frontier/western_desert/C502_female_young_adult.png"
+    },
+    {
+      "id": "C503",
+      "num": 503,
+      "realm": "flora",
+      "classKey": "tay_vuc",
+      "title": "Western Desert",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/08_flora_and_frontier/western_desert/C503_female_middle_aged.png"
+    },
+    {
+      "id": "C504",
+      "num": 504,
+      "realm": "flora",
+      "classKey": "tay_vuc",
+      "title": "Western Desert",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/08_flora_and_frontier/western_desert/C504_female_elder.png"
+    },
+    {
+      "id": "C505",
+      "num": 505,
+      "realm": "flora",
+      "classKey": "bang_nguyen",
+      "title": "Ice-Plains Tribe",
+      "gender": "Male",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/08_flora_and_frontier/ice_plains_tribe/C505_male_youth.png"
+    },
+    {
+      "id": "C506",
+      "num": 506,
+      "realm": "flora",
+      "classKey": "bang_nguyen",
+      "title": "Ice-Plains Tribe",
+      "gender": "Male",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/08_flora_and_frontier/ice_plains_tribe/C506_male_young_adult.png"
+    },
+    {
+      "id": "C507",
+      "num": 507,
+      "realm": "flora",
+      "classKey": "bang_nguyen",
+      "title": "Ice-Plains Tribe",
+      "gender": "Male",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/08_flora_and_frontier/ice_plains_tribe/C507_male_middle_aged.png"
+    },
+    {
+      "id": "C508",
+      "num": 508,
+      "realm": "flora",
+      "classKey": "bang_nguyen",
+      "title": "Ice-Plains Tribe",
+      "gender": "Male",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/08_flora_and_frontier/ice_plains_tribe/C508_male_elder.png"
+    },
+    {
+      "id": "C509",
+      "num": 509,
+      "realm": "flora",
+      "classKey": "bang_nguyen",
+      "title": "Ice-Plains Tribe",
+      "gender": "Female",
+      "ageTier": "Youth",
+      "zipPath": "06_characters/08_flora_and_frontier/ice_plains_tribe/C509_female_youth.png"
+    },
+    {
+      "id": "C510",
+      "num": 510,
+      "realm": "flora",
+      "classKey": "bang_nguyen",
+      "title": "Ice-Plains Tribe",
+      "gender": "Female",
+      "ageTier": "Young Adult",
+      "zipPath": "06_characters/08_flora_and_frontier/ice_plains_tribe/C510_female_young_adult.png"
+    },
+    {
+      "id": "C511",
+      "num": 511,
+      "realm": "flora",
+      "classKey": "bang_nguyen",
+      "title": "Ice-Plains Tribe",
+      "gender": "Female",
+      "ageTier": "Middle-Aged",
+      "zipPath": "06_characters/08_flora_and_frontier/ice_plains_tribe/C511_female_middle_aged.png"
+    },
+    {
+      "id": "C512",
+      "num": 512,
+      "realm": "flora",
+      "classKey": "bang_nguyen",
+      "title": "Ice-Plains Tribe",
+      "gender": "Female",
+      "ageTier": "Elder",
+      "zipPath": "06_characters/08_flora_and_frontier/ice_plains_tribe/C512_female_elder.png"
+    }
+  ]
+}

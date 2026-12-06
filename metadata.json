@@ -1,0 +1,6 @@
+{
+  "name": "Tianxu Pixel Forge — Starcut Batch 1",
+  "description": "Production-ready top-down pixel art tileset, character sheets, landmarks, Godot JSON index, and 1x/4x preview studio for Tianxu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
