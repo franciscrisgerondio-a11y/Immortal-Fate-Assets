@@ -1,0 +1,1028 @@
+{
+  "packName": "Tianxu Godot 4.3+ Pixel Art Pilot Pack",
+  "godotMinVersion": "4.3",
+  "scope": "pilot_batch_1",
+  "viewport": {
+    "width": 480,
+    "height": 270,
+    "tileSize": 16,
+    "movement": "4-direction grid (no diagonals)",
+    "stretchMode": "viewport",
+    "stretchScale": "integer"
+  },
+  "pendingNextBatch": {
+    "remainingSchoolTilesets": 11,
+    "remainingPropsAndCharacters": "Awaiting user approval after Pilot review"
+  },
+  "tilesets": [
+    {
+      "id": "sword_jian",
+      "biome": "Sword Jian Dominion",
+      "atlasPath": "assets/tilesets/sword_jian/sword_jian_atlas.png",
+      "tresPath": "assets/tilesets/sword_jian/sword_jian.tres",
+      "sourceOriginal": "assets/03_tilesets/dominions/03_sword_dominion.jpg",
+      "dimensions": {
+        "width": 256,
+        "height": 176
+      },
+      "tileSize": 16,
+      "margins": 0,
+      "spacing": 0,
+      "paletteCount": 28,
+      "palette": [
+        "#2F5169",
+        "#3E6883",
+        "#4A5A68",
+        "#4E7D99",
+        "#586C7D",
+        "#6B7E8E",
+        "#6C765E",
+        "#6EA2BD",
+        "#748A9C",
+        "#76A9C2",
+        "#7A6C5A",
+        "#8AA0B1",
+        "#8B9DAB",
+        "#909A7E",
+        "#94C3D9",
+        "#9EB3C3",
+        "#AB9C88",
+        "#B3C6D4",
+        "#B6DBEB",
+        "#B8CCD9",
+        "#C0B09B",
+        "#C8D8E3",
+        "#CEBFAB",
+        "#D8C9B5",
+        "#DAE6EF",
+        "#E2D6C5",
+        "#E8F5FA",
+        "#F2F7FA"
+      ],
+      "customDataLayers": [
+        {
+          "name": "walkable",
+          "type": "bool"
+        },
+        {
+          "name": "water_depth",
+          "type": "int"
+        },
+        {
+          "name": "ledge_dir",
+          "type": "String"
+        },
+        {
+          "name": "footstep",
+          "type": "String"
+        },
+        {
+          "name": "encounter",
+          "type": "String"
+        }
+      ],
+      "namedTiles": {
+        "ground_0": {
+          "x": 0,
+          "y": 0
+        },
+        "ground_1": {
+          "x": 1,
+          "y": 0
+        },
+        "ground_2": {
+          "x": 2,
+          "y": 0
+        },
+        "ground_3": {
+          "x": 3,
+          "y": 0
+        },
+        "path_0": {
+          "x": 4,
+          "y": 0
+        },
+        "path_1": {
+          "x": 5,
+          "y": 0
+        },
+        "cliff_face": {
+          "x": 6,
+          "y": 0
+        },
+        "ledge_down": {
+          "x": 7,
+          "y": 0
+        },
+        "ledge_left": {
+          "x": 8,
+          "y": 0
+        },
+        "ledge_right": {
+          "x": 9,
+          "y": 0
+        },
+        "ledge_up": {
+          "x": 10,
+          "y": 0
+        },
+        "shallow_water_f0": {
+          "x": 0,
+          "y": 1
+        },
+        "deep_water_f0": {
+          "x": 4,
+          "y": 1
+        }
+      },
+      "animatedTiles": {
+        "shallow_water": {
+          "col": 0,
+          "row": 1,
+          "frames": 4,
+          "fps": 4
+        },
+        "deep_water": {
+          "col": 4,
+          "row": 1,
+          "frames": 4,
+          "fps": 4
+        }
+      },
+      "autotiles": {
+        "ground_to_water": {
+          "count": 47,
+          "startRow": 2,
+          "bitmaskMode": "3x3 Minimal"
+        },
+        "ground_to_path": {
+          "count": 47,
+          "startRow": 5,
+          "bitmaskMode": "3x3 Minimal"
+        },
+        "ground_to_cliff": {
+          "count": 47,
+          "startRow": 8,
+          "bitmaskMode": "3x3 Minimal"
+        }
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "jian_qingxuan",
+      "name": "Jian Qingxuan",
+      "role": "Protagonist · Azure Sword Heir",
+      "sheetPath": "assets/characters/jian_qingxuan/jian_qingxuan.png",
+      "tresPath": "assets/characters/jian_qingxuan/jian_qingxuan.tres",
+      "sourceOriginal": "assets/02_protagonists/male_lin_qingxuan/portrait.jpg",
+      "detailMode": "16x32",
+      "sheetDimensions": {
+        "width": 64,
+        "height": 128
+      },
+      "frameDimensions": {
+        "width": 16,
+        "height": 32
+      },
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stand",
+        "left_foot_forward",
+        "stand",
+        "right_foot_forward"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 5,
+          "frames": [
+            0
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "loop": true
+        }
+      },
+      "anchorBottomCenter": {
+        "x": 8,
+        "y": 32
+      },
+      "paletteCount": 16,
+      "palette": [
+        "#121418",
+        "#171E2E",
+        "#1F4754",
+        "#2C2B30",
+        "#323F58",
+        "#414553",
+        "#45577A",
+        "#52494A",
+        "#5CD0DC",
+        "#604638",
+        "#827D7D",
+        "#858794",
+        "#B2EAF2",
+        "#B6C5CA",
+        "#CEAC94",
+        "#F2D8C4"
+      ]
+    },
+    {
+      "id": "sword_disciple_youth",
+      "name": "Sword Disciple (Youth)",
+      "role": "Junior Outer-Sect Initiate (C001)",
+      "sheetPath": "assets/characters/sword_disciple_youth/sword_disciple_youth.png",
+      "tresPath": "assets/characters/sword_disciple_youth/sword_disciple_youth.tres",
+      "sourceOriginal": "assets/06_characters/01_human_cultivators/sword_disciple/C001_male_youth.png",
+      "detailMode": "16x32",
+      "sheetDimensions": {
+        "width": 64,
+        "height": 128
+      },
+      "frameDimensions": {
+        "width": 16,
+        "height": 32
+      },
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stand",
+        "left_foot_forward",
+        "stand",
+        "right_foot_forward"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 5,
+          "frames": [
+            0
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "loop": true
+        }
+      },
+      "anchorBottomCenter": {
+        "x": 8,
+        "y": 32
+      },
+      "paletteCount": 16,
+      "palette": [
+        "#161418",
+        "#21272E",
+        "#2B2729",
+        "#312F30",
+        "#403C38",
+        "#524949",
+        "#62727A",
+        "#7A7D6C",
+        "#7E6044",
+        "#7F746C",
+        "#8F8A7F",
+        "#B0B4B8",
+        "#C7C0B0",
+        "#CCAA92",
+        "#E4E0D6",
+        "#F1D6C0"
+      ]
+    },
+    {
+      "id": "sword_disciple_young_adult",
+      "name": "Sword Disciple (Young Adult)",
+      "role": "Inner-Sect Scholar Swordsman (C002)",
+      "sheetPath": "assets/characters/sword_disciple_young_adult/sword_disciple_young_adult.png",
+      "tresPath": "assets/characters/sword_disciple_young_adult/sword_disciple_young_adult.tres",
+      "sourceOriginal": "assets/06_characters/01_human_cultivators/sword_disciple/C002_male_young_adult.png",
+      "detailMode": "16x32",
+      "sheetDimensions": {
+        "width": 64,
+        "height": 128
+      },
+      "frameDimensions": {
+        "width": 16,
+        "height": 32
+      },
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stand",
+        "left_foot_forward",
+        "stand",
+        "right_foot_forward"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 5,
+          "frames": [
+            0
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "loop": true
+        }
+      },
+      "anchorBottomCenter": {
+        "x": 8,
+        "y": 32
+      },
+      "paletteCount": 16,
+      "palette": [
+        "#121418",
+        "#20242C",
+        "#2C2D2F",
+        "#354142",
+        "#40434A",
+        "#463A25",
+        "#484D52",
+        "#4A6E60",
+        "#524A4B",
+        "#70897D",
+        "#80A69E",
+        "#9CBEAE",
+        "#CEAC62",
+        "#CEAE98",
+        "#D5E1D9",
+        "#F2D9C6"
+      ]
+    },
+    {
+      "id": "sword_disciple_middle_aged",
+      "name": "Sword Disciple (Middle Aged)",
+      "role": "Senior Martial Instructor (C003)",
+      "sheetPath": "assets/characters/sword_disciple_middle_aged/sword_disciple_middle_aged.png",
+      "tresPath": "assets/characters/sword_disciple_middle_aged/sword_disciple_middle_aged.tres",
+      "sourceOriginal": "assets/06_characters/01_human_cultivators/sword_disciple/C003_male_middle_aged.png",
+      "detailMode": "16x32",
+      "sheetDimensions": {
+        "width": 64,
+        "height": 128
+      },
+      "frameDimensions": {
+        "width": 16,
+        "height": 32
+      },
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stand",
+        "left_foot_forward",
+        "stand",
+        "right_foot_forward"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 5,
+          "frames": [
+            0
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "loop": true
+        }
+      },
+      "anchorBottomCenter": {
+        "x": 8,
+        "y": 32
+      },
+      "paletteCount": 16,
+      "palette": [
+        "#121418",
+        "#212023",
+        "#212530",
+        "#322E2B",
+        "#363841",
+        "#391918",
+        "#3A332E",
+        "#474442",
+        "#625F5C",
+        "#626E7E",
+        "#86664A",
+        "#9EA4AA",
+        "#A84A3C",
+        "#AA9678",
+        "#BC9478",
+        "#E4C0A4"
+      ]
+    },
+    {
+      "id": "sword_disciple_elder",
+      "name": "Sword Disciple (Elder)",
+      "role": "Pavilion Elder (C004)",
+      "sheetPath": "assets/characters/sword_disciple_elder/sword_disciple_elder.png",
+      "tresPath": "assets/characters/sword_disciple_elder/sword_disciple_elder.tres",
+      "sourceOriginal": "assets/06_characters/01_human_cultivators/sword_disciple/C004_male_elder.png",
+      "detailMode": "16x32",
+      "sheetDimensions": {
+        "width": 64,
+        "height": 128
+      },
+      "frameDimensions": {
+        "width": 16,
+        "height": 32
+      },
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stand",
+        "left_foot_forward",
+        "stand",
+        "right_foot_forward"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 5,
+          "frames": [
+            0
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "loop": true
+        }
+      },
+      "anchorBottomCenter": {
+        "x": 8,
+        "y": 32
+      },
+      "paletteCount": 16,
+      "palette": [
+        "#121419",
+        "#191F2B",
+        "#271D18",
+        "#292E3C",
+        "#343842",
+        "#474852",
+        "#50515C",
+        "#526076",
+        "#74543A",
+        "#7A889E",
+        "#97989C",
+        "#B6BECA",
+        "#C4CEDA",
+        "#D2D3D8",
+        "#EAEEF2",
+        "#ECCEB8"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "sect_hall",
+      "name": "Sect Hall",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/sect_hall.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 96,
+        "height": 80
+      },
+      "frameDimensions": {
+        "width": 96,
+        "height": 80
+      },
+      "frames": 1,
+      "fps": 0,
+      "anchorBottomCenter": {
+        "x": 48,
+        "y": 80
+      },
+      "collisionFootprintTiles": {
+        "width": 6,
+        "height": 3
+      },
+      "blockedTileOffsetsFromAnchor": [
+        {
+          "dx": -3,
+          "dy": -2
+        },
+        {
+          "dx": -2,
+          "dy": -2
+        },
+        {
+          "dx": -1,
+          "dy": -2
+        },
+        {
+          "dx": 0,
+          "dy": -2
+        },
+        {
+          "dx": 1,
+          "dy": -2
+        },
+        {
+          "dx": 2,
+          "dy": -2
+        },
+        {
+          "dx": -3,
+          "dy": -1
+        },
+        {
+          "dx": -2,
+          "dy": -1
+        },
+        {
+          "dx": -1,
+          "dy": -1
+        },
+        {
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "dx": 1,
+          "dy": -1
+        },
+        {
+          "dx": 2,
+          "dy": -1
+        },
+        {
+          "dx": -3,
+          "dy": 0
+        },
+        {
+          "dx": -2,
+          "dy": 0
+        },
+        {
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "dx": 2,
+          "dy": 0
+        }
+      ],
+      "interactive": true,
+      "paletteCount": 22
+    },
+    {
+      "id": "stone_paifang",
+      "name": "Stone Paifang Gate",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/stone_paifang.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "frameDimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "frames": 1,
+      "fps": 0,
+      "anchorBottomCenter": {
+        "x": 32,
+        "y": 64
+      },
+      "collisionFootprintTiles": {
+        "width": 4,
+        "height": 1
+      },
+      "blockedTileOffsetsFromAnchor": [
+        {
+          "dx": -2,
+          "dy": 0
+        },
+        {
+          "dx": 1,
+          "dy": 0
+        }
+      ],
+      "interactive": false,
+      "paletteCount": 13
+    },
+    {
+      "id": "lotus_sword_shrine",
+      "name": "Lotus Sword Shrine",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/lotus_sword_shrine.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 32,
+        "height": 48
+      },
+      "frameDimensions": {
+        "width": 32,
+        "height": 48
+      },
+      "frames": 1,
+      "fps": 0,
+      "anchorBottomCenter": {
+        "x": 16,
+        "y": 48
+      },
+      "collisionFootprintTiles": {
+        "width": 2,
+        "height": 1
+      },
+      "blockedTileOffsetsFromAnchor": [
+        {
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "interactive": true,
+      "paletteCount": 15
+    },
+    {
+      "id": "rift_gate",
+      "name": "Rift Gate (6-Frame Swirl)",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/rift_gate.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 480,
+        "height": 80
+      },
+      "frameDimensions": {
+        "width": 80,
+        "height": 80
+      },
+      "frames": 6,
+      "fps": 6,
+      "anchorBottomCenter": {
+        "x": 40,
+        "y": 80
+      },
+      "collisionFootprintTiles": {
+        "width": 5,
+        "height": 1
+      },
+      "blockedTileOffsetsFromAnchor": [
+        {
+          "dx": -2,
+          "dy": 0
+        },
+        {
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "dx": 2,
+          "dy": 0
+        }
+      ],
+      "interactive": true,
+      "paletteCount": 18
+    },
+    {
+      "id": "bagua_stele",
+      "name": "Bagua Stele",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/bagua_stele.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 32,
+        "height": 48
+      },
+      "frameDimensions": {
+        "width": 32,
+        "height": 48
+      },
+      "frames": 1,
+      "fps": 0,
+      "anchorBottomCenter": {
+        "x": 16,
+        "y": 48
+      },
+      "collisionFootprintTiles": {
+        "width": 2,
+        "height": 1
+      },
+      "blockedTileOffsetsFromAnchor": [
+        {
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "interactive": true,
+      "paletteCount": 9
+    },
+    {
+      "id": "notice_board",
+      "name": "Sect Notice Board",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/notice_board.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "frameDimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "frames": 1,
+      "fps": 0,
+      "anchorBottomCenter": {
+        "x": 16,
+        "y": 32
+      },
+      "collisionFootprintTiles": {
+        "width": 2,
+        "height": 1
+      },
+      "blockedTileOffsetsFromAnchor": [
+        {
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "interactive": true,
+      "paletteCount": 11
+    },
+    {
+      "id": "wayside_shrine",
+      "name": "Wayside Shrine",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/wayside_shrine.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "frameDimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "frames": 1,
+      "fps": 0,
+      "anchorBottomCenter": {
+        "x": 16,
+        "y": 32
+      },
+      "collisionFootprintTiles": {
+        "width": 2,
+        "height": 1
+      },
+      "blockedTileOffsetsFromAnchor": [
+        {
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "interactive": true,
+      "paletteCount": 12
+    },
+    {
+      "id": "lantern_tower",
+      "name": "Lantern Tower (4-Frame Flame)",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/lantern_tower.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 128,
+        "height": 48
+      },
+      "frameDimensions": {
+        "width": 32,
+        "height": 48
+      },
+      "frames": 4,
+      "fps": 5,
+      "anchorBottomCenter": {
+        "x": 16,
+        "y": 48
+      },
+      "collisionFootprintTiles": {
+        "width": 2,
+        "height": 1
+      },
+      "blockedTileOffsetsFromAnchor": [
+        {
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "interactive": false,
+      "paletteCount": 19
+    },
+    {
+      "id": "herb_stall",
+      "name": "Apothecary Herb Stall",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/herb_stall.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 48,
+        "height": 32
+      },
+      "frameDimensions": {
+        "width": 48,
+        "height": 32
+      },
+      "frames": 1,
+      "fps": 0,
+      "anchorBottomCenter": {
+        "x": 24,
+        "y": 32
+      },
+      "collisionFootprintTiles": {
+        "width": 3,
+        "height": 1
+      },
+      "blockedTileOffsetsFromAnchor": [
+        {
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "dx": 1,
+          "dy": 0
+        }
+      ],
+      "interactive": true,
+      "paletteCount": 17
+    },
+    {
+      "id": "arched_bridge",
+      "name": "Cinnabar Arched Bridge",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/arched_bridge.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 48,
+        "height": 32
+      },
+      "frameDimensions": {
+        "width": 48,
+        "height": 32
+      },
+      "frames": 1,
+      "fps": 0,
+      "anchorBottomCenter": {
+        "x": 24,
+        "y": 32
+      },
+      "collisionFootprintTiles": {
+        "width": 3,
+        "height": 2
+      },
+      "blockedTileOffsetsFromAnchor": [],
+      "interactive": false,
+      "paletteCount": 12
+    },
+    {
+      "id": "fountain",
+      "name": "Spirit Lotus Fountain (4-Frame)",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/fountain.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 128,
+        "height": 32
+      },
+      "frameDimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "frames": 4,
+      "fps": 6,
+      "anchorBottomCenter": {
+        "x": 16,
+        "y": 32
+      },
+      "collisionFootprintTiles": {
+        "width": 2,
+        "height": 1
+      },
+      "blockedTileOffsetsFromAnchor": [
+        {
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "interactive": true,
+      "paletteCount": 10
+    },
+    {
+      "id": "incense_censer",
+      "name": "Incense Censer (4-Frame Smoke)",
+      "biome": "sect_and_shrine",
+      "pngPath": "assets/props/sect_and_shrine/incense_censer.png",
+      "sourceOriginal": "assets/04_props_and_architecture/sect_settlement_landmarks.jpg",
+      "pngDimensions": {
+        "width": 64,
+        "height": 32
+      },
+      "frameDimensions": {
+        "width": 16,
+        "height": 32
+      },
+      "frames": 4,
+      "fps": 4,
+      "anchorBottomCenter": {
+        "x": 8,
+        "y": 32
+      },
+      "collisionFootprintTiles": {
+        "width": 1,
+        "height": 1
+      },
+      "blockedTileOffsetsFromAnchor": [
+        {
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "interactive": true,
+      "paletteCount": 15
+    }
+  ]
+}

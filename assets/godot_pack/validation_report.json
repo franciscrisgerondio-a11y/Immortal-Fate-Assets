@@ -1,0 +1,92 @@
+{
+  "timestamp": "2026-12-05T20:41:42.873Z",
+  "attemptsUsed": 1,
+  "allPassed": true,
+  "checks": [
+    {
+      "id": 1,
+      "title": "16x16 Grid & Atlas Multiples",
+      "status": "PASS",
+      "summary": "Tileset atlas, 3x47 autotiles, and all 12 props match exact 16px multiples with zero gutters.",
+      "details": [
+        "sword_jian_atlas.png: 256x176px (16x11 cells of 16x16, 0px gutter)",
+        "3 autotile sets verified: 47/47 water, 47/47 path, 47/47 cliff + 4-frame water",
+        "12 props verified on exact 16px multiples (including 80x80x6 Rift Gate)"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Binary Alpha (0/255) & Non-Black Outlines",
+      "status": "PASS",
+      "summary": "Scanned 24 PNG buffers: 0 semi-transparent pixels, 0 pure #000000 pixels.",
+      "details": [
+        "Checked 24 PNG exports",
+        "Alpha values strictly 0 or 255",
+        "All 1px outlines tinted from neighbor pixels"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Palette Limits (32 Tiles / 16 Char)",
+      "status": "PASS",
+      "summary": "Tileset (28/32), all 5 characters (<=16), and all 12 props (<=32) within palette caps.",
+      "details": [
+        "sword_jian_atlas: 28/32 colors",
+        "jian_qingxuan: 16/16 colors",
+        "sword_disciple_youth: 16/16 colors",
+        "sword_disciple_young_adult: 16/16 colors",
+        "sword_disciple_middle_aged: 16/16 colors",
+        "sword_disciple_elder: 16/16 colors",
+        "sect_and_shrine props (max per sprite): 22/32 colors"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Character 64x128 & Foot Anchor (y=31)",
+      "status": "PASS",
+      "summary": "All 5 character sheets are 64x128, stand[0]===stand[2], lowest opaque pixel at y=31.",
+      "details": [
+        "jian_qingxuan: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]",
+        "sword_disciple_youth: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]",
+        "sword_disciple_young_adult: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]",
+        "sword_disciple_middle_aged: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]",
+        "sword_disciple_elder: 64x128 (16x32), 16 frames anchored y=31, stand[0]===stand[2]"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "5x5 Seamless Repeat Verification",
+      "status": "PASS",
+      "summary": "Verified 6 80x80 seamless tile grids and identical ground variant borders.",
+      "details": [
+        "ground_1 perimeter === ground_0: MATCH",
+        "ground_2 perimeter === ground_0: MATCH",
+        "ground_3 perimeter === ground_0: MATCH",
+        "5x5 test (80x80): Highland Ground (Base)",
+        "5x5 test (80x80): Ground Variants (0..3 Mixed)",
+        "5x5 test (80x80): Ice Slate Paver",
+        "5x5 test (80x80): Shallow Glacier Water (F0)",
+        "5x5 test (80x80): Deep Glacier Water (F0)",
+        "5x5 test (80x80): Snow-Capped Slate Cliff"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Live 480x270 (4x Scale) Playable Overworld",
+      "status": "PASS",
+      "summary": "480x270 native buffer rendered at integer scale with 4-direction grid movement & collision.",
+      "details": [
+        "Native viewport: 480x270 (30x16.875 tiles @ 16px, nearest-neighbor)",
+        "Controls: 4-direction Arrow/WASD grid movement (no diagonals)",
+        "Stage includes Jian Qingxuan, 4 Sword Disciples, animated water, Rift Gate & Sect Hall"
+      ]
+    }
+  ],
+  "assetStats": {
+    "tilesetAtlasSize": "256x176",
+    "tilesetColors": 28,
+    "characterCount": 5,
+    "propCount": 12,
+    "seamTestCount": 6
+  }
+}
